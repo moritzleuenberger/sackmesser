@@ -1,0 +1,3 @@
+#!/bin/sh
+# Prüft die Hilfs-Apps vor jedem Commit. Nach einem neuen Klon: git config core.hooksPath .githooks
+node scripts/check.mjs
