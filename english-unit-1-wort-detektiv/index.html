@@ -1,0 +1,1094 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.back{display:inline-block;margin:0 0 10px;color:var(--muted);text-decoration:none;font-size:.95rem}
+.back:hover{color:var(--ink);text-decoration:underline}
+</style></head><body>
+<title>English Unit 1 – Wort-Detektiv</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Andika:wght@400;700&display=swap">
+<style>
+/* Layout: one centred exercise card on squared exercise-book paper; red pen for corrections; a parent overview tab */
+:root{
+  --paper:#f3f6f9; --grid:#e1e8ef; --card:#ffffff; --ink:#1d3557; --muted:#5b6b80;
+  --accent:#b4570b; --accent-ink:#ffffff; --red:#d62839; --green:#1f8a4c; --amber:#b7791f; --line:#c9d6e4;
+  --green-bg:#e3f4ea; --amber-bg:#fbf0dc; --red-bg:#fbe3e6; --new-bg:#edf1f6;
+  --display:"Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --body:"Andika", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#111a26; --grid:#1a2533; --card:#182333; --ink:#e6edf6; --muted:#9fb0c4;
+  --accent:#f2a14a; --accent-ink:#1c1206; --red:#ff6b78; --green:#4cd38a; --amber:#f0b54a; --line:#2c3b50;
+  --green-bg:#173528; --amber-bg:#3a2e16; --red-bg:#3d1c22; --new-bg:#1f2b3b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#111a26; --grid:#1a2533; --card:#182333; --ink:#e6edf6; --muted:#9fb0c4;
+  --accent:#f2a14a; --accent-ink:#1c1206; --red:#ff6b78; --green:#4cd38a; --amber:#f0b54a; --line:#2c3b50;
+  --green-bg:#173528; --amber-bg:#3a2e16; --red-bg:#3d1c22; --new-bg:#1f2b3b; color-scheme:dark}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:22px 22px}
+.wrap{max-width:560px;margin:0 auto;padding-block:20px 40px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));
+  display:flex;flex-direction:column;gap:16px}
+h1{font-family:var(--display);font-weight:800;font-size:1.9rem;line-height:1.1;margin:0;text-wrap:balance}
+h1 small{display:block;font-size:.95rem;font-weight:600;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+h2{font-family:var(--display);font-weight:800;font-size:1.3rem;margin:0}
+.sync{font-size:.85rem;color:var(--muted);display:flex;align-items:center;gap:8px}
+.sync i{width:9px;height:9px;border-radius:50%;background:var(--muted);flex:none}
+.sync.on i{background:var(--green)} .sync.off i{background:var(--amber)}
+.tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px}
+.tabs button{flex:1;font:inherit;font-weight:700;border:none;background:transparent;color:var(--muted);padding:9px;border-radius:9px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.label{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gbtn{font:inherit;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.gbtn b{font-family:var(--display);font-size:1.15rem}
+.gbtn span{font-size:.85rem;color:var(--muted)}
+.gbtn:hover,.gbtn:focus-visible{border-color:var(--accent);outline:none}
+.gbtn.all{grid-column:1 / -1;background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.gbtn.all span{color:var(--accent-ink);opacity:.85}
+.gbtn.prob{grid-column:1 / -1;border-color:var(--red);border-style:dashed}
+.gbtn.prob b{color:var(--red)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.9rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.progress{height:6px;background:var(--grid);border-radius:3px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
+.prompt{font-family:var(--display);font-weight:600;font-size:1.6rem;line-height:1.2;text-wrap:balance}
+.frame{color:var(--muted);font-size:1rem}
+.frame u{text-decoration:none;border-bottom:2px dashed var(--accent);color:var(--accent);padding:0 .3em}
+input#answer{font:inherit;font-size:1.35rem;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);width:100%;box-sizing:border-box}
+input#answer:focus{outline:none;border-color:var(--accent)}
+.keys{display:flex;flex-wrap:wrap;gap:6px}
+.keys button{font:inherit;font-size:1.15rem;min-width:44px;height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;cursor:pointer}
+.keys button:active{background:var(--grid)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:700;border:none;border-radius:10px;padding:12px 18px;cursor:pointer;background:var(--accent);color:var(--accent-ink);flex:1}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);flex:0 0 auto}
+.btn:focus-visible,.keys button:focus-visible,.tabs button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.fb{border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;border:2px solid}
+.fb.ok{border-color:var(--green)} .fb.ok .t{color:var(--green)}
+.fb.near{border-color:var(--amber)} .fb.near .t{color:var(--amber)}
+.fb.bad{border-color:var(--red)} .fb.bad .t{color:var(--red)}
+.fb .t{font-family:var(--display);font-weight:800;font-size:1.15rem}
+.fb .sol{font-size:1.3rem}
+.sol mark{background:transparent;color:var(--red);font-weight:700;text-decoration:underline wavy var(--red);text-underline-offset:4px}
+.hint{font-size:.95rem;color:var(--muted);margin:0}
+.hint b{color:var(--ink)}
+.icon{display:inline-flex;align-items:center;gap:6px}
+.icon svg{width:18px;height:18px}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.list li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:6px;flex-wrap:wrap}
+.list li span:first-child{color:var(--muted)}
+.big{font-family:var(--display);font-size:2.6rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+/* overview */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:2px}
+.stat b{font-family:var(--display);font-size:1.8rem;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{font-size:.8rem}
+.s-ok{background:var(--green-bg)} .s-ok b{color:var(--green)}
+.s-mid{background:var(--amber-bg)} .s-mid b{color:var(--amber)}
+.s-new{background:var(--new-bg)} .s-new b{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.9rem;border-radius:999px;padding:3px 10px;border:1px solid transparent}
+.chip.ok{background:var(--green-bg);color:var(--ink)} .chip.mid{background:var(--amber-bg);color:var(--ink)} .chip.new{background:var(--new-bg);color:var(--muted)}
+.chip.ok::before{content:"✓ ";color:var(--green);font-weight:700}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+td.num,th.num{text-align:right}
+.wrong{color:var(--red);text-decoration:line-through;text-decoration-color:var(--red)}
+.empty{color:var(--muted);font-style:italic}
+.btn.danger{background:transparent;color:var(--red);border:2px solid var(--red);flex:0 0 auto}
+.btn.danger.solid{background:var(--red);color:var(--card)}
+.switch{display:flex;align-items:center;gap:10px;font-size:.95rem;cursor:pointer;user-select:none}
+.switch input{appearance:none;-webkit-appearance:none;width:42px;height:24px;border-radius:12px;background:var(--line);position:relative;cursor:pointer;flex:none;margin:0;transition:background .2s}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--card);transition:transform .2s}
+.switch input:checked{background:var(--accent)}
+.switch input:checked::after{transform:translateX(18px)}
+.switch input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.switch small{display:block;color:var(--muted);font-size:.8rem}
+.skip{font-size:.85rem;color:var(--muted)}
+details.word{border-bottom:1px dashed var(--line);padding:6px 0}
+details.word summary{cursor:pointer;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;list-style:none}
+details.word summary::-webkit-details-marker{display:none}
+details.word summary::before{content:"▸";color:var(--muted);margin-right:4px}
+details.word[open] summary::before{content:"▾"}
+details.word summary b{flex:1;min-width:0}
+details.word summary span{color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
+.hist{list-style:none;margin:8px 0 4px 18px;padding:0;display:flex;flex-direction:column;gap:3px;font-size:.95rem}
+.hist li{display:flex;gap:10px;flex-wrap:wrap}
+.hist time{color:var(--muted);font-size:.85rem;min-width:92px;font-variant-numeric:tabular-nums}
+.hist .r-ok{color:var(--green)} .hist .r-near{color:var(--amber)} .hist .r-bad{color:var(--red)}
+.past{font-size:.9rem;color:var(--muted)}
+.past s{color:var(--red)}
+.seg{display:flex;gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:4px}
+.seg button{flex:1;font:inherit;font-weight:700;font-size:.95rem;border:none;background:transparent;color:var(--muted);padding:8px 6px;border-radius:9px;cursor:pointer}
+.seg button[aria-checked="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.seg button:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.seg.small button{font-size:.85rem;padding:6px}
+.play{font:inherit;font-weight:700;display:inline-flex;align-items:center;gap:10px;align-self:flex-start;border:2px solid var(--accent);color:var(--accent);background:transparent;border-radius:999px;padding:10px 18px;cursor:pointer}
+.play svg{width:22px;height:22px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts button{font:inherit;font-size:1.1rem;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px;cursor:pointer;min-width:0;overflow-wrap:anywhere}
+.opts button:hover:not(:disabled){border-color:var(--accent)}
+.opts button.right{border-color:var(--green);background:var(--green-bg)}
+.opts button.picked{border-color:var(--red);background:var(--red-bg)}
+.opts button:disabled{cursor:default}
+@media (max-width:380px){.opts{grid-template-columns:1fr}}
+.reveal{font-family:var(--display);font-size:1.5rem;font-weight:600;color:var(--accent)}
+.btn.good{background:var(--green);color:var(--card)}
+.tag{font-size:.75rem;border:1px solid var(--line);border-radius:6px;padding:0 6px;color:var(--muted)}
+.confirm{border:2px solid var(--red);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+@media (prefers-reduced-motion:reduce){.progress i{transition:none}}
+</style>
+
+<style>.example{font-size:1rem;color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap}.example i{font-style:normal;color:var(--ink)}.mini{font:inherit;font-size:.85rem;border:1px solid var(--line);background:transparent;color:var(--accent);border-radius:999px;padding:2px 10px;cursor:pointer}</style>
+<style>
+.phases{display:flex;gap:6px}
+.phases span{flex:1;text-align:center;font-size:.8rem;font-weight:700;padding:6px 4px;border-radius:8px;background:var(--new-bg);color:var(--muted)}
+.phases span.on{background:var(--accent);color:var(--accent-ink)}
+.phases span.done{background:var(--green-bg);color:var(--green)}
+.mcard{font:inherit;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:14px;cursor:pointer;display:flex;gap:12px;align-items:center}
+.mcard:hover,.mcard:focus-visible{border-color:var(--accent);outline:none}
+.mcard .ico{font-size:1.8rem;flex:none;width:44px;text-align:center}
+.mcard b{font-family:var(--display);font-size:1.15rem;display:block}
+.mcard small{color:var(--muted);font-size:.85rem}
+.mcard .st{margin-left:auto;font-size:.8rem;font-weight:700;border-radius:999px;padding:2px 10px;flex:none}
+.st.new{background:var(--new-bg);color:var(--muted)} .st.run{background:var(--amber-bg);color:var(--amber)} .st.ok{background:var(--green-bg);color:var(--green)}
+.wcards{display:flex;flex-wrap:wrap;gap:8px}
+.wc{font:inherit;font-size:1.15rem;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;line-height:1.2}
+.wc small{font-size:.75rem;color:var(--muted)}
+.wc[aria-pressed="true"]{border-color:var(--accent);background:var(--amber-bg)}
+.wc.right{border-color:var(--green);background:var(--green-bg)} .wc.wrongc{border-color:var(--red);background:var(--red-bg)}
+.wc .why{font-size:.75rem;color:var(--ink)}
+textarea{font:inherit;font-size:1.05rem;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);width:100%;box-sizing:border-box;min-height:84px;resize:vertical}
+textarea:focus,.inp:focus{outline:none;border-color:var(--accent)}
+.inp{font:inherit;font-size:1.15rem;padding:8px 10px;border:2px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);width:100%;box-sizing:border-box;min-width:0}
+.grid2{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center}
+.ev{border-bottom:1px dashed var(--line);padding:8px 0;display:flex;flex-direction:column;gap:6px}
+.ev .s{font-size:1.05rem} .ev .s b{color:var(--accent);background:var(--amber-bg);padding:0 3px;border-radius:4px}
+.ev .you{font-size:.9rem;color:var(--muted)} .ev .you code{font-family:inherit;color:var(--ink);font-weight:700}
+.pick{display:flex;gap:6px}
+.pick button{font:inherit;font-size:.9rem;font-weight:700;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer}
+.pick button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
+.mine{border-left:4px solid var(--accent);background:var(--paper);padding:10px 12px;border-radius:0 10px 10px 0;font-size:1rem}
+.mine i{display:block;font-style:normal;font-size:.8rem;color:var(--muted);font-weight:700}
+.rule{border:2px solid var(--green);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.rule h3{font-family:var(--display);margin:0;font-size:1.15rem;color:var(--green)}
+.rule p,.card p{margin:0}
+.sm.play{padding:6px 12px;font-size:.9rem} .sm.play svg{width:18px;height:18px}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tools button{font:inherit;font-size:.9rem;font-weight:700;border:2px dashed var(--accent);background:transparent;color:var(--accent);border-radius:999px;padding:6px 12px;cursor:pointer}
+.tools button:disabled{border-color:var(--line);color:var(--muted);cursor:default}
+.toolout{font-size:1rem;background:var(--paper);border-radius:8px;padding:8px 10px}
+.boxes{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;align-items:end;height:110px}
+.boxes div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.8rem;color:var(--muted);height:100%;justify-content:flex-end}
+.boxes i{display:block;width:100%;background:var(--accent);border-radius:6px 6px 0 0;min-height:3px}
+.boxes b{color:var(--ink);font-variant-numeric:tabular-nums}
+.note{font-size:.9rem;color:var(--muted);margin:0}
+.seg button{min-width:0;padding:8px 2px;font-size:clamp(.78rem,3.4vw,.95rem)}
+</style>
+<div class="wrap">
+  <a class="back" href="../">Zurück zum Sackmesser</a>
+  <h1><small>English 5 · Unit 1 – Getting together</small>Wort-Detektiv</h1>
+  <div class="sync" id="sync"><i></i><span>Lade Fortschritt …</span></div>
+  <div class="sync" id="voiceBox" hidden></div>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-tab="discover" aria-selected="true" type="button">Entdecken</button>
+    <button role="tab" data-tab="practice" aria-selected="false" type="button">Üben</button>
+    <button role="tab" data-tab="overview" aria-selected="false" type="button">Übersicht</button>
+  </div>
+  <div id="main" style="display:flex;flex-direction:column;gap:16px"></div>
+</div>
+<script>
+const D=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob("eyJXIjogW3siZyI6ICJtZSIsICJkZSI6ICJkZXIgTmFtZSIsICJlbiI6ICJuYW1lIiwgImV4IjogIldoYXQncyB5b3VyIG5hbWU/IiwgImgiOiAiV2llIGltIERldXRzY2hlbiwgYWJlciA8Yj5rbGVpbjwvYj4gZ2VzY2hyaWViZW4ifSwgeyJnIjogIm1lIiwgImRlIjogImRpZSBGYW1pbGllIiwgImVuIjogImZhbWlseSIsICJleCI6ICJNeSBmYW1pbHkgbmFtZSBpcyBLb25hci4iLCAiaCI6ICJmYW0taS1sPGI+eTwvYj46IGFtIFNjaGx1c3MgeSBzdGF0dCBpZSJ9LCB7ImciOiAibWUiLCAiZGUiOiAiSWNoIGtvbW1lIGF1cyAvIHZvbiDigKYiLCAiZW4iOiAiSSBhbSBmcm9tIOKApiIsICJhbHQiOiBbIkknbSBmcm9tIl0sICJjYXAiOiB0cnVlLCAiZXgiOiAiSSBhbSBmcm9tIFN3aXR6ZXJsYW5kLiIsICJoIjogIjxiPkk8L2I+IChpY2gpIHNjaHJlaWJ0IG1hbiBpbW1lciBncm9zcy4gS3VyeiBnZWh0IGF1Y2g6IEknbSBmcm9tIiwgIm0iOiAiY2FwIn0sIHsiZyI6ICJtZSIsICJkZSI6ICJXZXIg4oCmPyIsICJlbiI6ICJXaG8g4oCmPyIsICJleCI6ICJXaG8gaXMgaW4gdGhlIGNhbXAgd2l0aCB5b3U/IiwgImgiOiAiPGI+V2g8L2I+bzogbmFjaCBkZW0gVyBrb21tdCBlaW4gaCIsICJtIjogIndoIn0sIHsiZyI6ICJtZSIsICJkZSI6ICJkaWUgU2Nod2VzdGVyIiwgImVuIjogInNpc3RlciIsICJleCI6ICJJIGhhdmUgYSBzaXN0ZXIuIiwgImgiOiAicy1pLXMtdC08Yj5lcjwvYj4ifSwgeyJnIjogIm1lIiwgImRlIjogImRlciBCcnVkZXIiLCAiZW4iOiAiYnJvdGhlciIsICJleCI6ICJJIGhhdmUgYSBicm90aGVyLiIsICJoIjogImJyby08Yj50aDwvYj4tZXIgbWl0IHRoIn0sIHsiZyI6ICJtZSIsICJkZSI6ICJJY2ggbWFnIOKApiIsICJlbiI6ICJJIGxpa2Ug4oCmIiwgImNhcCI6IHRydWUsICJleCI6ICJJIGxpa2UgcGFpbnRpbmcuIiwgImgiOiAiPGI+STwvYj4gaW1tZXIgZ3Jvc3MuIGw8Yj5pPC9iPms8Yj5lPC9iPiBtaXQgc3R1bW1lbSBlIiwgIm0iOiAiY2FwIn0sIHsiZyI6ICJtZSIsICJkZSI6ICJJY2ggbGllYmUg4oCmIiwgImVuIjogIkkgbG92ZSDigKYiLCAiY2FwIjogdHJ1ZSwgImV4IjogIkkgbG92ZSBwbGF5aW5nIG11c2ljLiIsICJoIjogIjxiPkk8L2I+IGltbWVyIGdyb3NzLiBsPGI+bzwvYj52PGI+ZTwvYj4gbWl0IG8gdW5kIHN0dW1tZW0gZSIsICJtIjogImNhcCJ9LCB7ImciOiAiYXNrIiwgImRlIjogIldlbGNoZSDigKY/IC8gV2FzIOKApj8iLCAiZW4iOiAiV2hhdCDigKY/IiwgImV4IjogIldoYXQgbGFuZ3VhZ2VzIGRvIHlvdSBzcGVhaz8iLCAiaCI6ICI8Yj5XaDwvYj5hdDogbmFjaCBkZW0gVyBrb21tdCBlaW4gaCIsICJtIjogIndoIn0sIHsiZyI6ICJhc2siLCAiZGUiOiAiV2llIOKApj8iLCAiZW4iOiAiSG93IOKApj8iLCAiZXgiOiAiSG93IG9sZCBhcmUgeW91PyIsICJoIjogIkgtPGI+b3c8L2I+IiwgIm0iOiAid2gifSwgeyJnIjogImFzayIsICJkZSI6ICJXYW5uIOKApj8iLCAiZW4iOiAiV2hlbiDigKY/IiwgImV4IjogIldoZW4gaXMgeW91ciBiaXJ0aGRheT8iLCAiaCI6ICI8Yj5XaDwvYj5lbjogbmFjaCBkZW0gVyBrb21tdCBlaW4gaCwgZGFubiBlIiwgIm0iOiAid2gifSwgeyJnIjogImFzayIsICJkZSI6ICJXb2hlciDigKY/IiwgImVuIjogIldoZXJlIOKApiBmcm9tPyIsICJhbHQiOiBbIndoZXJlIGFyZSB5b3UgZnJvbSJdLCAiZXgiOiAiV2hlcmUgYXJlIHlvdSBmcm9tPyIsICJoIjogIjxiPldoPC9iPmVyZSBtaXQgaCB1bmQgc3R1bW1lbSBlLiA8Yj5mcm9tPC9iPiBrb21tdCBhbnMgRW5kZSEiLCAibSI6ICJ3aCJ9LCB7ImciOiAiYXNrIiwgImRlIjogImRlciBWYXRlciIsICJlbiI6ICJmYXRoZXIiLCAiZXgiOiAiTXkgZmF0aGVyIGlzIGZyb20gRnJhbmNlLiIsICJoIjogImY8Yj5hPC9iPi08Yj50aDwvYj4tZXIgbWl0IHRoIn0sIHsiZyI6ICJhc2siLCAiZGUiOiAiZGllIE11dHRlciIsICJlbiI6ICJtb3RoZXIiLCAiZXgiOiAiTXkgbW90aGVyIGlzIGZyb20gRW5nbGFuZC4iLCAiaCI6ICJtPGI+bzwvYj4tPGI+dGg8L2I+LWVyOiBtaXQgbywgbmljaHQgdSJ9LCB7ImciOiAiYXNrIiwgImRlIjogImRhcyBFbmdsaXNjaCIsICJlbiI6ICJFbmdsaXNoIiwgImNhcCI6IHRydWUsICJleCI6ICJJIHNwZWFrIEVuZ2xpc2guIiwgImgiOiAiU3ByYWNoZW4gc2NocmVpYnQgbWFuIGF1ZiBFbmdsaXNjaCA8Yj5ncm9zczwvYj4uIEFtIFNjaGx1c3MgPGI+LXNoPC9iPiIsICJtIjogImNhcCJ9LCB7ImciOiAiYXNrIiwgImRlIjogImRhcyBTY2h3ZWl6ZXJkZXV0c2NoIiwgImVuIjogIlN3aXNzIEdlcm1hbiIsICJjYXAiOiB0cnVlLCAiZXgiOiAiSSBzcGVhayBTd2lzcyBHZXJtYW4uIiwgImgiOiAiWndlaSBXw7ZydGVyLCBiZWlkZSA8Yj5ncm9zczwvYj46IFN3aTxiPnNzPC9iPiBHPGI+ZXI8L2I+bWFuIiwgIm0iOiAiY2FwIn0sIHsiZyI6ICJob2IiLCAiZGUiOiAiZGFzIEtsZXR0ZXJuIiwgImVuIjogImNsaW1iaW5nIiwgImV4IjogIkkgbGlrZSBjbGltYmluZy4iLCAiaCI6ICI8Yj5jPC9iPmxpbTxiPmI8L2I+aW5nOiBtaXQgYywgdW5kIGRhcyBiIGjDtnJ0IG1hbiBuaWNodCIsICJtIjogImluZyJ9LCB7ImciOiAiaG9iIiwgImRlIjogImRhcyBUYW56ZW4iLCAiZW4iOiAiZGFuY2luZyIsICJleCI6ICJJIGxpa2UgZGFuY2luZy4iLCAiaCI6ICJkYW48Yj5jPC9iPmluZyBtaXQgYyIsICJtIjogImluZyJ9LCB7ImciOiAiaG9iIiwgImRlIjogImRhcyBLb2NoZW4iLCAiZW4iOiAiY29va2luZyIsICJleCI6ICJJIGFtIGludGVyZXN0ZWQgaW4gY29va2luZy4iLCAiaCI6ICI8Yj5jPC9iPm9va2luZyBtaXQgYyB1bmQgRG9wcGVsLTxiPm88L2I+IiwgIm0iOiAiaW5nIn0sIHsiZyI6ICJob2IiLCAiZGUiOiAiZGFzIFJ1ZGVybiIsICJlbiI6ICJyb3dpbmciLCAiZXgiOiAiSSBsaWtlIHJvd2luZyBpbiB0aGUgYWZ0ZXJub29uLiIsICJoIjogInI8Yj5vdzwvYj5pbmcgbWl0IG93IiwgIm0iOiAiaW5nIn0sIHsiZyI6ICJob2IiLCAiZGUiOiAiZGFzIFJlaXRlbiIsICJlbiI6ICJob3JzZSByaWRpbmciLCAiZXgiOiAiSSBsb3ZlIGhvcnNlIHJpZGluZy4iLCAiaCI6ICJad2VpIFfDtnJ0ZXI6IGg8Yj5vcjwvYj5zPGI+ZTwvYj4gwrcgcjxiPmk8L2I+ZGluZyIsICJtIjogImluZyJ9LCB7ImciOiAiaG9iIiwgImRlIjogImRhcyBXYW5kZXJuIiwgImVuIjogImhpa2luZyIsICJleCI6ICJFbGVuYSBsb3ZlcyBoaWtpbmcgb24gU3VuZGF5cy4iLCAiaCI6ICJoPGI+aTwvYj5raW5nOiBkYXMgaSBrbGluZ3Qgd2llIMKrYWnCuyIsICJtIjogImluZyJ9LCB7ImciOiAiaG9iIiwgImRlIjogImRpZSBTY2hhdXNwaWVsZXJlaSIsICJlbiI6ICJhY3RpbmciLCAiZXgiOiAiSSBhbSBpbnRlcmVzdGVkIGluIGFjdGluZy4iLCAiaCI6ICJhPGI+YzwvYj50aW5nIG1pdCBjIiwgIm0iOiAiaW5nIn0sIHsiZyI6ICJob2IiLCAiZGUiOiAiZGFzIE1hbGVuIiwgImVuIjogInBhaW50aW5nIiwgImV4IjogIk9uIE1vbmRheSwgcGFpbnRpbmcgaXMgYXQgMjowMCBwLm0uIiwgImgiOiAicDxiPmFpPC9iPm50aW5nIG1pdCBhaSIsICJtIjogImluZyJ9LCB7ImciOiAiaG9iIiwgImRlIjogImRhcyBTZWdlbG4iLCAiZW4iOiAic2FpbGluZyIsICJleCI6ICJPbiBUdWVzZGF5LCBzYWlsaW5nIGlzIGF0IDk6MDAgYS5tLiIsICJoIjogInM8Yj5haTwvYj5saW5nIG1pdCBhaSIsICJtIjogImluZyJ9LCB7ImciOiAiZGF5IiwgImRlIjogIk1laW4gTGllYmxpbmdzdGFnIGlzdCDigKYiLCAiZW4iOiAiTXkgZmF2b3VyaXRlIGRheSBpcyDigKYiLCAiYWx0IjogWyJNeSBmYXZvcml0ZSBkYXkgaXMiXSwgImV4IjogIk15IGZhdm91cml0ZSBkYXkgaXMgU3VuZGF5LiIsICJoIjogImZhdjxiPm91PC9iPnJpdGUgbWl0IG91In0sIHsiZyI6ICJkYXkiLCAiZGUiOiAiTW9udGFnIiwgImVuIjogIk1vbmRheSIsICJjYXAiOiB0cnVlLCAiZXgiOiAiT24gTW9uZGF5LCBJIGdvIHN3aW1taW5nLiIsICJoIjogIldvY2hlbnRhZ2UgaW1tZXIgPGI+Z3Jvc3M8L2I+LiBBbSBTY2hsdXNzIDxiPi1kYXk8L2I+IiwgIm0iOiAiZGF5In0sIHsiZyI6ICJkYXkiLCAiZGUiOiAiRGllbnN0YWciLCAiZW4iOiAiVHVlc2RheSIsICJjYXAiOiB0cnVlLCAiZXgiOiAiT24gVHVlc2RheSwgZGFuY2luZyBpcyBhdCAzOjAwIHAubS4iLCAiaCI6ICJUPGI+dWU8L2I+c2RheSBtaXQgdWUiLCAibSI6ICJkYXkifSwgeyJnIjogImRheSIsICJkZSI6ICJNaXR0d29jaCIsICJlbiI6ICJXZWRuZXNkYXkiLCAiY2FwIjogdHJ1ZSwgImV4IjogIk15IGZhdm91cml0ZSBhY3Rpdml0eSBpcyBvbiBXZWRuZXNkYXkuIiwgImgiOiAiV2U8Yj5kPC9iPm5lc2RheTogZGFzIGQgaMO2cnQgbWFuIG5pY2h0ISIsICJtIjogImRheSJ9LCB7ImciOiAiZGF5IiwgImRlIjogIkRvbm5lcnN0YWciLCAiZW4iOiAiVGh1cnNkYXkiLCAiY2FwIjogdHJ1ZSwgImV4IjogIk9uIFRodXJzZGF5LCB3ZSBnbyByb3dpbmcuIiwgImgiOiAiPGI+VGg8L2I+dXJzZGF5IG1pdCBUaCB1bmQgdSIsICJtIjogImRheSJ9LCB7ImciOiAiZGF5IiwgImRlIjogIkZyZWl0YWciLCAiZW4iOiAiRnJpZGF5IiwgImNhcCI6IHRydWUsICJleCI6ICJFbGVuYSdzIGZhdm91cml0ZSBkYXkgaXMgRnJpZGF5LiIsICJoIjogIkZyPGI+aTwvYj5kYXkgbWl0IGksIG5pY2h0IGVpIiwgIm0iOiAiZGF5In0sIHsiZyI6ICJkYXkiLCAiZGUiOiAiU2Ftc3RhZyIsICJlbiI6ICJTYXR1cmRheSIsICJjYXAiOiB0cnVlLCAiZXgiOiAiT24gU2F0dXJkYXksIHdlIGdvIGNsaW1iaW5nLiIsICJoIjogIlM8Yj5hPC9iPnQ8Yj51cjwvYj5kYXkiLCAibSI6ICJkYXkifSwgeyJnIjogImRheSIsICJkZSI6ICJTb25udGFnIiwgImVuIjogIlN1bmRheSIsICJjYXAiOiB0cnVlLCAiZXgiOiAiSSBwbGFuIHRvIGFycml2ZSBvbiBTdW5kYXkgaW4gdGhlIGFmdGVybm9vbi4iLCAiaCI6ICJTPGI+dTwvYj5uZGF5IG1pdCB1IiwgIm0iOiAiZGF5In0sIHsiZyI6ICJkYXkiLCAiZGUiOiAiYW0gTW9yZ2VuIC8gYW0gVm9ybWl0dGFnIiwgImVuIjogImluIHRoZSBtb3JuaW5nIiwgImV4IjogIlNpbmdpbmcgaXMgaW4gdGhlIG1vcm5pbmcuIiwgImgiOiAiRHJlaSBXw7ZydGVyOiBpbiDCtyB0aGUgwrcgbTxiPm9yPC9iPm5pbmcifSwgeyJnIjogImRheSIsICJkZSI6ICJhbSBOYWNobWl0dGFnIiwgImVuIjogImluIHRoZSBhZnRlcm5vb24iLCAiZXgiOiAiU3dpbW1pbmcgaXMgaW4gdGhlIGFmdGVybm9vbi4iLCAiaCI6ICJhZnRlciArIG5vb24gPSA8Yj5hZnRlcm5vb248L2I+LCBlaW4gV29ydCBtaXQgRG9wcGVsLW8ifSwgeyJnIjogImxhbmQiLCAiZGUiOiAiZGllIFNjaHdlaXoiLCAiZW4iOiAiU3dpdHplcmxhbmQiLCAiY2FwIjogdHJ1ZSwgImV4IjogIkkgYW0gZnJvbSBTd2l0emVybGFuZC4iLCAiaCI6ICJTd2k8Yj50ejwvYj5lcmxhbmQ6IHR6IHdpZSBpbSBEZXV0c2NoZW4sIGFtIFNjaGx1c3MgLWxhbmQiLCAibSI6ICJjYXAifSwgeyJnIjogImxhbmQiLCAiZGUiOiAiRGV1dHNjaGxhbmQiLCAiZW4iOiAiR2VybWFueSIsICJjYXAiOiB0cnVlLCAiZXgiOiAiSGFtYnVyZyBpcyBhIGNpdHkgaW4gR2VybWFueS4iLCAiaCI6ICJHPGI+ZXI8L2I+bWFuPGI+eTwvYj46IGFtIFNjaGx1c3MgeSIsICJtIjogImNhcCJ9LCB7ImciOiAibGFuZCIsICJkZSI6ICLDlnN0ZXJyZWljaCIsICJlbiI6ICJBdXN0cmlhIiwgImNhcCI6IHRydWUsICJleCI6ICJWaWVubmEgaXMgaW4gQXVzdHJpYS4iLCAiaCI6ICI8Yj5BdTwvYj5zdHJpYSIsICJtIjogImNhcCJ9LCB7ImciOiAibGFuZCIsICJkZSI6ICJGcmFua3JlaWNoIiwgImVuIjogIkZyYW5jZSIsICJjYXAiOiB0cnVlLCAiZXgiOiAiTXkgZmF0aGVyIGlzIGZyb20gRnJhbmNlLiIsICJoIjogIkZyYW48Yj5jZTwvYj46IG1pdCBjIHVuZCBzdHVtbWVtIGUiLCAibSI6ICJjYXAifSwgeyJnIjogImxhbmQiLCAiZGUiOiAiSXRhbGllbiIsICJlbiI6ICJJdGFseSIsICJjYXAiOiB0cnVlLCAiZXgiOiAiWW91IGhhdmUgbWFueSBmcmllbmRzIGluIEl0YWx5LiIsICJoIjogIkl0PGI+YTwvYj5sPGI+eTwvYj46IG51ciBlaW4gbCwgYW0gU2NobHVzcyB5IiwgIm0iOiAiY2FwIn0sIHsiZyI6ICJsYW5kIiwgImRlIjogIlNwYW5pZW4iLCAiZW4iOiAiU3BhaW4iLCAiY2FwIjogdHJ1ZSwgImV4IjogIkVsZW5hIGlzIGZyb20gU3BhaW4uIiwgImgiOiAiU3A8Yj5haTwvYj5uIG1pdCBhaSIsICJtIjogImNhcCJ9LCB7ImciOiAibGFuZCIsICJkZSI6ICJQb3J0dWdhbCIsICJlbiI6ICJQb3J0dWdhbCIsICJjYXAiOiB0cnVlLCAiZXgiOiAiTGlzYm9uIGlzIGluIFBvcnR1Z2FsLiIsICJoIjogIldpZSBpbSBEZXV0c2NoZW4g4oCTIGFiZXIgZ3Jvc3MhIiwgIm0iOiAiY2FwIn0sIHsiZyI6ICJsYW5kIiwgImRlIjogIkVuZ2xhbmQiLCAiZW4iOiAiRW5nbGFuZCIsICJjYXAiOiB0cnVlLCAiZXgiOiAiTXkgbW90aGVyIGlzIGZyb20gRW5nbGFuZC4iLCAiaCI6ICJXaWUgaW0gRGV1dHNjaGVuIOKAkyBhYmVyIGdyb3NzISIsICJtIjogImNhcCJ9LCB7ImciOiAibGFuZCIsICJkZSI6ICJJcmxhbmQiLCAiZW4iOiAiSXJlbGFuZCIsICJjYXAiOiB0cnVlLCAiZXgiOiAiRHVibGluIGlzIGluIElyZWxhbmQuIiwgImgiOiAiSXI8Yj5lPC9iPmxhbmQ6IG1pdCBlIGluIGRlciBNaXR0ZSIsICJtIjogImNhcCJ9LCB7ImciOiAibGFuZCIsICJkZSI6ICJkaWUgTmllZGVybGFuZGUiLCAiZW4iOiAidGhlIE5ldGhlcmxhbmRzIiwgImNhcCI6IHRydWUsICJleCI6ICJBbXN0ZXJkYW0gaXMgaW4gdGhlIE5ldGhlcmxhbmRzLiIsICJoIjogIkltbWVyIG1pdCA8Yj50aGU8L2I+OiB0aGUgPGI+TjwvYj5ldGhlcmxhbmRzIiwgIm0iOiAiY2FwIiwgImFsdCI6IFsiTmV0aGVybGFuZHMiXX0sIHsiZyI6ICJsYW5kIiwgImRlIjogIkJlbGdpZW4iLCAiZW4iOiAiQmVsZ2l1bSIsICJjYXAiOiB0cnVlLCAiZXgiOiAiQnJ1c3NlbHMgaXMgaW4gQmVsZ2l1bS4iLCAiaCI6ICJCZWxnaTxiPnVtPC9iPiIsICJtIjogImNhcCJ9LCB7ImciOiAibGFuZCIsICJkZSI6ICJEw6RuZW1hcmsiLCAiZW4iOiAiRGVubWFyayIsICJjYXAiOiB0cnVlLCAiZXgiOiAiQ29wZW5oYWdlbiBpcyBpbiBEZW5tYXJrLiIsICJoIjogIkQ8Yj5lPC9iPm5tYXJrOiBtaXQgZSwgb2huZSDDpCIsICJtIjogImNhcCJ9LCB7ImciOiAibGFuZCIsICJkZSI6ICJTY2h3ZWRlbiIsICJlbiI6ICJTd2VkZW4iLCAiY2FwIjogdHJ1ZSwgImV4IjogIlN0b2NraG9sbSBpcyBpbiBTd2VkZW4uIiwgImgiOiAiUzxiPnc8L2I+ZWRlbjogbnVyIFN3LCBrZWluIGNoIiwgIm0iOiAiY2FwIn0sIHsiZyI6ICJsYW5kIiwgImRlIjogIk5vcndlZ2VuIiwgImVuIjogIk5vcndheSIsICJjYXAiOiB0cnVlLCAiZXgiOiAiT3NsbyBpcyBpbiBOb3J3YXkuIiwgImgiOiAiTm9yPGI+d2F5PC9iPiIsICJtIjogImNhcCJ9LCB7ImciOiAibGFuZCIsICJkZSI6ICJGaW5ubGFuZCIsICJlbiI6ICJGaW5sYW5kIiwgImNhcCI6IHRydWUsICJleCI6ICJIZWxzaW5raSBpcyBpbiBGaW5sYW5kLiIsICJoIjogIkZpPGI+bjwvYj5sYW5kOiBudXIgZWluIG4iLCAibSI6ICJjYXAifSwgeyJnIjogImxhbmQiLCAiZGUiOiAiUG9sZW4iLCAiZW4iOiAiUG9sYW5kIiwgImNhcCI6IHRydWUsICJleCI6ICJXYXJzYXcgaXMgaW4gUG9sYW5kLiIsICJoIjogIlBvbDxiPmFuZDwvYj4iLCAibSI6ICJjYXAifSwgeyJnIjogImxhbmQiLCAiZGUiOiAiR3JpZWNoZW5sYW5kIiwgImVuIjogIkdyZWVjZSIsICJjYXAiOiB0cnVlLCAiZXgiOiAiVG9tJ3MgbW90aGVyIGlzIGZyb20gR3JlZWNlLiIsICJoIjogIkdyPGI+ZWU8L2I+PGI+Y2U8L2I+OiBEb3BwZWwtZSwgZGFubiBjZSIsICJtIjogImNhcCJ9LCB7ImciOiAibGFuZCIsICJkZSI6ICJkaWUgVMO8cmtlaSIsICJlbiI6ICJUdXJrZXkiLCAiY2FwIjogdHJ1ZSwgImV4IjogIk15IGZhdGhlciBpcyBmcm9tIFR1cmtleS4iLCAiaCI6ICJUPGI+dXI8L2I+azxiPmV5PC9iPiIsICJtIjogImNhcCJ9LCB7ImciOiAibGFuZCIsICJkZSI6ICJVbmdhcm4iLCAiZW4iOiAiSHVuZ2FyeSIsICJjYXAiOiB0cnVlLCAiZXgiOiAiQnVkYXBlc3QgaXMgaW4gSHVuZ2FyeS4iLCAiaCI6ICI8Yj5IPC9iPnVuZ2FyeTogbWl0IEggdm9ybmUsIGFtIFNjaGx1c3MgeSIsICJtIjogImNhcCJ9LCB7ImciOiAibGFuZCIsICJkZSI6ICJLcm9hdGllbiIsICJlbiI6ICJDcm9hdGlhIiwgImNhcCI6IHRydWUsICJleCI6ICJaYWdyZWIgaXMgaW4gQ3JvYXRpYS4iLCAiaCI6ICI8Yj5DPC9iPnJvYXRpYTogbWl0IEMiLCAibSI6ICJjYXAifSwgeyJnIjogImxhbmQiLCAiZGUiOiAiU2xvd2VuaWVuIiwgImVuIjogIlNsb3ZlbmlhIiwgImNhcCI6IHRydWUsICJleCI6ICJManVibGphbmEgaXMgaW4gU2xvdmVuaWEuIiwgImgiOiAiU2xvPGI+djwvYj5lbmlhOiBtaXQgdiIsICJtIjogImNhcCJ9LCB7ImciOiAibGFuZCIsICJkZSI6ICJkaWUgU2xvd2FrZWkiLCAiZW4iOiAiU2xvdmFraWEiLCAiY2FwIjogdHJ1ZSwgImV4IjogIkJyYXRpc2xhdmEgaXMgaW4gU2xvdmFraWEuIiwgImgiOiAiU2xvPGI+djwvYj5hPGI+azwvYj5pYSIsICJtIjogImNhcCJ9LCB7ImciOiAibGFuZCIsICJkZSI6ICJSdXNzbGFuZCIsICJlbiI6ICJSdXNzaWEiLCAiY2FwIjogdHJ1ZSwgImV4IjogIk1vc2NvdyBpcyBpbiBSdXNzaWEuIiwgImgiOiAiUnU8Yj5zczwvYj5pYSIsICJtIjogImNhcCJ9LCB7ImciOiAibGFuZCIsICJkZSI6ICJSdW3DpG5pZW4iLCAiZW4iOiAiUm9tYW5pYSIsICJjYXAiOiB0cnVlLCAiZXgiOiAiQnVjaGFyZXN0IGlzIGluIFJvbWFuaWEuIiwgImgiOiAiUjxiPm88L2I+bWFuaWE6IG1pdCBvIiwgIm0iOiAiY2FwIn1dLCAiTSI6IHsiY2FwIjogeyJ3b3JkcyI6IFtbIm1vbmRheSIsICJNb250YWciLCAxLCAiT24gTW9uZGF5LCBJIGdvIHN3aW1taW5nLiJdLCBbInNpc3RlciIsICJTY2h3ZXN0ZXIiLCAwLCAiSSBoYXZlIGEgc2lzdGVyLiJdLCBbImkiLCAiaWNoIiwgMSwgIkkgbGlrZSBwYWludGluZy4iXSwgWyJlbmdsaXNoIiwgIkVuZ2xpc2NoIiwgMSwgIkkgc3BlYWsgRW5nbGlzaC4iXSwgWyJjbGltYmluZyIsICJLbGV0dGVybiIsIDAsICJJIGxpa2UgY2xpbWJpbmcuIl0sIFsibmFtZSIsICJOYW1lIiwgMCwgIldoYXQncyB5b3VyIG5hbWU/Il0sIFsiZnJpZGF5IiwgIkZyZWl0YWciLCAxLCAiRWxlbmEncyBmYXZvdXJpdGUgZGF5IGlzIEZyaWRheS4iXSwgWyJmYW1pbHkiLCAiRmFtaWxpZSIsIDAsICJNeSBmYW1pbHkgbmFtZSBpcyBLb25hci4iXSwgWyJzd2lzcyBnZXJtYW4iLCAiU2Nod2VpemVyZGV1dHNjaCIsIDEsICJJIHNwZWFrIFN3aXNzIEdlcm1hbi4iXSwgWyJicm90aGVyIiwgIkJydWRlciIsIDAsICJJIGhhdmUgYSBicm90aGVyLiJdLCBbInN1bmRheSIsICJTb25udGFnIiwgMSwgIk15IGZhdm91cml0ZSBkYXkgaXMgU3VuZGF5LiJdLCBbImZhdGhlciIsICJWYXRlciIsIDAsICJNeSBmYXRoZXIgaXMgZnJvbSBGcmFuY2UuIl1dLCAidHJhbnNmZXIiOiBbWyJmcmVuY2giLCAiRnJhbnrDtnNpc2NoIiwgMSwgIlNwcmFjaGUg4oCTIHdpZSBFbmdsaXNoIl0sIFsiZG9nIiwgIkh1bmQiLCAwLCAiTm9tZW4g4oCTIGtsZWluIl0sIFsibWFyY2giLCAiTcOkcnoiLCAxLCAiTW9uYXQg4oCTIHdpZSBkaWUgV29jaGVudGFnZSBncm9zcyJdLCBbInRlYWNoZXIiLCAiTGVocmVyaW4iLCAwLCAiTm9tZW4g4oCTIGtsZWluIl0sIFsiaXRhbHkiLCAiSXRhbGllbiIsIDEsICJMYW5kIOKAkyB3aWUgU3dpdHplcmxhbmQiXSwgWyJzY2hvb2wiLCAiU2NodWxlIiwgMCwgIk5vbWVuIOKAkyBrbGVpbiJdLCBbInRvbSIsICJUb20gKGVpbiBOYW1lKSIsIDEsICJOYW1lIGVpbmVyIFBlcnNvbiJdLCBbImFwcGxlIiwgIkFwZmVsIiwgMCwgIk5vbWVuIOKAkyBrbGVpbiJdXX0sICJ3aCI6IHsid29yZHMiOiBbWyJXZXI/IiwgIldobyIsICJXaG8gaXMgaW4gdGhlIGNhbXAgd2l0aCB5b3U/Il0sIFsiV2FzPyAvIFdlbGNoZT8iLCAiV2hhdCIsICJXaGF0IGlzIHlvdXIgaG9iYnk/Il0sIFsiV28/IC8gV29oZXI/IiwgIldoZXJlIiwgIldoZXJlIGFyZSB5b3UgZnJvbT8iXSwgWyJXaWU/IiwgIkhvdyIsICJIb3cgb2xkIGFyZSB5b3U/Il1dLCAidHJhbnNmZXIiOiBbWyJXYW5uPyIsICJXaGVuIiwgIkF1Y2ggZWluIFdoLVdvcnQ6IFdoZW4iXSwgWyJXYXJ1bT8iLCAiV2h5IiwgIkF1Y2ggZWluIFdoLVdvcnQ6IFdoeSJdLCBbIldlbGNoZT8gKHZvbiB6d2VpZW4pIiwgIldoaWNoIiwgIkF1Y2ggZWluIFdoLVdvcnQ6IFdoaWNoIl1dfSwgImluZyI6IHsid29yZHMiOiBbWyJjbGltYiIsICJrbGV0dGVybiIsICJjbGltYmluZyIsICJJIGxpa2UgY2xpbWJpbmcuIl0sIFsiZGFuY2UiLCAidGFuemVuIiwgImRhbmNpbmciLCAiSSBsaWtlIGRhbmNpbmcuIl0sIFsicmlkZSIsICJyZWl0ZW4iLCAicmlkaW5nIiwgIkkgbG92ZSBob3JzZSByaWRpbmcuIl0sIFsiaGlrZSIsICJ3YW5kZXJuIiwgImhpa2luZyIsICJFbGVuYSBsb3ZlcyBoaWtpbmcgb24gU3VuZGF5cy4iXSwgWyJzd2ltIiwgInNjaHdpbW1lbiIsICJzd2ltbWluZyIsICJTd2ltbWluZyBpcyBpbiB0aGUgYWZ0ZXJub29uLiJdLCBbImNvb2siLCAia29jaGVuIiwgImNvb2tpbmciLCAiSSBhbSBpbnRlcmVzdGVkIGluIGNvb2tpbmcuIl1dLCAidHJhbnNmZXIiOiBbWyJzaW5nIiwgInNpbmdlbiIsICJzaW5naW5nIiwgImVpbmZhY2ggKyBpbmciXSwgWyJza2F0ZSIsICJza2F0ZW4iLCAic2thdGluZyIsICJzdHVtbWVzIGUgZsOkbGx0IHdlZyJdLCBbInJ1biIsICJyZW5uZW4iLCAicnVubmluZyIsICJrdXJ6ZXMgV29ydDogbiB2ZXJkb3BwZWxuIl0sIFsicmVhZCIsICJsZXNlbiIsICJyZWFkaW5nIiwgImVpbmZhY2ggKyBpbmciXSwgWyJ3cml0ZSIsICJzY2hyZWliZW4iLCAid3JpdGluZyIsICJzdHVtbWVzIGUgZsOkbGx0IHdlZyJdLCBbInBsYXkiLCAic3BpZWxlbiIsICJwbGF5aW5nIiwgImVpbmZhY2ggKyBpbmciXV19LCAiZGF5IjogeyJ3b3JkcyI6IFtbIk1vbnRhZyIsICJNb25kYXkiXSwgWyJEaWVuc3RhZyIsICJUdWVzZGF5Il0sIFsiTWl0dHdvY2giLCAiV2VkbmVzZGF5Il0sIFsiRG9ubmVyc3RhZyIsICJUaHVyc2RheSJdLCBbIkZyZWl0YWciLCAiRnJpZGF5Il0sIFsiU2Ftc3RhZyIsICJTYXR1cmRheSJdLCBbIlNvbm50YWciLCAiU3VuZGF5Il1dLCAidHJhbnNmZXIiOiBbWyJiaXJ0aCIsICJHZWJ1cnQiLCAiR2VidXJ0c3RhZyIsICJiaXJ0aGRheSIsICJiaXJ0aCArIGRheSJdLCBbInRvIiwgInp1IiwgImhldXRlICh3w7ZydGxpY2g6IMKrenUgVGFnwrspIiwgInRvZGF5IiwgInRvICsgZGF5Il0sIFsid2VlayIsICJXb2NoZSIsICJXZXJrdGFnIChXb2NoZW50YWcpIiwgIndlZWtkYXkiLCAid2VlayArIGRheSJdXX0sICJmdyI6IHsid29yZHMiOiBbWyJNeSBiZXN0IGZyaWVuZCBpcyBMdWlzLiIsICJXaG8iLCAiV2hvIGlzIHlvdXIgYmVzdCBmcmllbmQ/Il0sIFsiSSBsaXZlIGluIEJlcm4uIiwgIldoZXJlIiwgIldoZXJlIGRvIHlvdSBsaXZlPyJdLCBbIk15IGJpcnRoZGF5IGlzIGluIE1heS4iLCAiV2hlbiIsICJXaGVuIGlzIHlvdXIgYmlydGhkYXk/Il0sIFsiSSBhbSBlbGV2ZW4geWVhcnMgb2xkLiIsICJIb3ciLCAiSG93IG9sZCBhcmUgeW91PyJdLCBbIk15IG5hbWUgaXMgUGF1bGEuIiwgIldoYXQiLCAiV2hhdCBpcyB5b3VyIG5hbWU/Il0sIFsiSSBsaXZlIHdpdGggbXkgbXVtIGFuZCBteSBkYWQuIiwgIldobyIsICJXaG8gbGl2ZXMgd2l0aCB5b3U/Il0sIFsiSSBhbSBmcm9tIEl0YWx5LiIsICJXaGVyZSIsICJXaGVyZSBhcmUgeW91IGZyb20/Il0sIFsiSSBnZXQgdXAgYXQgNyBvJ2Nsb2NrLiIsICJXaGVuIiwgIldoZW4gZG8geW91IGdldCB1cD8iXSwgWyJJdCdzIDggbydjbG9jay4iLCAiV2hhdCIsICJXaGF0IHRpbWUgaXMgaXQ/Il1dLCAidHJhbnNmZXIiOiBbWyJfX18gaXMgeW91ciB0ZWFjaGVyPyDigJMgTXJzIE1laWVyLiIsICJXaG8iLCAiRWluZSBQZXJzb24g4oaSIFdobyJdLCBbIl9fXyBpcyB0aGUgcGFydHk/IOKAkyBPbiBGcmlkYXkuIiwgIldoZW4iLCAiRWluZSBaZWl0IOKGkiBXaGVuIl0sIFsiX19fIGlzIHRoZSBjYXQ/IOKAkyBVbmRlciB0aGUgdGFibGUuIiwgIldoZXJlIiwgIkVpbiBPcnQg4oaSIFdoZXJlIl0sIFsiX19fIGlzIHlvdXIgZmF2b3VyaXRlIGNvbG91cj8g4oCTIEJsdWUuIiwgIldoYXQiLCAiRWluZSBTYWNoZSDihpIgV2hhdCJdLCBbIl9fXyBhcmUgeW91PyDigJMgSSdtIGZpbmUsIHRoYW5rcy4iLCAiSG93IiwgIldpZSBnZWh0IGVzPyDihpIgSG93Il0sIFsiX19fIHBsYXlzIGZvb3RiYWxsIHdpdGggeW91PyDigJMgTXkgYnJvdGhlci4iLCAiV2hvIiwgIkVpbmUgUGVyc29uIOKGkiBXaG8iXV19LCAiYmgiOiB7ImV2aWRlbmNlIjogW1siSSdtIGEgZm9vdGJhbGwgZmFuLiIsICInbSIsICJiZSJdLCBbIkFyZSB5b3UgdGlyZWQ/IiwgIkFyZSIsICJiZSJdLCBbIk15IG1vdGhlciBpcyBpbiB0aGUga2l0Y2hlbi4iLCAiaXMiLCAiYmUiXSwgWyJJdCBpcyBTdW5kYXkgdG9kYXkuIiwgImlzIiwgImJlIl0sIFsiV2UgYXJlIGhlcmUuIiwgImFyZSIsICJiZSJdLCBbIlRoZXkgYXJlIGluIHRoZSBjYXIuIiwgImFyZSIsICJiZSJdLCBbIkkgaGF2ZSBhIEdlcm1hbiBjYXIuIiwgImhhdmUiLCAiaGF2ZSJdLCBbIllvdSBoYXZlIG1hbnkgZnJpZW5kcyBpbiBJdGFseS4iLCAiaGF2ZSIsICJoYXZlIl0sIFsiUGV0ZXIgaGFzIGEgbmV3IGJpa2UuIiwgImhhcyIsICJoYXZlIl0sIFsiV2UgaGF2ZSBhIGJlYXV0aWZ1bCBob3VzZS4iLCAiaGF2ZSIsICJoYXZlIl0sIFsiU2FsbHkgYW5kIExpbHkgaGF2ZSBibGFjayBkb2dzLiIsICJoYXZlIiwgImhhdmUiXSwgWyJNeSBzaXN0ZXIgaGFzIGJsb25kZSBoYWlyLiIsICJoYXMiLCAiaGF2ZSJdXSwgInRhYmxlIjogeyJiZSI6IHsiSSI6ICJhbSIsICJ5b3UiOiAiYXJlIiwgImhlIjogImlzIiwgIndlIjogImFyZSIsICJ0aGV5IjogImFyZSJ9LCAiaGF2ZSI6IHsiSSI6ICJoYXZlIiwgInlvdSI6ICJoYXZlIiwgImhlIjogImhhcyIsICJ3ZSI6ICJoYXZlIiwgInRoZXkiOiAiaGF2ZSJ9fSwgInRyeSI6IFtbIlNpZSBoYXQgZWluZW4gQnJ1ZGVyLiIsICJTaGUgX19fIGEgYnJvdGhlci4iLCAiaGUiLCAiaGF2ZSJdLCBbIkljaCBiaW4gMTEgSmFocmUgYWx0LiIsICJJIF9fXyAxMSB5ZWFycyBvbGQuIiwgIkkiLCAiYmUiXSwgWyJNYXJpYSB1bmQgVG9tIHNpbmQgRnJldW5kZS4iLCAiTWFyaWEgYW5kIFRvbSBfX18gZnJpZW5kcy4iLCAidGhleSIsICJiZSJdLCBbIk1laW4gSHVuZCBoYXQgZWluZW4gQmFsbC4iLCAiTXkgZG9nIF9fXyBhIGJhbGwuIiwgImhlIiwgImhhdmUiXSwgWyJEdSBiaXN0IG1laW5lIFNjaHdlc3Rlci4iLCAiWW91IF9fXyBteSBzaXN0ZXIuIiwgInlvdSIsICJiZSJdXSwgInRyYW5zZmVyIjogW1siTWVpbiBWYXRlciBpc3QgYXVzIEl0YWxpZW4uIiwgIk15IGZhdGhlciBfX18gZnJvbSBJdGFseS4iLCAiaXMiLCAiTXkgZmF0aGVyID0gaGUg4oaSIGlzIl0sIFsiV2lyIGhhYmVuIGVpbmUgS2F0emUuIiwgIldlIF9fXyBhIGNhdC4iLCAiaGF2ZSIsICJ3ZSDihpIgaGF2ZSJdLCBbIlRvbSB1bmQgQW5uYSBzaW5kIGluIGRlciBTY2h1bGUuIiwgIlRvbSBhbmQgQW5uYSBfX18gYXQgc2Nob29sLiIsICJhcmUiLCAiVG9tIGFuZCBBbm5hID0gdGhleSDihpIgYXJlIl0sIFsiRWxlbmEgaGF0IGVpbiBQZmVyZC4iLCAiRWxlbmEgX19fIGEgaG9yc2UuIiwgImhhcyIsICJFbGVuYSA9IHNoZSDihpIgaGFzIl0sIFsiSWNoIGhhYmUgZWluZW4gQnJ1ZGVyLiIsICJJIF9fXyBhIGJyb3RoZXIuIiwgImhhdmUiLCAiSSDihpIgaGF2ZSJdLCBbIklzdCBlcyBNb250YWc/IiwgIl9fXyBpdCBNb25kYXk/IiwgImlzIiwgIml0IOKGkiBpcyJdXX19LCAiVCI6IHsiZnciOiBbWyJfX18gaXMgeW91ciBuYW1lPyIsICJNeSBuYW1lIGlzIFBhdWxhLiIsIFsiV2hhdCJdLCAidGhpbmciXSwgWyJfX18gb2xkIGFyZSB5b3U/IiwgIkkgYW0gZWxldmVuIHllYXJzIG9sZC4iLCBbIkhvdyJdLCAiaG93Il0sIFsiX19fIGFyZSB5b3UgZnJvbT8iLCAiSSBhbSBmcm9tIFN3aXR6ZXJsYW5kLiIsIFsiV2hlcmUiXSwgInBsYWNlIl0sIFsiX19fIGxpdmVzIGluIHlvdXIgaG91c2Ugd2l0aCB5b3U/IiwgIk15IG11bSwgbXkgZGFkIGFuZCBteSBwdXBweS4iLCBbIldobyJdLCAicGVyc29uIl0sIFsiX19fIGlzIHlvdXIgYmlydGhkYXk/IiwgIk15IGJpcnRoZGF5IGlzIGluIFNlcHRlbWJlci4iLCBbIldoZW4iXSwgInRpbWUiXSwgWyJfX18gbGFuZ3VhZ2VzIGRvIHlvdSBzcGVhaz8iLCAiSSBzcGVhayBTd2lzcyBHZXJtYW4gYW5kIEZyZW5jaC4iLCBbIldoYXQiXSwgInRoaW5nIl0sIFsiX19fIGlzIHlvdXIgYmVzdCBmcmllbmQ/IiwgIk15IGJlc3QgZnJpZW5kcyBhcmUgV2ltIGFuZCBMdWkuIiwgWyJXaG8iXSwgInBlcnNvbiJdLCBbIl9fXyBpcyB5b3VyIG1vdGhlciBmcm9tPyIsICJNeSBtb3RoZXIgaXMgZnJvbSBCZXJuLiIsIFsiV2hlcmUiXSwgInBsYWNlIl0sIFsiX19fIGlzIHlvdXIgZmF2b3VyaXRlIGZvb2Q/IiwgIk15IGZhdm91cml0ZSBmb29kIGlzIHBpenphLiIsIFsiV2hhdCJdLCAidGhpbmciXSwgWyJfX18gb2xkIGlzIHlvdXIgYnJvdGhlcj8iLCAiTXkgYnJvdGhlciBpcyA4IHllYXJzIG9sZC4iLCBbIkhvdyJdLCAiaG93Il0sIFsiX19fIGRvIHlvdSBnZXQgdXAgaW4gdGhlIG1vcm5pbmc/IiwgIkkgZ2V0IHVwIGF0IDc6MzAgYS5tLiIsIFsiV2hlbiJdLCAidGltZSJdLCBbIl9fXyBkbyB5b3UgbGl2ZT8iLCAiSW4gUGFyaXMuIiwgWyJXaGVyZSJdLCAicGxhY2UiXSwgWyJfX18gdGltZSBpcyBpdD8iLCAiSXQncyA4IG8nY2xvY2suIiwgWyJXaGF0Il0sICJ0aGluZyJdLCBbIl9fXyBpcyB0aGF0PyIsICJUaGF0IGlzIG15IHRlYWNoZXIuIiwgWyJXaG8iXSwgInBlcnNvbiJdLCBbIl9fXyBpcyB5b3VyIGZhdm91cml0ZSBzcG9ydD8iLCAiRm9vdGJhbGwuIiwgWyJXaGF0Il0sICJ0aGluZyJdLCBbIl9fXyBkbyB5b3UgY29tZSBmcm9tPyIsICJGcm9tIFN3aXR6ZXJsYW5kLiIsIFsiV2hlcmUiXSwgInBsYWNlIl1dLCAiYmgiOiBbWyJNeSBtb3RoZXIgX19fIGluIHRoZSBraXRjaGVuLiIsICJNZWluZSBNdXR0ZXIgaXN0IGluIGRlciBLw7xjaGUuIiwgWyJpcyJdLCAiTXkgbW90aGVyID0gc2hlIOKGkiBpcyJdLCBbIlRoZSBwdXBpbHMgX19fIG5vdCBhdCBzY2hvb2wgdG9kYXkuIiwgIkRpZSBTY2jDvGxlciBzaW5kIGhldXRlIG5pY2h0IGluIGRlciBTY2h1bGUuIiwgWyJhcmUiXSwgIlRoZSBwdXBpbHMgPSB0aGV5IOKGkiBhcmUiXSwgWyJJIF9fXyBhIGZvb3RiYWxsIGZhbi4iLCAiSWNoIGJpbiBlaW4gRnVzc2JhbGxmYW4uIiwgWyJhbSIsICInbSIsICJtIl0sICJJIOKGkiBhbSJdLCBbIkl0IF9fXyBTdW5kYXkgdG9kYXkuIiwgIkhldXRlIGlzdCBTb25udGFnLiIsIFsiaXMiXSwgIml0IOKGkiBpcyJdLCBbIlRoZXkgX19fIGluIHRoZSBjYXIuIiwgIlNpZSBzaW5kIGltIEF1dG8uIiwgWyJhcmUiXSwgInRoZXkg4oaSIGFyZSJdLCBbIl9fXyB5b3UgZnJvbSBOZXcgWW9yaz8iLCAiQmlzdCBkdSBhdXMgTmV3IFlvcms/IiwgWyJBcmUiXSwgInlvdSDihpIgYXJlIl0sIFsiTWFuY2hlc3RlciBhbmQgTG9uZG9uIF9fXyBjaXRpZXMgaW4gRW5nbGFuZC4iLCAiTWFuY2hlc3RlciB1bmQgTG9uZG9uIHNpbmQgU3TDpGR0ZSBpbiBFbmdsYW5kLiIsIFsiYXJlIl0sICJNYW5jaGVzdGVyIGFuZCBMb25kb24gPSB0aGV5IOKGkiBhcmUiXSwgWyJJIF9fXyAxMSB5ZWFycyBvbGQuIiwgIkljaCBiaW4gMTEgSmFocmUgYWx0LiIsIFsiYW0iLCAiJ20iLCAibSJdLCAiSSDihpIgYW0iXSwgWyJXaGF0IHRpbWUgX19fIGl0PyIsICJXaWUgc3DDpHQgaXN0IGVzPyIsIFsiaXMiXSwgIml0IOKGkiBpcyJdLCBbIlNhbmRyYSBfX18gYXQgc2Nob29sIHRvZGF5LiIsICJTYW5kcmEgaXN0IGhldXRlIGluIGRlciBTY2h1bGUuIiwgWyJpcyJdLCAiU2FuZHJhID0gc2hlIOKGkiBpcyJdLCBbIldlIF9fXyBhIGJlYXV0aWZ1bCBob3VzZSBuZWFyIHRoZSBsYWtlLiIsICJXaXIgaGFiZW4gZWluIHNjaMO2bmVzIEhhdXMgYW0gU2VlLiIsIFsiaGF2ZSJdLCAid2Ug4oaSIGhhdmUiXSwgWyJQZXRlciBfX18gYSBuZXcgYmlrZS4iLCAiUGV0ZXIgaGF0IGVpbiBuZXVlcyBWZWxvLiIsIFsiaGFzIl0sICJQZXRlciA9IGhlIOKGkiBoYXMiXSwgWyJTYWxseSBhbmQgTGlseSBfX18gYmxhY2sgZG9ncy4iLCAiU2FsbHkgdW5kIExpbHkgaGFiZW4gc2Nod2FyemUgSHVuZGUuIiwgWyJoYXZlIl0sICJTYWxseSBhbmQgTGlseSA9IHRoZXkg4oaSIGhhdmUiXSwgWyJNeSBzaXN0ZXIgX19fIGJsb25kZSBoYWlyLiIsICJNZWluZSBTY2h3ZXN0ZXIgaGF0IGJsb25kZSBIYWFyZS4iLCBbImhhcyJdLCAiTXkgc2lzdGVyID0gc2hlIOKGkiBoYXMiXSwgWyJTaGUgX19fIGEgYnJvdGhlci4iLCAiU2llIGhhdCBlaW5lbiBCcnVkZXIuIiwgWyJoYXMiXSwgInNoZSDihpIgaGFzIl0sIFsiSSBfX18gYSBHZXJtYW4gY2FyLiIsICJJY2ggaGFiZSBlaW4gZGV1dHNjaGVzIEF1dG8uIiwgWyJoYXZlIl0sICJJIOKGkiBoYXZlIl0sIFsiU3VlIGlzIHRpcmVkLiBTaGUgX19fIGEgY29sZC4iLCAiU3VlIGlzdCBtw7xkZS4gU2llIGhhdCBlaW5lIEVya8OkbHR1bmcuIiwgWyJoYXMiXSwgInNoZSDihpIgaGFzIl0sIFsiWW91IF9fXyBtYW55IGZyaWVuZHMgaW4gSXRhbHkuIiwgIkR1IGhhc3QgdmllbGUgRnJldW5kZSBpbiBJdGFsaWVuLiIsIFsiaGF2ZSJdLCAieW91IOKGkiBoYXZlIl0sIFsiTXkgbmVpZ2hib3VyJ3MgaG91c2UgX19fIGEgYmlnIGdhcmRlbi4iLCAiRGFzIEhhdXMgbWVpbmVzIE5hY2hiYXJuIGhhdCBlaW5lbiBncm9zc2VuIEdhcnRlbi4iLCBbImhhcyJdLCAidGhlIGhvdXNlID0gaXQg4oaSIGhhcyJdLCBbIllvdSBfX18gbXkgc2lzdGVyLiIsICJEdSBiaXN0IG1laW5lIFNjaHdlc3Rlci4iLCBbImFyZSJdLCAieW91IOKGkiBhcmUiXSwgWyJXZSBfX18gYSBmYW1pbHkuIiwgIldpciBzaW5kIGVpbmUgRmFtaWxpZS4iLCBbImFyZSJdLCAid2Ug4oaSIGFyZSJdXSwgImFzayI6IFtbIk15IG5hbWUgaXMgUGF1bGEuIiwgWyJ3aGF0IGlzIHlvdXIgbmFtZSIsICJ3aGF0J3MgeW91ciBuYW1lIl0sICJXaGF0Il0sIFsiSSBzcGVhayBTd2lzcyBHZXJtYW4gYW5kIEZyZW5jaC4iLCBbIndoYXQgbGFuZ3VhZ2VzIGRvIHlvdSBzcGVhayJdLCAiV2hhdCJdLCBbIkkgcGxheSBpY2UtaG9ja2V5IGFuZCBJIGxpa2UgcmVhZGluZy4iLCBbIndoYXQgYXJlIHlvdXIgaG9iYmllcyIsICJ3aGF0IGlzIHlvdXIgaG9iYnkiLCAid2hhdCdzIHlvdXIgaG9iYnkiXSwgIldoYXQiXSwgWyJJIGFtIHR3ZWx2ZSB5ZWFycyBvbGQuIiwgWyJob3cgb2xkIGFyZSB5b3UiXSwgIkhvdyJdLCBbIkkgYW0gZnJvbSBJbmRpYS4iLCBbIndoZXJlIGFyZSB5b3UgZnJvbSIsICJ3aGVyZSBkbyB5b3UgY29tZSBmcm9tIl0sICJXaGVyZSJdLCBbIkkgbGl2ZSB3aXRoIG15IG11bSwgbXkgZGFkIGFuZCBteSBwdXBweS4iLCBbIndobyBsaXZlcyBpbiB5b3VyIGhvdXNlIHdpdGggeW91IiwgIndobyBsaXZlcyB3aXRoIHlvdSIsICJ3aG8gZG8geW91IGxpdmUgd2l0aCJdLCAiV2hvIl0sIFsiTXkgYmlydGhkYXkgaXMgaW4gU2VwdGVtYmVyLiIsIFsid2hlbiBpcyB5b3VyIGJpcnRoZGF5IiwgIndoZW4ncyB5b3VyIGJpcnRoZGF5Il0sICJXaGVuIl0sIFsiSSBhbSBTd2lzcy4iLCBbIndoZXJlIGFyZSB5b3UgZnJvbSIsICJ3aGVyZSBkbyB5b3UgY29tZSBmcm9tIl0sICJXaGVyZSJdLCBbIk15IGJlc3QgZnJpZW5kIGlzIFRvbS4iLCBbIndobyBpcyB5b3VyIGJlc3QgZnJpZW5kIiwgIndobydzIHlvdXIgYmVzdCBmcmllbmQiXSwgIldobyJdLCBbIkkgbGl2ZSBpbiBCZXJuLiIsIFsid2hlcmUgZG8geW91IGxpdmUiXSwgIldoZXJlIl1dLCAiYW5zIjogW1siV2hhdCBpcyB5b3VyIG5hbWU/IiwgIldpZSBoZWlzc3QgZHU/IiwgW1sibXkgbmFtZSBpc3xpIGFtfGknbSIsICJCZWdpbm5lIG1pdCDCq015IG5hbWUgaXMg4oCmwrsiXV0sICJNeSBuYW1lIGlzIExpbm8uIl0sIFsiSG93IG9sZCBhcmUgeW91PyIsICJXaWUgYWx0IGJpc3QgZHU/IiwgW1siXFxiKGkgYW18aSdtKVxcYiIsICJCZWdpbm5lIG1pdCDCq0kgYW0g4oCmwrsiXSwgWyJ5ZWFycz8gb2xkIiwgIkFtIFNjaGx1c3M6IMKr4oCmIHllYXJzIG9sZC7CuyJdXSwgIkkgYW0gMTEgeWVhcnMgb2xkLiJdLCBbIldoZXJlIGFyZSB5b3UgZnJvbT8iLCAiV29oZXIga29tbXN0IGR1PyIsIFtbIlxcYihpIGFtfGknbSkgZnJvbVxcYiIsICJCZWdpbm5lIG1pdCDCq0kgYW0gZnJvbSDigKbCuyJdXSwgIkkgYW0gZnJvbSBTd2l0emVybGFuZC4iXSwgWyJXaG8gaXMgeW91ciBiZXN0IGZyaWVuZD8iLCAiV2VyIGlzdCBkZWluIGJlc3RlciBGcmV1bmQ/IiwgW1sibXkgYmVzdCBmcmllbmRzPyAoaXN8YXJlKSIsICJCZWdpbm5lIG1pdCDCq015IGJlc3QgZnJpZW5kIGlzIOKApsK7Il1dLCAiTXkgYmVzdCBmcmllbmQgaXMgV2ltLiJdLCBbIldoYXQgaXMgeW91ciBmYXZvdXJpdGUgZm9vZD8iLCAiV2FzIGlzdCBkZWluIExpZWJsaW5nc2Vzc2VuPyIsIFtbIm15IGZhdm91P3JpdGUgZm9vZCBpcyIsICJCZWdpbm5lIG1pdCDCq015IGZhdm91cml0ZSBmb29kIGlzIOKApsK7Il1dLCAiTXkgZmF2b3VyaXRlIGZvb2QgaXMgcGl6emEuIl0sIFsiV2hlbiBpcyB5b3VyIGJpcnRoZGF5PyIsICJXYW5uIGhhc3QgZHUgR2VidXJ0c3RhZz8iLCBbWyJteSBiaXJ0aGRheSBpcyIsICJCZWdpbm5lIG1pdCDCq015IGJpcnRoZGF5IGlzIGluIOKApsK7Il1dLCAiTXkgYmlydGhkYXkgaXMgaW4gTWF5LiJdLCBbIldoYXQgbGFuZ3VhZ2VzIGRvIHlvdSBzcGVhaz8iLCAiV2VsY2hlIFNwcmFjaGVuIHNwcmljaHN0IGR1PyIsIFtbIlxcYmkgc3BlYWtcXGIiLCAiQmVnaW5uZSBtaXQgwqtJIHNwZWFrIOKApsK7Il1dLCAiSSBzcGVhayBTd2lzcyBHZXJtYW4gYW5kIEVuZ2xpc2guIl0sIFsiV2hhdCBhcmUgeW91ciBob2JiaWVzPyIsICJXYXMgc2luZCBkZWluZSBIb2JieXM/IiwgW1siXFxiKGkgbGlrZXxpIGxvdmV8bXkgaG9iYmllcyBhcmV8bXkgaG9iYnkgaXN8aSBwbGF5KVxcYiIsICJCZWdpbm5lIHp1bSBCZWlzcGllbCBtaXQgwqtJIGxpa2Ug4oCmwrsiXV0sICJJIGxpa2UgY2xpbWJpbmcgYW5kIHBhaW50aW5nLiJdLCBbIldobyBsaXZlcyBpbiB5b3VyIGhvdXNlIHdpdGggeW91PyIsICJXZXIgd29obnQgbWl0IGRpciBpbSBIYXVzPyIsIFtbIlxcYmkgbGl2ZSB3aXRoXFxiIiwgIkJlZ2lubmUgbWl0IMKrSSBsaXZlIHdpdGgg4oCmwrsiXV0sICJJIGxpdmUgd2l0aCBteSBtdW0sIG15IGRhZCBhbmQgbXkgYnJvdGhlci4iXSwgWyJIb3cgb2xkIGlzIHlvdXIgYnJvdGhlciBvciBzaXN0ZXI/IiwgIldpZSBhbHQgaXN0IGRlaW4gQnJ1ZGVyIG9kZXIgZGVpbmUgU2Nod2VzdGVyPyIsIFtbIm15IChicm90aGVyfHNpc3RlcikgaXMiLCAiQmVnaW5uZSBtaXQgwqtNeSBicm90aGVyIGlzIOKApsK7IG9kZXIgwqtNeSBzaXN0ZXIgaXMg4oCmwrsiXSwgWyJ5ZWFycz8gb2xkIiwgIkFtIFNjaGx1c3M6IMKr4oCmIHllYXJzIG9sZC7CuyJdXSwgIk15IGJyb3RoZXIgaXMgOCB5ZWFycyBvbGQuIl1dfSwgIlNUIjogW3siaWQiOiAiZWxlbmEiLCAidGl0bGUiOiAiRWxlbmEgZXJ6w6RobHQiLCAidGV4dCI6ICJIaSEgTXkgbmFtZSBpcyBFbGVuYS4gSSBhbSBlbGV2ZW4geWVhcnMgb2xkIGFuZCBJIGFtIGZyb20gU3BhaW4uIEkgaGF2ZSBhIGJyb3RoZXIuIEhpcyBuYW1lIGlzIFBhYmxvLiBJIGxvdmUgaG9yc2UgcmlkaW5nLiBNeSBmYXZvdXJpdGUgZGF5IGlzIFNhdHVyZGF5LiIsICJxIjogW1siV2llIGFsdCBpc3QgRWxlbmE/IiwgWyIxMSIsICIxMCIsICIxMiIsICIxMyJdXSwgWyJXb2hlciBrb21tdCBzaWU/IiwgWyJTcGFuaWVuIiwgIkl0YWxpZW4iLCAiRnJhbmtyZWljaCIsICJQb3J0dWdhbCJdXSwgWyJXZXIgaXN0IFBhYmxvPyIsIFsiaWhyIEJydWRlciIsICJpaHIgVmF0ZXIiLCAiaWhyIEZyZXVuZCIsICJpaHIgSHVuZCJdXSwgWyJXYXMgbWFjaHQgc2llIGJlc29uZGVycyBnZXJuPyIsIFsiUmVpdGVuIiwgIlNlZ2VsbiIsICJLb2NoZW4iLCAiVGFuemVuIl1dLCBbIldhcyBpc3QgaWhyIExpZWJsaW5nc3RhZz8iLCBbIlNhbXN0YWciLCAiU29ubnRhZyIsICJNb250YWciLCAiRnJlaXRhZyJdXV19LCB7ImlkIjogInRvbSIsICJ0aXRsZSI6ICJUb20gZXJ6w6RobHQiLCAidGV4dCI6ICJIZWxsbywgSSdtIFRvbS4gSSBhbSB0d2VsdmUuIEkgYW0gZnJvbSBFbmdsYW5kLCBidXQgbXkgbW90aGVyIGlzIGZyb20gR3JlZWNlLiBJIHNwZWFrIEVuZ2xpc2ggYW5kIGEgbGl0dGxlIEdyZWVrLiBJIGhhdmUgdHdvIHNpc3RlcnMuIE9uIE1vbmRheSwgSSBnbyBzd2ltbWluZywgYW5kIG9uIFdlZG5lc2RheSwgSSBnbyBjbGltYmluZy4iLCAicSI6IFtbIldpZSBhbHQgaXN0IFRvbT8iLCBbIjEyIiwgIjExIiwgIjEwIiwgIjEzIl1dLCBbIldvaGVyIGtvbW10IFRvbXMgTXV0dGVyPyIsIFsiR3JpZWNoZW5sYW5kIiwgIkVuZ2xhbmQiLCAiVMO8cmtlaSIsICJJdGFsaWVuIl1dLCBbIldlbGNoZSBTcHJhY2hlbiBzcHJpY2h0IFRvbT8iLCBbIkVuZ2xpc2NoIHVuZCBldHdhcyBHcmllY2hpc2NoIiwgIkVuZ2xpc2NoIHVuZCBGcmFuesO2c2lzY2giLCAiTnVyIEVuZ2xpc2NoIiwgIkRldXRzY2ggdW5kIEVuZ2xpc2NoIl1dLCBbIldpZSB2aWVsZSBTY2h3ZXN0ZXJuIGhhdCBUb20/IiwgWyJ6d2VpIiwgImVpbmUiLCAiZHJlaSIsICJrZWluZSJdXSwgWyJXYXMgbWFjaHQgVG9tIGFtIE1pdHR3b2NoPyIsIFsiS2xldHRlcm4iLCAiU2Nod2ltbWVuIiwgIldhbmRlcm4iLCAiUnVkZXJuIl1dXX0sIHsiaWQiOiAibGluYSIsICJ0aXRsZSI6ICJMaW5hIGVyesOkaGx0IiwgInRleHQiOiAiTXkgbmFtZSBpcyBMaW5hLiBJJ20gZWxldmVuIHllYXJzIG9sZCBhbmQgSSBsaXZlIGluIFp1cmljaCwgaW4gU3dpdHplcmxhbmQuIEkgc3BlYWsgU3dpc3MgR2VybWFuIGFuZCBFbmdsaXNoLiBNeSBmYXRoZXIgaXMgZnJvbSBUdXJrZXkuIE15IGZhdm91cml0ZSBob2JieSBpcyBwYWludGluZy4gSW4gdGhlIGFmdGVybm9vbiwgSSBwbGF5IHdpdGggbXkgZG9nLCBNYXguIiwgInEiOiBbWyJXbyB3b2hudCBMaW5hPyIsIFsiaW4gWsO8cmljaCIsICJpbiBCZXJuIiwgImluIEJhc2VsIiwgImluIEx1emVybiJdXSwgWyJXb2hlciBrb21tdCBpaHIgVmF0ZXI/IiwgWyJhdXMgZGVyIFTDvHJrZWkiLCAiYXVzIEdyaWVjaGVubGFuZCIsICJhdXMgU3BhbmllbiIsICJhdXMgZGVyIFNjaHdlaXoiXV0sIFsiV2FzIGlzdCBpaHIgTGllYmxpbmdzaG9iYnk/IiwgWyJNYWxlbiIsICJTY2hhdXNwaWVsZXJuIiwgIktsZXR0ZXJuIiwgIktvY2hlbiJdXSwgWyJXZXIgaXN0IE1heD8iLCBbImlociBIdW5kIiwgImlociBCcnVkZXIiLCAiaWhyIFZhdGVyIiwgImlociBGcmV1bmQiXV0sIFsiV2FubiBzcGllbHQgc2llIG1pdCBNYXg/IiwgWyJhbSBOYWNobWl0dGFnIiwgImFtIE1vcmdlbiIsICJhbSBBYmVuZCIsICJhbSBTb25udGFnIl1dXX1dfQ=="),c=>c.charCodeAt(0))));
+const W=D.W, MD=D.M, TD=D.T, ST=D.ST, P="sackmesser:english-unit-1-wort-detektiv:pf";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const main=$("main");
+const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
+
+// ---------- storage ----------
+let S={m:{},box:{},att:[],tk:{}}, canSave=false;
+function setSync(state,text){ const el=$("sync"); el.className="sync "+state; el.querySelector("span").textContent=text; }
+function load(){
+  try{
+    const r=localStorage.getItem(P);
+    if(r){ const p=JSON.parse(r); if(p&&typeof p==="object") S={m:p.m||{},box:p.box||{},att:Array.isArray(p.att)?p.att:[],tk:p.tk||{}}; }
+    localStorage.setItem(P+"-probe","1"); localStorage.removeItem(P+"-probe");
+    canSave=true; setSync("on","Fortschritt wird auf diesem Gerät gespeichert");
+  }catch(e){ canSave=false; setSync("off","Dieser Browser speichert nichts (z.B. privater Modus). Üben geht trotzdem."); }
+}
+function save(){ if(!canSave) return; try{ S.att=S.att.slice(-2000); localStorage.setItem(P,JSON.stringify(S)); }catch(e){ canSave=false; setSync("off","Speichern auf diesem Gerät ist fehlgeschlagen."); } }
+const ms=id=>(S.m[id] ||= {phase:"gen",step:0});
+const mDone=id=>!!(S.m[id]&&S.m[id].phase==="done");
+function localDay(d=new Date()){ const p=n=>String(n).padStart(2,"0"); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`; }
+
+// ---------- speech ----------
+const VKEY="sackmesser:english-unit-1-wort-detektiv:voice";
+let enVoice=null, enVoices=[], voicesSeen=false; const canSpeak="speechSynthesis" in window;
+const isEn=v=>/^en([-_]|$)/i.test(v.lang||"");
+function pickVoice(){ try{
+  const all=speechSynthesis.getVoices(); if(all.length) voicesSeen=true;
+  enVoices=all.filter(isEn);
+  let want=null; try{ want=localStorage.getItem(VKEY); }catch(e){}
+  const score=v=>(/GB/i.test(v.lang)?4:/US/i.test(v.lang)?2:0)+(v.localService?1:0);
+  enVoice=enVoices.find(v=>v.voiceURI===want)||enVoices.slice().sort((a,b)=>score(b)-score(a))[0]||null;
+  renderVoicePicker();
+}catch(e){} }
+function renderVoicePicker(){
+  const el=document.getElementById("voiceBox"); if(!el||!canSpeak) return;
+  if(!enVoices.length){ el.hidden=!voicesSeen; el.innerHTML=`<span>⚠️ Auf diesem Gerät ist keine englische Vorlese-Stimme installiert – darum klingt alles deutsch. Füge in den Geräte-Einstellungen bei der Sprachausgabe eine englische Stimme hinzu und lade die Seite neu.</span>`; return; }
+  el.hidden=false;
+  el.innerHTML=`<label for="voiceSel">Stimme:</label> <select id="voiceSel" style="font:inherit;max-width:60%;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:2px 6px">${enVoices.map(v=>`<option value="${esc(v.voiceURI)}"${v===enVoice?" selected":""}>${esc(v.name)} (${esc(v.lang)})</option>`).join("")}</select> <button type="button" id="voiceTest" style="font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--accent);padding:2px 10px;cursor:pointer">Test</button>`;
+}
+document.addEventListener("change",e=>{ if(e.target.id==="voiceSel"){ try{ localStorage.setItem(VKEY,e.target.value); }catch(_){} pickVoice(); say("Where are you from?"); } });
+document.addEventListener("click",e=>{ if(e.target.id==="voiceTest") say("Where are you from?"); });
+if(canSpeak){ pickVoice(); try{ speechSynthesis.addEventListener("voiceschanged",pickVoice); }catch(e){ try{ speechSynthesis.onvoiceschanged=pickVoice; }catch(_){} } [300,1000,2500,5000].forEach(ms=>setTimeout(()=>{ if(!enVoices.length) pickVoice(); },ms)); }
+function say(t,rate=.85){ try{ if(!enVoice) pickVoice(); const u=new SpeechSynthesisUtterance(String(t).replace(/…/g,"").trim()); u.lang=enVoice?enVoice.lang.replace("_","-"):"en-GB"; u.rate=rate; if(enVoice) u.voice=enVoice; speechSynthesis.cancel(); speechSynthesis.speak(u);}catch(e){} }
+const spk=(text,label="Anhören",rate)=>canSpeak?`<button type="button" class="play sm" data-say="${esc(text)}"${rate?` data-rate="${rate}"`:""}>${ICON}${esc(label)}</button>`:"";
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+
+// ---------- matching ----------
+function norm(s,keepCase=false){
+  s=String(s).replace(/[’`´]/g,"'").replace(/…|\.\.\./g," ").replace(/[?!.,]/g," ").replace(/\s*'\s*/g,"'").replace(/\s+/g," ").trim();
+  return keepCase?s:s.toLowerCase();
+}
+function lev(a,b){ const m=a.length,n=b.length; let p=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){ const c=[i]; for(let j=1;j<=n;j++) c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1)); p=c; } return p[n]; }
+function judge(input,item){
+  const ok=[item.en,...(item.alt||[])], inLow=norm(input), inRaw=norm(input,true);
+  for(const x of ok){
+    if(norm(x)!==inLow) continue;
+    if(!item.cap) return "ok";
+    const sol=norm(x,true);
+    for(let i=0;i<sol.length;i++) if(sol[i]!==sol[i].toLowerCase() && inRaw[i]!==sol[i]) return "case";
+    return "ok";
+  }
+  if(ok.some(x=>norm(x).length>=5 && lev(inLow,norm(x))===1)) return "typo";
+  return "bad";
+}
+function diffHTML(input,correct){
+  const a=[...norm(input)], c=[...correct], cl=[...correct.toLowerCase()];
+  const n=a.length,m=cl.length,L=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+  for(let i=n-1;i>=0;i--) for(let j=m-1;j>=0;j--) L[i][j]=a[i]===cl[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  const keep=new Array(m).fill(false); let i=0,j=0;
+  while(i<n&&j<m){ if(a[i]===cl[j]){keep[j]=true;i++;j++} else if(L[i+1][j]>=L[i][j+1]) i++; else j++; }
+  return c.map((ch,k)=>keep[k]||" …?".includes(ch)?esc(ch):`<mark>${esc(ch)}</mark>`).join("");
+}
+function capHTML(input,correct){ const r=[...norm(input,true)]; return [...correct].map((ch,k)=>ch!==ch.toLowerCase()&&r[k]!==ch?`<mark>${esc(ch)}</mark>`:esc(ch)).join(""); }
+const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+function hl(sentence,word){
+  const s=esc(sentence);
+  const re=word.toLowerCase()==="i"?/\bI\b/:new RegExp(reEsc(esc(word)),"i");
+  return s.replace(re,m=>`<b>${m}</b>`);
+}
+const capFirst=w=>w==="i"?"I":w.replace(/\b\w/g,c=>c.toUpperCase());
+function gap(item){
+  let s=esc(item.ex);
+  item.en.replace(/[…?]/g," ").split(/\s+/).filter(t=>t.length>1).forEach(t=>{
+    s=s.replace(new RegExp(`\\b${reEsc(t)}\\b`,"i"),m=>m[0]+"_".repeat(m.length-1).split("").join(" "));
+  });
+  return s;
+}
+
+// ---------- missions ----------
+const MISSIONS=[
+ {id:"cap",ico:"🔠",title:"Das Grossbuchstaben-Rätsel",teaser:"Wann schreibt man auf Englisch gross?"},
+ {id:"wh",ico:"❓",title:"Die Fragewort-Spur",teaser:"Wie schreibt man Wörter, die man anders hört?"},
+ {id:"ing",ico:"🧗",title:"Die Hobby-Werkstatt",teaser:"Wie wird aus «tanzen» ein Hobby?"},
+ {id:"day",ico:"📅",title:"Das Wochentag-Geheimnis",teaser:"Was steckt in den Wochentagen?"},
+ {id:"fw",ico:"🧭",title:"Welches Fragewort passt?",teaser:"Who oder Where? Was will eine Frage wissen?"},
+ {id:"bh",ico:"🧩",title:"sein oder haben?",teaser:"Wann sagt man is, are, am – und wann has, have?"},
+];
+const MTITLE=Object.fromEntries(MISSIONS.map(m=>[m.id,m.title]));
+const MTIP={
+ cap:"Englisch: Nomen klein. Gross nur I, Wochentage, Sprachen, Namen und der Satzanfang.",
+ wh:"Viele Fragewörter beginnen mit Wh – man hört nicht alle Buchstaben. How ist die Ausnahme.",
+ fw:"Who = Person (wer?) · What = Sache (was?) · Where = Ort (wo?) · When = Zeit (wann?) · How = wie / wie alt. Achtung: Wer? heisst Who, nicht Where!",
+ bh:"be: I am · you/we/they are · he/she/it is. have: I/you/we/they have · he/she/it has. Tipp: Ersetze das Subjekt durch I, you, he, she, it, we oder they.",
+ ing:"Hobby = Tun-Wort + ing. Stummes e fällt weg (dance → dancing). Kurze Wörter: verdoppeln (swim → swimming).",
+ day:"Alle Wochentage enden auf -day und werden gross geschrieben.",
+};
+const PHASES=["Ausprobieren","Verstehen","Anwenden"];
+const PIDX={gen:0,cons:1,trans:2,done:3};
+const mEmpty=m=>Object.entries(m).every(([k,v])=>(k==="phase"&&v==="gen")||(k==="step"&&!v)||(Array.isArray(v)&&!v.length)||(v&&typeof v==="object"&&!Array.isArray(v)&&!Object.keys(v).length));
+function mStatus(id){ const m=S.m[id]; if(!m||mEmpty(m)) return ["new","neu"]; if(m.phase==="done") return ["ok","fertig ✓"]; return ["run",PHASES[PIDX[m.phase]]]; }
+const mine=(label,text)=>text&&text.trim()?`<div class="mine"><i>${esc(label)}</i>${esc(text)}</div>`:"";
+const ta=(field,ph="")=>`<textarea data-bind="${field}" placeholder="${esc(ph)}">${esc(getPath(ms(view.mission),field)||"")}</textarea>`;
+const inp=(field,ph="")=>`<input class="inp" data-bind="${field}" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${esc(ph)}" value="${esc(getPath(ms(view.mission),field)||"")}">`;
+function getPath(o,p){ return p.split(".").reduce((a,k)=>a==null?a:a[k],o); }
+function setPath(o,p,v){ const k=p.split("."); let a=o; for(let i=0;i<k.length-1;i++){ a=a[k[i]] ||= (/^\d+$/.test(k[i+1])?[]:{}); } a[k[k.length-1]]=v; }
+const btn=(label,act,extra="",cls="btn")=>`<button type="button" class="${cls}" data-act="${act}" ${extra}>${label}</button>`;
+const stuck=()=>`<button type="button" class="btn ghost" data-act="cons">Ich komme nicht weiter – zur Auflösung</button>`;
+const msg=`<p class="hint" id="needmsg" hidden>Schreib zuerst etwas auf – ein paar Wörter reichen.</p>`;
+const okTyped=(a,b)=>norm(a)===norm(b);
+
+const R={}; // renderers per mission & phase
+
+// ===== CAP =====
+R.cap={
+ gen(st){
+  const w=MD.cap.words; st.sel ||= [];
+  if(st.step===0) return `<section class="card">
+    <p class="hint">Hier gibt es kein Falsch. Probier einfach – deine Ideen helfen dir später beim Verstehen.</p>
+    <div class="prompt">Welche Wörter schreibt man auf Englisch mit einem Grossbuchstaben?</div>
+    <p>Alle 12 Wörter sind hier klein geschrieben. Tippe die an, die du gross schreiben würdest.</p>
+    <div class="wcards">${w.map((x,i)=>{const on=st.sel.includes(i);return `<button type="button" class="wc" data-act="tog" data-i="${i}" aria-pressed="${on}">${esc(on?capFirst(x[0]):x[0])}<small>${esc(x[1])}</small></button>`}).join("")}</div>
+    ${btn("Fertig gewählt","step",'data-to="1"')}</section>`;
+  if(st.step===1) return `<section class="card">
+    <div class="prompt">Wie hast du entschieden?</div>
+    <p>Du hast gross gemacht: <b>${st.sel.length?st.sel.map(i=>esc(capFirst(w[i][0]))).join(", "):"keines"}</b></p>
+    <p>Schreib deine Regel auf. Zum Beispiel: «Ich schreibe gross, wenn …»</p>
+    ${ta("rule1","Meine Regel …")}${msg}
+    <div class="row">${btn("Zurück","step",'data-to="0"',"btn ghost")}${btn("Weiter","step",'data-to="2" data-need="rule1"')}</div></section>`;
+  st.chk ||= {};
+  const all=w.every((_,i)=>st.chk[i]), nNo=w.filter((_,i)=>st.chk[i]==="n").length;
+  return `<section class="card">
+    <div class="prompt">Detektiv-Arbeit: Prüf deine Wahl mit Beweisen</div>
+    <p>Hier stehen die Sätze aus deinem Englischbuch. Schau genau: Passt deine Wahl zum Satz?</p>
+    ${w.map((x,i)=>`<div class="ev"><div class="you">Du hast geschrieben: <code>${esc(st.sel.includes(i)?capFirst(x[0]):x[0])}</code></div>
+      <div class="s">${hl(x[3],x[0])}</div>
+      <div class="pick">${["y","n"].map(v=>`<button type="button" data-act="chk" data-i="${i}" data-v="${v}" aria-pressed="${st.chk[i]===v}">${v==="y"?"passt":"passt nicht"}</button>`).join("")}</div></div>`).join("")}
+    ${all?`<p><b>Bei ${nNo} ${nNo===1?"Wort":"Wörtern"} passt deine Wahl nicht zu den Beweisen.</b> ${nNo?"Spannend! Was ist bei diesen Wörtern anders?":"Stimmt deine Regel also? Schreib sie nochmals genau auf."}</p>
+      <p>Findest du eine Regel, die zu <b>allen</b> Beweisen passt? Du darfst auch zwei Ideen aufschreiben.</p>
+      ${mine("Deine erste Regel",st.rule1)}
+      ${ta("rule2","Meine neue Regel …")}${msg}
+      ${btn("Zur Auflösung","cons",'data-need="rule2"')}`:`<p class="hint">Entscheide bei jedem Satz: passt oder passt nicht.</p>`}
+    ${stuck()}</section>`;
+ },
+ cons(st){
+  const w=MD.cap.words, sel=st.sel||[];
+  const wrongUp=sel.filter(i=>!w[i][2]).map(i=>w[i][0]), missed=w.map((x,i)=>i).filter(i=>w[i][2]&&!sel.includes(i)).map(i=>w[i][0]);
+  return `<section class="card">
+    <div class="prompt">Deine Ideen</div>
+    ${mine("Deine erste Regel",st.rule1)}${mine("Deine zweite Regel",st.rule2)}
+    ${wrongUp.length?`<p>Du hast <b>${wrongUp.map(esc).join(", ")}</b> gross gemacht. Im Deutschen wäre das richtig, denn Nomen schreibt man gross. Du hast also dein Deutsch-Wissen benutzt – eine kluge Idee! Der Beweis «I have a <b>sister</b>.» zeigt aber: Im Englischen bleibt das Nomen klein.</p>`:""}
+    ${missed.length?`<p>Du hast <b>${missed.map(esc).join(", ")}</b> klein gelassen. Die Beweise zeigen, dass diese Wörter gross geschrieben werden – auch mitten im Satz.</p>`:""}
+    ${!wrongUp.length&&!missed.length?`<p>Deine Auswahl passte schon zu allen Beweisen. Jetzt schauen wir, <b>warum</b> das so ist.</p>`:""}
+  </section>
+  <section class="card"><div class="rule"><h3>Die Englisch-Regel</h3>
+    <p><b>1. Nomen schreibt man klein:</b> sister, name, family, climbing. Das ist anders als im Deutschen!</p>
+    <p><b>2. Gross schreibt man nur besondere Wörter:</b></p>
+    <ul style="margin:0;padding-left:20px">
+      <li><b>I</b> – das Wort für «ich». Immer, auch mitten im Satz.</li>
+      <li><b>Wochentage:</b> Monday, Friday, Sunday …</li>
+      <li><b>Sprachen:</b> English, Swiss German</li>
+      <li><b>Namen</b> von Personen und Ländern: Elena, Konar, Switzerland, France. Sie stehen auch in den Beweis-Sätzen!</li>
+      <li><b>Das erste Wort im Satz</b> – darum steht «My» in «My father is from France.» gross. Das ist wie im Deutschen.</li>
+    </ul></div>
+    <p><b>Ein Satz, Wort für Wort:</b> «I like climbing on Monday.»</p>
+    <ul style="margin:0;padding-left:20px"><li><b>I</b> → gross: «ich» und Satzanfang</li><li>like → klein: ein Tun-Wort</li><li>climbing → klein: ein Nomen (Hobby)</li><li><b>Monday</b> → gross: ein Wochentag</li></ul>
+  </section>
+  <section class="card"><div class="prompt">Jetzt du</div>
+    <p>Erklär mit eigenen Worten: Warum schreibt man <b>Friday</b> gross, aber <b>family</b> klein?</p>
+    ${ta("explain","Weil …")}${msg}
+    ${btn("Weiter zum Anwenden","trans",'data-need="explain"')}</section>`;
+ },
+ trans(st){
+  const t=MD.cap.transfer; st.tsel ||= [];
+  const score=t.filter((x,i)=>!!x[2]===st.tsel.includes(i)).length;
+  return `<section class="card">
+    <div class="prompt">Neue Wörter – kannst du die Regel anwenden?</div>
+    <p>Diese Wörter kennst du vielleicht noch nicht. Tippe die an, die man gross schreibt.</p>
+    <div class="wcards">${t.map((x,i)=>{const on=st.tsel.includes(i);const cls=st.tdone?(!!x[2]===on?" right":" wrongc"):"";
+      return `<button type="button" class="wc${cls}" data-act="${st.tdone?"":"ttog"}" data-i="${i}" aria-pressed="${on}" ${st.tdone?"disabled":""}>${esc(on?capFirst(x[0]):x[0])}<small>${esc(x[1])}</small>${st.tdone?`<span class="why">${x[2]?"gross":"klein"}: ${esc(x[3])}</span>`:""}</button>`}).join("")}</div>
+    ${st.tdone?finishBlock(score,t.length):btn("Prüfen","tcheck")}</section>`;
+ }
+};
+
+function finishBlock(score,n){
+  const good=score>=Math.ceil(n*.75);
+  return `<p><span class="big">${score} / ${n}</span> <span class="hint">richtig angewendet</span></p>
+   <p>${good?"Stark! Du kannst die Regel bei neuen Wörtern anwenden.":"Schau dir die roten Wörter an. Was sagt die Regel dazu? Probier es gleich nochmals."}</p>
+   <div class="row">${good?btn("Mission abschliessen","finish"):btn("Nochmals probieren","tagain")}${good?btn("Nochmals probieren","tagain","","btn ghost"):btn("Trotzdem abschliessen","finish","","btn ghost")}</div>`;
+}
+
+// typed transfer (wh, ing, day)
+function typedTransfer(st,rows,label){
+  st.t ||= [];
+  const score=rows.filter((r,i)=>okTyped(st.t[i]||"",r.ans)).length;
+  return `<section class="card">
+    <div class="prompt">${label}</div>
+    ${rows.map((r,i)=>{const ok=okTyped(st.t[i]||"",r.ans);
+      return `<div class="ev"><div>${r.q}</div>
+        ${st.tdone?`<div class="fb ${ok?"ok":"bad"}" style="padding:8px 12px"><div>${ok?"✓ ":"Du: "+esc(st.t[i]||"–")+" → "}<b>${esc(r.ans)}</b></div><div class="hint">${esc(r.why)}</div></div>`:inp("t."+i,"…")}</div>`}).join("")}
+    ${st.tdone?finishBlock(score,rows.length):msg+btn("Prüfen","tcheck",`data-need="${rows.map((_,i)=>"t."+i).join(",")}"`)}</section>`;
+}
+function guessRows(st,rows){ // rows: {q, field}
+  return `<div class="grid2">${rows.map(r=>`<div>${r.q}</div><div>${inp(r.field,"so wie du denkst …")}</div>`).join("")}</div>`;
+}
+
+// ===== WH =====
+R.wh={
+ gen(st){
+  const w=MD.wh.words; st.g ||= [];
+  if(st.step===0) return `<section class="card">
+    <p class="hint">Hier gibt es kein Falsch. Probier einfach – deine Ideen helfen dir später beim Verstehen.</p>
+    <div class="prompt">Hör dir die Fragewörter an. Wie schreibt man sie?</div>
+    <p>Schreib jedes Wort so auf, wie du es hörst. Du darfst es so oft anhören, wie du willst.</p>
+    ${guessRows(st,w.map((x,i)=>({q:`${spk(x[1],x[0])}`,field:"g."+i})))}${msg}
+    ${btn("Weiter","step",`data-to="1" data-need="${w.map((_,i)=>"g."+i).join(",")}"`)}</section>`;
+  return `<section class="card">
+    <div class="prompt">Vergleiche mit deinem Englischbuch</div>
+    ${w.map((x,i)=>`<div class="ev"><div class="you">Du hast geschrieben: <code>${esc(st.g[i])}</code> (${esc(x[0])})</div><div class="s">${hl(x[2],x[1])}</div></div>`).join("")}
+    <p>Was fällt dir auf, wenn du deine Wörter mit dem Buch vergleichst?</p>
+    ${ta("obs","Mir fällt auf …")}
+    <p>Hörst du beim Sprechen jeden Buchstaben?</p>
+    <div class="pick">${[["ja","Ja"],["nein","Nein, nicht alle"],["?","Weiss nicht"]].map(([v,l])=>`<button type="button" data-act="set" data-k="hear" data-v="${v}" aria-pressed="${st.hear===v}">${l}</button>`).join("")}</div>
+    ${msg}${btn("Zur Auflösung","cons",'data-need="obs"')}${stuck()}</section>`;
+ },
+ cons(st){
+  const w=MD.wh.words, g=st.g||[];
+  return `<section class="card"><div class="prompt">Deine Ideen</div>
+    ${mine("Das ist dir aufgefallen",st.obs)}
+    ${w.map((x,i)=>`<div class="ev"><div class="you">Du: <code>${esc(g[i]||"–")}</code></div><div class="sol">${diffHTML(g[i]||"",x[1])}</div></div>`).join("")}
+    <p>Die <mark style="background:transparent;color:var(--red);font-weight:700">roten Buchstaben</mark> fehlen bei dir. Das ist logisch: Man hört sie kaum oder gar nicht!</p>
+    ${st.hear==="ja"?`<p>Du hast gesagt, dass man jeden Buchstaben hört. Hör bei <b>What</b> nochmals ganz genau hin: Hörst du das h? ${spk("What","What")}</p>`:""}
+  </section>
+  <section class="card"><div class="rule"><h3>Die Wh-Regel</h3>
+    <p>Viele englische Fragewörter beginnen mit <b>Wh</b>: <b>Wh</b>o, <b>Wh</b>at, <b>Wh</b>ere.</p>
+    <p>Bei <b>What</b> und <b>Where</b> hört man das h nicht. Bei <b>Who</b> hört man das W nicht – es klingt wie «hu».</p>
+    <p><b>How</b> ist die Ausnahme: H-o-w, ohne W am Anfang.</p>
+    <p>Bei «Woher?» kommt <b>from</b> ans Ende: Where are you <b>from</b>?</p></div>
+    <p><b>Beispiel:</b> «Woher kommst du?» → <b>Where</b> are you <b>from</b>? ${spk("Where are you from?","Anhören")}</p></section>
+  <section class="card"><div class="prompt">Jetzt du</div>
+    <p>Erklär mit eigenen Worten: Warum kann man Who, What und Where nicht einfach so schreiben, wie man sie hört?</p>
+    ${ta("explain","Weil …")}${msg}${btn("Weiter zum Anwenden","trans",'data-need="explain"')}</section>`;
+ },
+ trans(st){ return typedTransfer(st,MD.wh.transfer.map(x=>({q:`${spk(x[1],"Anhören")} Neues Fragewort: <b>${esc(x[0])}</b>`,ans:x[1],why:x[2]})),"Neue Fragewörter – hör zu und schreib"); }
+};
+
+// ===== ING =====
+R.ing={
+ gen(st){
+  const w=MD.ing.words; st.g ||= [];
+  if(st.step===0) return `<section class="card">
+    <p class="hint">Hier gibt es kein Falsch. Probier einfach – deine Ideen helfen dir später beim Verstehen.</p>
+    <div class="prompt">Bau Hobby-Wörter!</div>
+    <p>Aus einem Tun-Wort wird ein Hobby. Ein Beispiel aus deinem Buch: <b>paint</b> (malen) → <b>painting</b> (das Malen).</p>
+    <p>Wie heissen diese Hobbys? Schreib, wie du denkst.</p>
+    ${guessRows(st,w.map((x,i)=>({q:`<b>${esc(x[0])}</b> (${esc(x[1])}) →${x[0]==="ride"?" horse":""}`,field:"g."+i})))}${msg}
+    ${btn("Weiter","step",`data-to="1" data-need="${w.map((_,i)=>"g."+i).join(",")}"`)}</section>`;
+  if(st.step===1) return `<section class="card"><div class="prompt">Deine Bau-Regel</div>
+    <p>Wie baust du aus einem Tun-Wort ein Hobby-Wort? Schreib deine Regel auf.</p>
+    ${ta("rule1","Ich nehme das Tun-Wort und …")}${msg}
+    <div class="row">${btn("Zurück","step",'data-to="0"',"btn ghost")}${btn("Weiter","step",'data-to="2" data-need="rule1"')}</div></section>`;
+  st.chk ||= {};
+  const all=w.every((_,i)=>st.chk[i]);
+  return `<section class="card"><div class="prompt">Detektiv-Arbeit: Vergleiche mit dem Buch</div>
+    ${w.map((x,i)=>`<div class="ev"><div class="you">Du: <code>${x[0]==="ride"?"horse ":""}${esc(st.g[i])}</code></div><div class="s">${hl(x[3],x[2])}</div>
+      <div class="pick">${["y","n"].map(v=>`<button type="button" data-act="chk" data-i="${i}" data-v="${v}" aria-pressed="${st.chk[i]===v}">${v==="y"?"gleich":"anders"}</button>`).join("")}</div></div>`).join("")}
+    ${all?`${mine("Deine Bau-Regel",st.rule1)}<p>Schau die Wörter an, die <b>anders</b> sind. Was ist dort passiert? Verbessere deine Bau-Regel.</p>${ta("rule2","Meine verbesserte Regel …")}${msg}${btn("Zur Auflösung","cons",'data-need="rule2"')}`:`<p class="hint">Entscheide bei jedem Wort: gleich oder anders.</p>`}
+    ${stuck()}</section>`;
+ },
+ cons(st){
+  const w=MD.ing.words, g=st.g||[];
+  const eing=w.map((x,i)=>[x,g[i]||""]).filter(([x,v])=>x[0].endsWith("e")&&/eing$/i.test(norm(v)));
+  const sw=norm(g[4]||"");
+  return `<section class="card"><div class="prompt">Deine Ideen</div>
+    ${mine("Deine erste Bau-Regel",st.rule1)}${mine("Deine verbesserte Regel",st.rule2)}
+    ${w.map((x,i)=>`<div class="ev"><div class="you">${esc(x[0])} → du: <code>${esc(g[i]||"–")}</code></div><div class="sol">${diffHTML(g[i]||"",x[2])}</div></div>`).join("")}
+    ${eing.length?`<p>Du hast <b>${eing.map(([x,v])=>esc(v)).join(", ")}</b> geschrieben. Das passt genau zur Idee «einfach ing anhängen» – sehr logisch! Bei diesen Wörtern passiert aber noch etwas mit dem e.</p>`:""}
+    ${sw==="swiming"?`<p>Bei <b>swiming</b> hast du sauber «swim + ing» gerechnet. Im Buch steht aber ein Buchstabe mehr. Siehst du welcher?</p>`:""}
+  </section>
+  <section class="card"><div class="rule"><h3>Die Hobby-Regel</h3>
+    <p><b>1. Tun-Wort + ing:</b> climb → climbing, cook → cooking, paint → painting</p>
+    <p><b>2. Endet das Tun-Wort auf ein stummes e, fällt das e weg:</b> dance → danc<b>ing</b>, ride → rid<b>ing</b>, hike → hik<b>ing</b></p>
+    <p><b>3. Kurzes Wort, kurzer Laut, ein Mitlaut am Schluss: verdoppeln.</b> swim → swim<b>m</b>ing</p>
+    <p><b>4. So brauchst du die Hobby-Wörter:</b> I like climbing. I love horse riding. I am interested in cooking.</p></div>
+    <p><b>Beispiel Schritt für Schritt:</b> «Ich mag tanzen.»</p>
+    <ul style="margin:0;padding-left:20px"><li>tanzen = <b>dance</b></li><li>dance endet auf stummem e → e weg: danc</li><li>danc + ing = <b>dancing</b></li><li>→ I like dancing. ${spk("I like dancing.","Anhören")}</li></ul></section>
+  <section class="card"><div class="prompt">Jetzt du</div>
+    <p>Erklär mit eigenen Worten, wie aus <b>dance</b> das Wort dancing wird – und aus <b>swim</b> das Wort swimming.</p>
+    ${ta("explain","Bei dance …")}${msg}${btn("Weiter zum Anwenden","trans",'data-need="explain"')}</section>`;
+ },
+ trans(st){ return typedTransfer(st,MD.ing.transfer.map(x=>({q:`<b>${esc(x[0])}</b> (${esc(x[1])}) → Hobby-Wort?`,ans:x[2],why:x[3]})),"Neue Hobbys – bau die Wörter"); }
+};
+
+// ===== DAY =====
+R.day={
+ gen(st){
+  const w=MD.day.words; st.g ||= [];
+  if(st.step===0) return `<section class="card">
+    <p class="hint">Hier gibt es kein Falsch. Probier einfach – deine Ideen helfen dir später beim Verstehen.</p>
+    <div class="prompt">Hör dir die Wochentage an und schreib sie auf</div>
+    <p>Schreib jeden Tag so, wie du ihn hörst. Du darfst so oft anhören, wie du willst.</p>
+    ${guessRows(st,w.map((x,i)=>({q:spk(x[1],x[0]),field:"g."+i})))}${msg}
+    ${btn("Weiter","step",`data-to="1" data-need="${w.map((_,i)=>"g."+i).join(",")}"`)}</section>`;
+  return `<section class="card"><div class="prompt">Vergleiche mit deinem Englischbuch</div>
+    ${w.map((x,i)=>`<div class="ev"><div class="you">Du: <code>${esc(st.g[i])}</code> (${esc(x[0])})</div><div class="s">Im Buch: <b>${esc(x[1])}</b></div></div>`).join("")}
+    <p>Was haben alle Wochentage gemeinsam? Und wo hast du dich verhört?</p>
+    ${ta("obs","Mir fällt auf …")}${msg}${btn("Zur Auflösung","cons",'data-need="obs"')}${stuck()}</section>`;
+ },
+ cons(st){
+  const w=MD.day.words, g=st.g||[];
+  return `<section class="card"><div class="prompt">Deine Ideen</div>
+    ${mine("Das ist dir aufgefallen",st.obs)}
+    ${w.map((x,i)=>`<div class="ev"><div class="you">Du: <code>${esc(g[i]||"–")}</code></div><div class="sol">${judge(g[i]||"",{en:x[1],cap:true})==="case"?capHTML(g[i],x[1]):diffHTML(g[i]||"",x[1])}</div></div>`).join("")}
+  </section>
+  <section class="card"><div class="rule"><h3>Das Wochentag-Geheimnis</h3>
+    <p><b>Alle enden auf -day.</b> day heisst Tag – genau wie im Deutschen Mon-<b>tag</b>, Diens-<b>tag</b>.</p>
+    <p><b>Alle schreibt man gross</b> – auch mitten im Satz: On <b>M</b>onday, I go swimming.</p>
+    <p><b>Schwierige Stellen:</b> We<b>d</b>nesday (das d hört man nicht), T<b>ue</b>sday, <b>Th</b>ursday, S<b>a</b>t<b>ur</b>day.</p>
+    <p><b>Geheimnis:</b> <b>Sun</b>day = Sonnen-Tag, <b>Mon</b>day = Mond-Tag (moon), <b>Satur</b>day = Saturn-Tag.</p></div>
+    <p><b>Profi-Trick:</b> Sprich schwierige Wörter beim Lernen so, wie man sie schreibt: «Wed-nes-day». ${spk("Wednesday","So klingt es richtig")}</p></section>
+  <section class="card"><div class="prompt">Jetzt du</div>
+    <p>Erfinde deine eigene Eselsbrücke für <b>Wednesday</b> – oder für den Tag, der für dich am schwierigsten ist.</p>
+    ${ta("explain","Meine Eselsbrücke …")}${msg}${btn("Weiter zum Anwenden","trans",'data-need="explain"')}</section>`;
+ },
+ trans(st){ return typedTransfer(st,MD.day.transfer.map(x=>({q:`<b>${esc(x[0])}</b> heisst ${esc(x[1])}. Wie heisst <b>${esc(x[2])}</b>?`,ans:x[3],why:x[4]})),"Neue -day-Wörter – kannst du sie bauen?"); }
+};
+
+// ===== FW =====
+const QW=["Who","What","Where","When","How"];
+const pickRow=(field,opts,cur)=>`<div class="pick" style="flex-wrap:wrap">${opts.map(([v,l])=>`<button type="button" data-act="setp" data-k="${field}" data-v="${esc(v)}" aria-pressed="${cur===v}">${esc(l)}</button>`).join("")}</div>`;
+R.fw={
+ gen(st){
+  const w=MD.fw.words; st.g ||= [];
+  if(st.step===0) return `<section class="card">
+    <p class="hint">Hier gibt es kein Falsch. Probier einfach – deine Ideen helfen dir später beim Verstehen.</p>
+    <div class="prompt">Hier sind nur die Antworten. Mit welchem Fragewort wurde gefragt?</div>
+    <p>Wähle bei jeder Antwort ein Fragewort. Überleg dir dabei: Was wollte die Frage wissen?</p>
+    ${w.map((x,i)=>`<div class="ev"><div class="s">«${esc(x[0])}» ${spk(x[0],"")}</div>${pickRow("g."+i,QW.map(q=>[q,q]),st.g[i])}</div>`).join("")}
+    ${w.every((_,i)=>st.g[i])?btn("Fertig gewählt","step",'data-to="1"'):`<p class="hint">Wähle bei allen Antworten ein Fragewort.</p>`}</section>`;
+  if(st.step===1) return `<section class="card"><div class="prompt">Wie hast du entschieden?</div>
+    <p>Schreib auf, woran du erkennst, welches Fragewort passt. Zum Beispiel: «Who nehme ich, wenn …»</p>
+    ${ta("rule1","Meine Regel …")}${msg}
+    <div class="row">${btn("Zurück","step",'data-to="0"',"btn ghost")}${btn("Weiter","step",'data-to="2" data-need="rule1"')}</div></section>`;
+  st.chk ||= {};
+  const all=w.every((_,i)=>st.chk[i]);
+  return `<section class="card"><div class="prompt">Detektiv-Arbeit: Das waren die echten Fragen</div>
+    <p>Vergleiche mit deiner Wahl. Passt sie?</p>
+    ${w.map((x,i)=>`<div class="ev"><div class="you">Deine Wahl: <code>${esc(st.g[i])}</code> · Antwort: «${esc(x[0])}»</div><div class="s">${hl(x[2],x[1])}</div>
+      <div class="pick">${["y","n"].map(v=>`<button type="button" data-act="chk" data-i="${i}" data-v="${v}" aria-pressed="${st.chk[i]===v}">${v==="y"?"passt":"passt nicht"}</button>`).join("")}</div></div>`).join("")}
+    ${all?`${mine("Deine Regel",st.rule1)}<p>Schau die Fragen an, bei denen es nicht gepasst hat. Was ist dort passiert? Verbessere deine Regel.</p>${ta("rule2","Meine verbesserte Regel …")}${msg}${btn("Zur Auflösung","cons",'data-need="rule2"')}`:`<p class="hint">Entscheide bei jeder Frage: passt oder passt nicht.</p>`}
+    ${stuck()}</section>`;
+ },
+ cons(st){
+  const w=MD.fw.words, g=st.g||[];
+  const whoWhere=w.map((x,i)=>[x,g[i]]).filter(([x,v])=>x[1]==="Who"&&v==="Where");
+  const timeWhen=g[8]==="When";
+  return `<section class="card"><div class="prompt">Deine Ideen</div>
+    ${mine("Deine erste Regel",st.rule1)}${mine("Deine verbesserte Regel",st.rule2)}
+    ${whoWhere.length?`<p>Du hast bei <b>${whoWhere.map(([x])=>"«"+esc(x[0])+"»").join(" und ")}</b> Where gewählt. Das ist die grösste Falle überhaupt: <b>Where</b> klingt wie das deutsche «wer». Es heisst aber «wo»!</p>`:""}
+    ${timeWhen?`<p>Bei «It's 8 o'clock.» hast du When gewählt. Das ist logisch, es geht ja um Zeit! Für die Uhrzeit sagt man aber <b>What time is it?</b> – wörtlich «Welche Zeit ist es?».</p>`:""}
+  </section>
+  <section class="card"><div class="rule"><h3>Was will die Frage wissen?</h3>
+    <div class="tbl"><table><tbody>
+      <tr><td><b>Who?</b></td><td>wer?</td><td>eine <b>Person</b> – My best friend is Luis.</td></tr>
+      <tr><td><b>What?</b></td><td>was? / welche?</td><td>eine <b>Sache</b> – My name is Paula.</td></tr>
+      <tr><td><b>Where?</b></td><td>wo? / woher?</td><td>einen <b>Ort</b> – I live in Bern.</td></tr>
+      <tr><td><b>When?</b></td><td>wann?</td><td>eine <b>Zeit</b> – My birthday is in May.</td></tr>
+      <tr><td><b>How?</b></td><td>wie?</td><td>wie alt, wie es geht – I am eleven.</td></tr>
+    </tbody></table></div>
+    <p><b>Die Falle:</b> Wer? = <b>Who</b>. Where heisst «wo».</p>
+    <p><b>Eselsbrücke:</b> In w<b>here</b> steckt <b>here</b> (hier) – ein Ort!</p>
+    <p><b>Uhrzeit:</b> What time is it?</p></div></section>
+  <section class="card"><div class="prompt">Jetzt du</div>
+    <p>Erklär mit eigenen Worten: Wie merkst du dir den Unterschied zwischen <b>Who</b> und <b>Where</b>?</p>
+    ${ta("explain","Ich merke es mir so …")}${msg}${btn("Weiter zum Anwenden","trans",'data-need="explain"')}</section>`;
+ },
+ trans(st){ return typedTransfer(st,MD.fw.transfer.map(x=>({q:esc(x[0]),ans:x[1],why:x[2]})),"Neue Fragen – welches Fragewort passt?"); }
+};
+
+// ===== BH =====
+const PERS=[["I","I"],["you","you"],["he","he / she / it"],["we","we"],["they","they"]];
+const verbOk=(typed,exp)=>{ const t=norm(typed); return t===exp||(exp==="am"&&(t==="'m"||t==="m")); };
+R.bh={
+ gen(st){
+  const ev=MD.bh.evidence; st.tb ||= {be:{},have:{}};
+  if(st.step===0) return `<section class="card">
+    <p class="hint">Hier gibt es kein Falsch. Probier einfach – deine Ideen helfen dir später beim Verstehen.</p>
+    <div class="prompt">Detektiv-Material: Sätze von deinen Arbeitsblättern</div>
+    <p><b>to be</b> heisst «sein», <b>to have</b> heisst «haben». Schau genau, welche Form wo steht.</p>
+    <div class="label">to be (sein)</div>${ev.filter(x=>x[2]==="be").map(x=>`<div class="s">${hl(x[0],x[1])}</div>`).join("")}
+    <div class="label">to have (haben)</div>${ev.filter(x=>x[2]==="have").map(x=>`<div class="s">${hl(x[0],x[1])}</div>`).join("")}
+  </section>
+  <section class="card"><div class="prompt">Baue die Tabellen selber</div>
+    <p>Was sagt man bei jeder Person? Finde es mit dem Detektiv-Material heraus. Manche Personen musst du dir überlegen.</p>
+    <div class="label">to be</div>${guessRows(st,PERS.map(([k,l])=>({q:`<b>${l}</b>`,field:`tb.be.${k}`})))}
+    <div class="label">to have</div>${guessRows(st,PERS.map(([k,l])=>({q:`<b>${l}</b>`,field:`tb.have.${k}`})))}
+    ${msg}${btn("Weiter","step",`data-to="1" data-need="${PERS.map(([k])=>"tb.be."+k+",tb.have."+k).join(",")}"`)}</section>`;
+  const tr=MD.bh.try; st.pp ||= {}; st.tr ||= [];
+  if(st.step===1) return `<section class="card"><div class="prompt">Probier deine Tabellen aus</div>
+    <p>Bei jedem Satz: Wer ist es? Dann schreib das Verb hinein.</p>
+    ${tr.map((x,i)=>`<div class="ev"><div class="hint">${esc(x[0])}</div><div class="s"><b>${esc(x[1])}</b></div>
+      <div class="hint">Wer ist es?</div>${pickRow("pp."+i,PERS,st.pp[i])}${inp("tr."+i,"Verb …")}</div>`).join("")}
+    ${msg}${btn("Mit meinen Tabellen vergleichen","step",`data-to="2" data-need="${tr.map((_,i)=>"pp."+i+",tr."+i).join(",")}"`)}</section>`;
+  return `<section class="card"><div class="prompt">Passen deine Sätze zu deinen Tabellen?</div>
+    ${tr.map((x,i)=>{const p=st.pp[i], tab=(st.tb[x[3]]||{})[p]||"", same=norm(tab)===norm(st.tr[i]||"");
+      return `<div class="ev"><div class="s">${esc(x[1].replace("___",st.tr[i]||"___"))}</div>
+      <div class="you">Du hast gewählt: <code>${esc((PERS.find(q=>q[0]===p)||["",""])[1])}</code> · Deine ${x[3]==="be"?"be":"have"}-Tabelle sagt: <code>${esc(tab||"–")}</code></div>
+      <div class="hint">${same?"✓ passt zu deiner Tabelle":"✗ passt nicht zu deiner Tabelle – was stimmt wohl?"}</div></div>`}).join("")}
+    <p>Wo warst du unsicher? Was ist dir aufgefallen?</p>
+    ${ta("obs","Mir ist aufgefallen …")}${msg}${btn("Zur Auflösung","cons",'data-need="obs"')}${stuck()}</section>`;
+ },
+ cons(st){
+  const T0=MD.bh.table, tb=st.tb||{be:{},have:{}}, tr=MD.bh.try, pp=st.pp||{};
+  const cell=(v,k,typed)=>{ const ok=verbOk(typed||"",T0[v][k]); return ok?`<b>${esc(T0[v][k])}</b> ✓`:`<b>${esc(T0[v][k])}</b> <span class="hint">(du: ${esc(typed||"–")})</span>`; };
+  const wrongP=tr.map((x,i)=>[x,pp[i]]).filter(([x,p])=>p&&p!==x[2]);
+  return `<section class="card"><div class="prompt">Deine Tabellen und die richtigen</div>
+    ${mine("Das ist dir aufgefallen",st.obs)}
+    <div class="tbl"><table><thead><tr><th></th><th>to be (sein)</th><th>to have (haben)</th></tr></thead><tbody>
+    ${PERS.map(([k,l])=>`<tr><td><b>${l}</b></td><td>${cell("be",k,tb.be&&tb.be[k])}</td><td>${cell("have",k,tb.have&&tb.have[k])}</td></tr>`).join("")}</tbody></table></div>
+    ${wrongP.length?`<p>Schwierig war: ${wrongP.map(([x,p])=>`«${esc(x[1].split(" ___")[0])}» ist <b>${esc(PERS.find(q=>q[0]===x[2])[1])}</b>`).join(", ")}.</p>`:""}
+  </section>
+  <section class="card"><div class="rule"><h3>Die Regel</h3>
+    <p><b>he / she / it</b> ist besonders: <b>is</b> und <b>has</b> – beide mit s am Schluss!</p>
+    <p><b>I</b> hat eigene Formen: I <b>am</b> (kurz: I'm) · I <b>have</b></p>
+    <p><b>you, we, they</b> sind gleich: <b>are</b> und <b>have</b></p>
+    <p><b>Der Trick:</b> Ersetze das Subjekt. My sister → <b>she</b> → has. Sally and Lily → <b>they</b> → have. My dog → <b>it</b> → has.</p>
+    <p><b>sein oder haben?</b> Wie im Deutschen: Sie <b>hat</b> einen Bruder → She <b>has</b> a brother. Ich <b>bin</b> 11 → I <b>am</b> 11 years old.</p></div></section>
+  <section class="card"><div class="prompt">Jetzt du</div>
+    <p>Erklär mit eigenen Worten: Warum heisst es «My sister <b>has</b> blonde hair», aber «Sally and Lily <b>have</b> black dogs»?</p>
+    ${ta("explain","Weil …")}${msg}${btn("Weiter zum Anwenden","trans",'data-need="explain"')}</section>`;
+ },
+ trans(st){ return typedTransfer(st,MD.bh.transfer.map(x=>({q:`<span class="hint">${esc(x[0])}</span><br><b>${esc(x[1])}</b>`,ans:x[2],why:x[3]})),"Neue Sätze – is, are, am, has oder have?"); }
+};
+
+// ---------- views ----------
+let view={tab:"discover",mission:null};
+function render(){
+  document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===view.tab)));
+  if(view.tab==="discover") main.innerHTML=view.mission?renderMission():renderMissionList();
+  else if(view.tab==="practice") renderPractice();
+  else main.innerHTML=renderOverview();
+}
+function renderMissionList(){
+  return `<section class="card"><p>Hier findest du die Regeln hinter den Wörtern <b>selber</b> heraus. Jede Mission hat drei Teile:</p>
+    <div class="phases"><span>1 Ausprobieren</span><span>2 Verstehen</span><span>3 Anwenden</span></div>
+    <p class="note">Fehler sind beim Ausprobieren erwünscht. Wer zuerst selber probiert, versteht die Regel nachher besser.</p></section>
+    ${MISSIONS.map(m=>{const [c,l]=mStatus(m.id);return `<button type="button" class="mcard" data-act="open" data-m="${m.id}"><span class="ico">${m.ico}</span><span><b>${esc(m.title)}</b><small>${esc(m.teaser)}</small></span><span class="st ${c}">${l}</span></button>`}).join("")}`;
+}
+function renderMission(){
+  const id=view.mission, st=ms(id), m=MISSIONS.find(x=>x.id===id), pi=PIDX[st.phase];
+  const head=`<section class="card"><div class="bar"><button type="button" class="btn ghost" data-act="back">← Missionen</button>${st.phase!=="gen"||st.step?`<button type="button" class="btn ghost" data-act="restart">Neu starten</button>`:""}</div>
+    <h2>${m.ico} ${esc(m.title)}</h2>
+    <div class="phases">${PHASES.map((p,i)=>`<span class="${i<pi?"done":i===pi?"on":""}">${i+1} ${p}</span>`).join("")}</div></section>`;
+  if(st.phase==="done") return head+`<section class="card"><div class="prompt">Mission geschafft! 🎉</div>
+    ${mine("Deine Erklärung",st.explain)}
+    <div class="rule"><h3>Die Regel zum Merken</h3><p>${esc(MTIP[id])}</p></div>
+    <p>Beim Üben kannst du diese Regel jetzt als <b>Regel-Tipp</b> abrufen.</p>
+    <div class="row">${btn("Jetzt üben","gopractice")}${btn("Zu den Missionen","back","","btn ghost")}</div></section>`;
+  return head+R[id][st.phase](st);
+}
+
+// ---------- practice ----------
+let mode="write";
+try{ const v=localStorage.getItem(P+"-mode"); if(["write","listen","understand","speak"].includes(v)) mode=v; }catch(e){}
+let dir="de"; try{ const v=localStorage.getItem(P+"-dir"); if(v==="en"||v==="de") dir=v; }catch(e){}
+const GROUPS=[{id:"me",name:"Ich & Familie"},{id:"ask",name:"Fragen & Sprachen"},{id:"hob",name:"Hobbys"},{id:"day",name:"Wochentage"},{id:"land",name:"Länder"}];
+const UW=W.filter(w=>w.g!=="land");
+const box=en=>S.box[en]||0;
+const isWr=x=>!x.mode||x.mode==="write"||x.mode==="listen";
+function problemWords(){ return W.filter(w=>{ const a=S.att.filter(x=>x.en===w.en&&isWr(x)); return a.length&&a[a.length-1].result!=="ok"; }); }
+function shuffle(x){ for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]} return x; }
+function dueWords(){ return shuffle(W.slice()).sort((a,b)=>box(a.en)-box(b.en)).slice(0,10); }
+let Q=null;
+const HINT={write:"Du siehst das deutsche Wort und schreibst es auf Englisch. Klappt es nicht, bekommst du zuerst Hilfen statt der Lösung – so bleibt mehr hängen.",
+  listen:"Du hörst ein englisches Wort und schreibst es auf, wie ein Diktat. Ton einschalten!",
+  understand:"Du hörst ein englisches Wort und wählst aus vier Möglichkeiten, was es ist. Ton einschalten!",
+  speak:"Du siehst das deutsche Wort und sagst es laut auf Englisch."+(SR?" Dein Gerät kann zuhören, wenn du das Mikrofon erlaubst.":" Dann hörst du die Lösung und entscheidest selbst.")};
+function renderPractice(){
+  if(STY) return renderStory();
+  if(STL) return renderStoryList();
+  if(T) return renderTask();
+  if(Q&&Q.stage==="quiz") return renderItem();
+  if(Q&&Q.stage==="done") return renderDone();
+  const probs=problemWords(), notDone=MISSIONS.filter(m=>!mDone(m.id)).length;
+  const sure=ws=>S.att.length?` · ${ws.filter(w=>box(w.en)>=2).length} sicher`:"";
+  main.innerHTML=`<section class="card">
+    <div class="label">Wie willst du üben?</div>
+    <div class="seg" role="radiogroup" aria-label="Übungsart">${[["write","Schreiben"],["listen","Hören"],["understand","Verstehen"],["speak","Sprechen"]].map(([v,l])=>`<button type="button" role="radio" data-act="mode" data-v="${v}" aria-checked="${mode===v}">${l}</button>`).join("")}</div>
+    ${mode==="understand"?`<div class="seg small" role="radiogroup" aria-label="Was wählen">${[["de","Deutsche Bedeutung wählen"],["en","Englisches Wort wählen"]].map(([v,l])=>`<button type="button" role="radio" data-act="dir" data-v="${v}" aria-checked="${dir===v}">${l}</button>`).join("")}</div>`:""}
+    <p class="hint">${HINT[mode]}</p>
+    ${notDone?`<p class="note">Tipp: Mach zuerst die Missionen im Tab «Entdecken». Dann bekommst du beim Üben Regel-Tipps.</p>`:""}
+    <div class="label">Was willst du üben?</div>
+    <div class="groups">
+      <button class="gbtn all" type="button" data-act="qstart" data-g="due"><b>Heute dran</b><span>10 Wörter aus der Lernkiste – die schwierigsten zuerst</span></button>
+      ${probs.length?`<button class="gbtn prob" type="button" data-act="qstart" data-g="prob"><b>Meine Problemwörter</b><span>${probs.length} ${probs.length===1?"Wort":"Wörter"}, die zuletzt falsch waren</span></button>`:""}
+      ${GROUPS.map(g=>{const ws=W.filter(w=>w.g===g.id);return `<button class="gbtn" type="button" data-act="qstart" data-g="${g.id}"><b>${g.name}</b><span>${ws.length} Wörter${sure(ws)}</span></button>`}).join("")}
+      <button class="gbtn" type="button" data-act="qstart" data-g="all" style="grid-column:1/-1"><b>Probetest: alle ${UW.length} Wörter</b><span>Vocabulary Unit 1 gemischt wie im Test</span></button>
+    </div>
+    <div class="label">Sätze & Grammatik</div>
+    <div class="groups">
+      ${Object.entries(TSET).map(([k,t])=>{const st=tkStat(k);return `<button class="gbtn" type="button" data-act="tstart" data-t="${k}"><b>${t.name}</b><span>${t.sub}${st.seen?` · ${st.ok}/${st.n} sitzen`:""}</span></button>`}).join("")}
+      <button class="gbtn" type="button" data-act="stlist" style="grid-column:1/-1"><b>Hörverstehen: Jemand erzählt</b><span>Hör zu und beantworte Fragen${storyDone()?` · ${storyDone()}/${ST.length} gehört`:""}</span></button>
+    </div></section>`;
+}
+function qStart(g){
+  let items,name;
+  if(g==="due"){items=dueWords();name="Heute dran";}
+  else if(g==="prob"){items=problemWords();name="Problemwörter";}
+  else if(g==="all"){items=UW.slice();name="Probetest";}
+  else if(g==="retry"){items=Q.errs.slice();name="Fehlerwörter";}
+  else {items=W.filter(w=>w.g===g);name=GROUPS.find(x=>x.id===g).name;}
+  Q={stage:"quiz",name,queue:shuffle(items.slice()),total:items.length,done:0,first:new Map(),reasked:new Set(),cur:null};
+  nextItem();
+}
+function nextItem(){
+  if(!Q.queue.length){ Q.stage="done"; return render(); }
+  Q.cur=Q.queue.shift(); Q.tries=0; Q.phase="try"; Q.used=new Set();
+  render();
+  if(mode==="listen"||mode==="understand") say(Q.cur.en);
+  const a=$("ans"); if(a) a.focus({preventScroll:true});
+}
+function renderItem(){
+  const c=Q.cur;
+  const prompt = mode==="understand" ? `<div class="prompt">${dir==="de"?"Hör zu: Was heisst das auf Deutsch?":"Hör zu: Welches Wort ist es?"}</div><div class="row">${spk(c.en,"Nochmals anhören")}${spk(c.en,"Langsam","0.55")}</div>` : mode==="listen" ? `<div class="prompt">Hör zu und schreib das englische Wort.</div><div class="row">${spk(c.en,"Nochmals anhören")}${spk(c.en,"Langsam","0.55")}</div>` : `<div class="prompt">${esc(c.de)}</div>`;
+  const tools = mode==="listen" ? [["meaning","Was heisst es?"],["gap","Satz mit Lücke"],["rule","Regel-Tipp"]] : [["listen","Anhören"],["gap","Satz mit Lücke"],["rule","Regel-Tipp"]];
+  main.innerHTML=`<section class="card" id="quiz">
+    <div class="bar"><span>${Math.min(Q.done+1,Q.total)} / ${Q.total}</span><span>${esc(Q.name)}</span></div>
+    <div class="progress"><i style="width:${Q.total?Q.done/Q.total*100:0}%"></i></div>
+    ${prompt}
+    ${mode==="understand"?`<div class="opts" id="opts">${options(c).map(o=>`<button type="button" data-act="q-opt" data-en="${esc(o.w.en)}">${esc(o.text)}</button>`).join("")}</div>`:mode==="speak"?`<div id="speakArea" style="display:flex;flex-direction:column;gap:10px"><p class="hint">Sag das Wort zuerst laut auf Englisch – ohne nachzuschauen.</p>
+      <div class="row">${SR?btn("🎤 Ins Mikrofon sagen","q-mic"):""}${btn("Lösung anhören","q-reveal","",SR?"btn ghost":"btn")}</div></div>`
+     :`<form id="qf" autocomplete="off"><input id="ans" class="inp" style="font-size:1.35rem;padding:12px 14px" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Auf Englisch …" aria-label="Antwort auf Englisch"></form>`}
+    <div class="tools" id="tools" hidden>${tools.map(([k,l])=>`<button type="button" data-act="q-tool" data-k="${k}">${l}</button>`).join("")}</div>
+    <div class="toolout" id="toolout" hidden></div>
+    <div id="fb"></div>
+    <div class="row">${btn("Überspringen","q-skip",'id="qskip"',"btn ghost")}${mode!=="speak"?btn("Prüfen","q-go",`id="qgo"${mode==="understand"?" hidden":""}`):""}</div>
+    ${btn("Zurück zur Auswahl","q-quit","","btn ghost")}</section>`;
+}
+function record(result,typed){
+  const c=Q.cur, first=!Q.first.has(c);
+  if(first){ Q.first.set(c,result==="ok"); S.box[c.en]= result==="ok"?Math.min(5,box(c.en)+1):1; }
+  S.att.push({en:c.en,mode,typed:String(typed).slice(0,120),result,first,day:localDay(),ts:new Date().toISOString()});
+  save();
+}
+function resolveItem(){ // item finished, show Weiter
+  const c=Q.cur;
+  if(!Q.first.get(c) && !Q.reasked.has(c)){ Q.reasked.add(c); Q.queue.push(c); Q.total++; }
+  Q.done++; Q.phase="after";
+  const g=$("qgo"); if(g){ g.textContent=Q.queue.length?"Weiter":"Fertig"; g.hidden=false; g.focus({preventScroll:true}); }
+  const s=$("qskip"); if(s) s.hidden=true;
+  const t=$("tools"); if(t) t.hidden=true;
+}
+const deOf=x=>x.de.replace(/^…\s*/,"");
+function options(w){
+  const label=x=>dir==="en"?x.en:deOf(x);
+  const same=shuffle(W.filter(x=>x!==w&&x.g===w.g)), other=shuffle(W.filter(x=>x!==w&&x.g!==w.g));
+  const out=[w], seen=new Set([label(w)]);
+  for(const x of same.concat(other)){ if(out.length>=4) break; if(!seen.has(label(x))){ seen.add(label(x)); out.push(x); } }
+  return shuffle(out).map(x=>({w:x,text:label(x)}));
+}
+function qChoose(b){
+  if(Q.phase!=="try") return;
+  const c=Q.cur, ok=b.dataset.en===c.en;
+  $("opts").querySelectorAll("button").forEach(x=>{ x.disabled=true; if(x.dataset.en===c.en) x.classList.add("right"); });
+  if(!ok) b.classList.add("picked");
+  record(ok?"ok":"bad","Gewählt: "+b.textContent);
+  $("fb").innerHTML=`<div class="fb ${ok?"ok":"bad"}"><div class="t">${ok?"Richtig!":"Nicht ganz – das Wort kommt später nochmals."}</div><div class="sol">${esc(c.en)} = ${esc(c.de)}</div>${exLine(c)}</div>`;
+  resolveItem();
+}
+function pastWrong(c,cur){ return [...new Set(S.att.filter(x=>x.en===c.en&&isWr(x)&&x.result!=="ok").map(x=>x.typed).reverse())].filter(t=>t&&t!==cur).slice(0,3); }
+const pastLine=(c,cur)=>{ const p=pastWrong(c,cur); return p.length?`<div class="past">Früher so geschrieben: ${p.map(t=>`<s>${esc(t)}</s>`).join(" · ")}</div>`:""; };
+const exLine=c=>`<div class="example"><span>Beispiel:</span> <i>${esc(c.ex)}</i> ${spk(c.ex,"Satz anhören")}</div>`;
+function qCheck(){
+  if(Q.phase==="after") return nextItem();
+  const a=$("ans"), val=a.value, c=Q.cur;
+  if(!val.trim()){ a.focus(); return; }
+  const j=judge(val,c), fb=$("fb"), past=pastLine(c,val);
+  if(j==="ok"){
+    if(Q.phase==="copy"){ fb.innerHTML=`<div class="fb ok"><div class="t">Jetzt sitzt es besser!</div><div class="sol">${esc(c.en)} = ${esc(c.de)}</div>${exLine(c)}</div>`; }
+    else { record("ok",val); fb.innerHTML=`<div class="fb ok"><div class="t">${Q.tries?"Geschafft – mit Hilfe!":"Richtig!"}</div><div class="sol">${esc(c.en)} = ${esc(c.de)}</div>${exLine(c)}</div>`; }
+    a.disabled=true; resolveItem(); return;
+  }
+  if(Q.phase==="copy"){ showSolution(val,j); return; }
+  if(Q.tries===0) record(j==="bad"?"bad":"near",val); else S.att.push({en:c.en,mode,typed:val.slice(0,120),result:j==="bad"?"bad":"near",first:false,day:localDay(),ts:new Date().toISOString()}),save();
+  Q.tries++;
+  if(Q.tries===1){
+    const t = j==="case"?"Fast! Schau dir die Grossbuchstaben nochmals an.": j==="typo"?"Fast! Ein Buchstabe stimmt nicht. Findest du ihn?":"Noch nicht. Nimm eine Hilfe und versuch es nochmals.";
+    fb.innerHTML=`<div class="fb ${j==="bad"?"bad":"near"}"><div class="t">${t}</div><div class="hint">Du hast geschrieben: ${esc(val)}</div>${past}</div>`;
+    $("tools").hidden=false; a.focus(); a.select(); return;
+  }
+  showSolution(val,j);
+}
+function showSolution(val,j){
+  const c=Q.cur, a=$("ans");
+  $("fb").innerHTML=`<div class="fb bad"><div class="t">So schreibt man es:</div>
+    <div class="hint">Du hast geschrieben: ${esc(val)}</div>
+    <div class="sol">${j==="case"?capHTML(val,c.en):diffHTML(val,c.en)}</div>
+    <div class="hint">Tipp: ${c.h}</div>${pastLine(c,val)}${spk(c.en,"Anhören")}
+    <p class="hint">Schau es dir genau an. Dann deckst du es ab und schreibst es aus dem Kopf.</p>
+    ${btn("Abdecken – jetzt aus dem Kopf","q-cover")}</div>`;
+  a.disabled=true; $("tools").hidden=true; Q.phase="cover";
+  const g=$("qgo"); if(g) g.hidden=true; const s=$("qskip"); if(s) s.hidden=true;
+}
+function qTool(k,b){
+  const c=Q.cur, out=$("toolout"); out.hidden=false; b.disabled=true; Q.used.add(k);
+  let h="";
+  if(k==="listen"){ say(c.en); h=`${spk(c.en,"Nochmals anhören")} ${spk(c.en,"Langsam","0.55")}`; }
+  else if(k==="meaning") h=`Auf Deutsch: <b>${esc(c.de)}</b>`;
+  else if(k==="gap") h=`Aus dem Buch: ${gap(c)}`;
+  else if(k==="rule"){
+    if(c.m && mDone(c.m)) h=`<b>Regel:</b> ${esc(MTIP[c.m])}`;
+    else if(c.m) h=`Die Regel dazu findest du selber heraus – in der Mission «${esc(MTITLE[c.m])}» im Tab «Entdecken».`;
+    else h=`<b>Tipp:</b> ${c.h}`;
+  }
+  out.insertAdjacentHTML("beforeend",`<div style="padding:4px 0">${h}</div>`);
+  const a=$("ans"); if(a&&!a.disabled) a.focus({preventScroll:true});
+}
+function qCover(){
+  const a=$("ans"); $("fb").innerHTML=`<div class="fb near"><div class="t">Jetzt aus dem Kopf schreiben.</div></div>`;
+  a.disabled=false; a.value=""; a.focus(); Q.phase="copy";
+  const g=$("qgo"); if(g){ g.hidden=false; g.textContent="Prüfen"; }
+}
+// speak mode
+function qMic(){
+  const c=Q.cur, fb=$("fb");
+  let r; try{ r=new SR(); }catch(e){ fb.innerHTML=`<div class="fb near"><div class="t">Das Mikrofon geht hier nicht. Hör dir die Lösung an und entscheide selbst.</div></div>`; return; }
+  r.lang="en-GB"; r.interimResults=false; r.maxAlternatives=3;
+  fb.innerHTML=`<div class="fb near"><div class="t">Ich höre zu … 🎤</div></div>`;
+  r.onresult=e=>{
+    const alts=[...e.results[0]].map(x=>x.transcript), heard=alts[0]||"";
+    const target=[c.en,...(c.alt||[])].map(x=>norm(x));
+    const ok=alts.some(t=>target.some(x=>norm(t)===x||norm(t).includes(x)));
+    if(ok){ record("ok","Gesprochen: "+heard); fb.innerHTML=`<div class="fb ok"><div class="t">Ich habe «${esc(heard)}» gehört – passt!</div><div class="sol">${esc(c.en)}</div>${exLine(c)}</div>`; doneSpeak(); }
+    else { Q.tries++; if(Q.tries===1) record("bad","Gesprochen: "+heard);
+      fb.innerHTML=`<div class="fb near"><div class="t">Ich habe «${esc(heard)}» gehört.</div><p class="hint">${Q.tries<2?"Versuch es nochmals – sprich langsam und deutlich.":"Hör dir die Lösung an und sprich nach."}</p></div>`;
+      if(Q.tries>=2) qReveal(); }
+  };
+  r.onerror=()=>{ fb.innerHTML=`<div class="fb near"><div class="t">Das Mikrofon hat nichts gehört oder ist nicht erlaubt. Du kannst es nochmals probieren oder die Lösung anhören.</div></div>`; };
+  try{ r.start(); }catch(e){ r.onerror(); }
+}
+function qReveal(){
+  const c=Q.cur;
+  $("speakArea").innerHTML=`<div class="reveal">${esc(c.en)}</div><div class="row">${spk(c.en,"Nochmals anhören")}</div>${exLine(c)}
+    ${Q.first.has(c)?btn("Weiter","q-next"):`<div class="label">Wie ist es gegangen?</div><div class="row">${btn("Konnte ich","q-rate",'data-v="ok"',"btn good")}${btn("Nochmals üben","q-rate",'data-v="bad"',"btn ghost")}</div>`}`;
+  say(c.en);
+}
+function doneSpeak(){ $("speakArea").innerHTML=btn(Q.queue.length?"Weiter":"Fertig","q-next"); Q.done++; const c=Q.cur; if(!Q.first.get(c)&&!Q.reasked.has(c)){Q.reasked.add(c);Q.queue.push(c);Q.total++;} const s=$("qskip"); if(s) s.hidden=true; }
+function renderDone(){
+  const items=[...Q.first.keys()], right=items.filter(i=>Q.first.get(i)).length;
+  Q.errs=items.filter(i=>!Q.first.get(i));
+  main.innerHTML=`<section class="card"><div class="label">Geschafft!</div>
+    <div><span class="big">${right} / ${items.length}</span> <span class="hint">beim ersten Versuch richtig</span></div>
+    ${Q.errs.length?`<div class="label">Diese Wörter nochmals anschauen</div><ul class="list">${Q.errs.map(i=>`<li><span>${esc(i.de)}</span><span>${esc(i.en)}</span></li>`).join("")}</ul>`:""}
+    <p class="note">Morgen nochmals üben hilft mehr als heute dreimal hintereinander. «Heute dran» wählt automatisch die Wörter, die noch wackeln.</p>
+    <div class="row">${Q.errs.length?btn("Nur Fehlerwörter üben","qstart",'data-g="retry"'):""}${btn("Andere Auswahl","q-quit","","btn ghost")}</div></section>`;
+}
+
+// ---------- Sätze & Grammatik ----------
+const TSET={
+ fw:{name:"Welches Fragewort?",sub:"Who, What, Where, When, How im Satz",m:"fw"},
+ bh:{name:"to be & to have",sub:"is, are, am – has, have",m:"bh"},
+ ask:{name:"Fragen stellen",sub:"Aus der Antwort die Frage bauen",m:"fw"},
+ ans:{name:"Ganze Sätze antworten",sub:"Erzähl von dir auf Englisch"},
+};
+const KIND={person:"eine Person → Who",thing:"eine Sache → What",place:"einen Ort → Where",time:"eine Zeit → When",how:"wie / wie alt → How"};
+function tkStat(k){ const r=S.tk[k]||{}, n=(TD[k]||[]).length; return {n, ok:Object.values(r).filter(v=>v==="ok").length, seen:Object.keys(r).length}; }
+function storyDone(){ return ST.filter(x=>(S.tk.story||{})[x.id]!=null).length; }
+let T=null, STY=null, STL=false;
+function tStart(k){
+  const items=(TD[k]||[]).map((x,i)=>({k,i,x}));
+  T={k,name:TSET[k].name,queue:shuffle(items),total:items.length,done:0,first:new Map(),reasked:new Set(),cur:null};
+  tNext();
+}
+function tNext(){
+  if(!T.queue.length){ T.cur=null; return render(); }
+  T.cur=T.queue.shift(); T.tries=0; T.phase="try"; render();
+  const a=$("tans"); if(a) a.focus({preventScroll:true});
+}
+const blank=s=>esc(s).replace("___",`<span style="display:inline-block;min-width:70px;border-bottom:2px solid var(--accent)">&nbsp;</span>`);
+function renderTask(){
+  if(!T.cur){
+    const items=[...T.first.keys()], right=items.filter(i=>T.first.get(i)).length;
+    main.innerHTML=`<section class="card"><div class="label">Geschafft!</div><div><span class="big">${right} / ${items.length}</span> <span class="hint">beim ersten Versuch richtig</span></div>
+      <div class="row">${btn("Nochmals","tstart",`data-t="${T.k}"`)}${btn("Zurück zur Auswahl","t-quit","","btn ghost")}</div></section>`; return;
+  }
+  const {k,x}=T.cur;
+  let prompt="",ph="";
+  if(k==="fw"){ prompt=`<div class="prompt">${blank(x[0])}</div><p class="hint">Antwort: «${esc(x[1])}»</p>`; ph="Fragewort …"; }
+  else if(k==="bh"){ prompt=`<div class="prompt">${blank(x[0])}</div><p class="hint">Auf Deutsch: ${esc(x[1])}</p>`; ph="is, are, am, has oder have …"; }
+  else if(k==="ask"){ prompt=`<p class="hint">Hier ist die Antwort:</p><div class="prompt">«${esc(x[0])}»</div><p>Wie heisst die Frage dazu?</p>`; ph="Die Frage auf Englisch …"; }
+  else { prompt=`<div class="prompt">${esc(x[0])}</div><div class="row">${spk(x[0],"Anhören")}</div><p class="hint">${esc(x[1])} Antworte in einem ganzen Satz über dich.</p>`; ph="Ganzer Satz …"; }
+  main.innerHTML=`<section class="card">
+    <div class="bar"><span>${Math.min(T.done+1,T.total)} / ${T.total}</span><span>${esc(T.name)}</span></div>
+    <div class="progress"><i style="width:${T.total?T.done/T.total*100:0}%"></i></div>
+    ${prompt}
+    <form id="tf" autocomplete="off"><input id="tans" class="inp" style="font-size:1.25rem;padding:12px 14px" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${esc(ph)}" aria-label="Antwort"></form>
+    <div id="tfb"></div>
+    <div class="row">${btn("Überspringen","t-skip",'id="tskip"',"btn ghost")}${btn("Prüfen","t-go",'id="tgo"')}</div>
+    ${btn("Zurück zur Auswahl","t-quit","","btn ghost")}</section>`;
+}
+function tJudge(val){
+  const {k,x}=T.cur, v=norm(val);
+  if(k==="fw"){ const a=norm(x[2][0]); return v===a?{ok:1}:(v.length>2&&lev(v,a)===1?{near:"Schau die Schreibweise genau an."}:{}); }
+  if(k==="bh"){ return x[2].some(a=>norm(a)===v)?{ok:1}:{}; }
+  if(k==="ask"){ if(x[1].includes(v)) return {ok:1}; return v.split(" ")[0]===x[2].toLowerCase()?{near:"Das Fragewort stimmt. Der Rest der Frage noch nicht ganz. Achte auf die Reihenfolge der Wörter."}:{hint:"Welches Fragewort passt zur Antwort? Was will die Frage wissen?"}; }
+  // ans
+  const raw=norm(val,true);
+  if(v.split(" ").length<3) return {hint:"Antworte in einem ganzen Satz – nicht nur mit einem Wort."};
+  for(const [re,tip] of x[2]) if(!new RegExp(re).test(v)) return {hint:tip};
+  if(/(^|\s)i(\s|'|$)/.test(raw)) return {near:"«I» (ich) schreibt man immer gross."};
+  return {ok:1};
+}
+function tRecord(ok){ const c=T.cur; if(!T.first.has(c)){ T.first.set(c,ok); (S.tk[c.k] ||= {})[c.i]=ok?"ok":"bad"; save(); } }
+function tResolve(){
+  const c=T.cur; if(!T.first.get(c)&&!T.reasked.has(c)){ T.reasked.add(c); T.queue.push(c); T.total++; }
+  T.done++; T.phase="after"; $("tans").disabled=true; $("tskip").hidden=true;
+  const g=$("tgo"); g.textContent=T.queue.length?"Weiter":"Fertig"; g.focus({preventScroll:true});
+}
+function tSolution(){
+  const {k,x}=T.cur;
+  if(k==="fw") return `<div class="sol">${esc(x[2][0])}</div><div class="hint">Gefragt ist ${esc(KIND[x[3]])}.</div>`;
+  if(k==="bh") return `<div class="sol">${esc(x[0].replace("___",x[2][0]))}</div><div class="hint">${esc(x[3])}</div>`;
+  if(k==="ask"){ const q=x[1][0]; return `<div class="sol">${esc(q.charAt(0).toUpperCase()+q.slice(1))}?</div>${spk(q+"?","Anhören")}`; }
+  return `<div class="hint">Zum Beispiel:</div><div class="sol">${esc(x[3])}</div>${spk(x[3],"Anhören")}`;
+}
+function tCheck(){
+  if(T.phase==="after") return tNext();
+  const a=$("tans"), val=a.value; if(!val.trim()){ a.focus(); return; }
+  const r=tJudge(val), fb=$("tfb"), {k}=T.cur;
+  if(r.ok){ tRecord(true);
+    const extra = k==="ans"?`<div class="hint">So könnte es auch heissen: ${esc(T.cur.x[3])}</div>`:k==="ask"?spk(val,"Deine Frage anhören"):"";
+    fb.innerHTML=`<div class="fb ok"><div class="t">${T.tries?"Geschafft – mit Hilfe!":"Richtig!"}</div>${extra}</div>`; return tResolve(); }
+  tRecord(false); T.tries++;
+  if(T.tries===1){
+    const m=TSET[k].m, rule=m&&mDone(m)?`<div class="hint"><b>Regel:</b> ${esc(MTIP[m])}</div>`:"";
+    const hint = r.near||r.hint|| (k==="fw"?"Schau die Antwort an: Geht es um eine Person, eine Sache, einen Ort, eine Zeit – oder um «wie»?":k==="bh"?"Wer ist es? Ersetze durch I, you, he/she/it, we oder they. Und: sein (be) oder haben (have)?":"Versuch es nochmals.");
+    fb.innerHTML=`<div class="fb ${r.near?"near":"bad"}"><div class="t">${r.near?"Fast!":"Noch nicht."}</div><div class="hint">${esc(hint)}</div>${rule}</div>`;
+    a.focus(); a.select(); return;
+  }
+  fb.innerHTML=`<div class="fb bad"><div class="t">So geht es:</div><div class="hint">Du hast geschrieben: ${esc(val)}</div>${tSolution()}<p class="hint">Diese Aufgabe kommt später nochmals.</p></div>`;
+  tResolve();
+}
+// stories
+function renderStoryList(){
+  main.innerHTML=`<section class="card"><div class="prompt">Hörverstehen</div>
+    <p>Drei Kinder erzählen von sich. Hör zuerst gut zu – erst dann kommen die Fragen.</p>
+    <div class="groups">${ST.map(x=>{const sc=(S.tk.story||{})[x.id];return `<button class="gbtn" type="button" data-act="stopen" data-s="${x.id}"><b>${esc(x.title)}</b><span>${sc!=null?`zuletzt ${sc}/${x.q.length} richtig`:"noch nicht gehört"}</span></button>`}).join("")}</div>
+    ${btn("Zurück zur Auswahl","t-quit","","btn ghost")}</section>`;
+}
+function stOpen(id){ const x=ST.find(s=>s.id===id); STY={x,shown:false,ans:{},tries:{},first:{},order:x.q.map(q=>shuffle(q[1].map((_,i)=>i)))}; render(); }
+function renderStory(){
+  const {x,shown,ans,tries,order}=STY, allDone=x.q.every((_,i)=>ans[i]!=null);
+  const score=x.q.filter((_,i)=>STY.first[i]).length;
+  main.innerHTML=`<section class="card"><div class="bar"><button type="button" class="btn ghost" data-act="stlist">← Geschichten</button></div>
+    <div class="prompt">${esc(x.title)}</div>
+    <div class="row">${spk(x.text,"Anhören")}${spk(x.text,"Langsam","0.6")}</div>
+    ${!shown?`<p class="hint">Hör dir alles an, so oft du willst. Merk dir möglichst viel.</p>${btn("Ich habe zugehört – zu den Fragen","stshow")}`:
+    x.q.map((q,i)=>`<div class="ev"><div><b>${i+1}. ${esc(q[0])}</b></div><div class="opts">${order[i].map(j=>{
+      const done=ans[i]!=null, cls=done&&j===0?" right":(tries[i]||[]).includes(j)?" picked":"";
+      return `<button type="button" data-act="stpick" data-q="${i}" data-o="${j}" class="${cls.trim()}" ${done||(tries[i]||[]).includes(j)?"disabled":""}>${esc(q[1][j])}</button>`}).join("")}</div>
+      ${(tries[i]||[]).length&&ans[i]==null?`<p class="hint">Nicht ganz – hör nochmals genau hin.</p>`:""}</div>`).join("")}
+    ${allDone?`<p><span class="big">${score} / ${x.q.length}</span> <span class="hint">beim ersten Versuch richtig</span></p>
+      <details class="word"><summary><b>Text anzeigen</b><span>zum Nachlesen</span></summary><p style="margin:8px 0">${esc(x.text)}</p></details>
+      <div class="row">${btn("Nochmals","stopen",`data-s="${x.id}"`)}${btn("Andere Geschichte","stlist","","btn ghost")}</div>`:""}
+  </section>`;
+}
+function stPick(i,j){
+  const st=STY; if(st.ans[i]!=null) return;
+  if(j===0){ st.ans[i]=0; if(st.first[i]==null) st.first[i]=!(st.tries[i]||[]).length; }
+  else { (st.tries[i] ||= []).push(j); st.first[i]=false; if(st.tries[i].length>=2) st.ans[i]=0; }
+  if(st.x.q.every((_,k)=>st.ans[k]!=null)){ (S.tk.story ||= {})[st.x.id]=st.x.q.filter((_,k)=>st.first[k]).length; save(); }
+  render();
+}
+
+// ---------- overview ----------
+function renderOverview(){
+  const counts=[0,0,0,0,0,0]; W.forEach(w=>counts[box(w.en)]++); const mx=Math.max(...counts,1);
+  const days=new Map(); S.att.forEach(a=>{ const d=days.get(a.day)||{n:0,first:0,ok:0,w:new Set()}; d.n++; d.w.add(a.en); if(a.first){d.first++; if(a.result==="ok")d.ok++;} days.set(a.day,d); });
+  const fmt=d=>{ const [y,m,dd]=d.split("-").map(Number); return new Date(y,m-1,dd).toLocaleDateString("de-CH",{weekday:"short",day:"numeric",month:"numeric"}); };
+  const probs=W.map(w=>{ const a=S.att.filter(x=>x.en===w.en&&isWr(x)); const wr=a.filter(x=>x.result!=="ok"); return {w,wr:wr.length,last:a[a.length-1],lw:wr[wr.length-1]}; }).filter(p=>p.wr).sort((a,b)=>(b.last.result!=="ok")-(a.last.result!=="ok")||b.wr-a.wr);
+  const sure=ws=>ws.filter(w=>box(w.en)>=2).length, md=ids=>ids.filter(mDone).length;
+  const goal=(t,frac,detail)=>`<div class="ev"><div><b>${t}</b></div><div class="progress"><i style="width:${Math.round(frac*100)}%"></i></div><div class="hint">${detail}</div></div>`;
+  const s1=tkStat("fw"),s2=tkStat("ask"),s3=tkStat("ans"),s4=tkStat("bh"), LW=W.filter(w=>w.g==="land"), sd=storyDone();
+  const lz=`<section class="card"><h2>Lernziele für den Test</h2>
+    ${goal("Vocabulary Unit 1 schriftlich und mündlich",sure(UW)/UW.length,`${sure(UW)} von ${UW.length} Wörtern sicher`)}
+    ${goal("Fragewörter what, how, where, when, who",(md(["wh","fw"])/2+(s1.ok+s2.ok)/(s1.n+s2.n))/2,`Missionen ${md(["wh","fw"])}/2 · Fragewort-Sätze ${s1.ok}/${s1.n} · Fragen stellen ${s2.ok}/${s2.n}`)}
+    ${goal("Einfache Fragen in ganzen Sätzen beantworten",s3.ok/s3.n,`${s3.ok} von ${s3.n} Fragen beantwortet`)}
+    ${goal("to be und to have",(md(["bh"])+s4.ok/s4.n)/2,`Mission ${md(["bh"])}/1 · Sätze ${s4.ok}/${s4.n}`)}
+    ${goal("Länder auf Englisch",sure(LW)/LW.length,`${sure(LW)} von ${LW.length} Ländern sicher`)}
+    ${goal("Verstehen, was jemand von sich erzählt",sd/ST.length,`${sd} von ${ST.length} Geschichten gehört`)}
+  </section>`;
+  return lz+`<section class="card"><h2>Missionen</h2>
+    <p class="note">Hier steht, was beim Entdecken selber herausgefunden und erklärt wurde – in eigenen Worten.</p>
+    ${MISSIONS.map(m=>{const st=S.m[m.id], [c,l]=mStatus(m.id);
+      return `<details class="word"><summary><b>${m.ico} ${esc(m.title)}</b><span class="st ${c}" style="border-radius:999px;padding:0 8px;align-self:flex-start;flex:none">${l}</span></summary>
+        <div style="display:flex;flex-direction:column;gap:8px;margin:8px 0 4px">${st?[["Erste Idee",st.rule1],["Beobachtung",st.obs],["Verbesserte Idee",st.rule2],["Eigene Erklärung",st.explain]].map(([a,b])=>mine(a,b)).join("")+(st.tdone?`<p class="note">Anwenden: ${st.tscore??"–"} richtig</p>`:""):`<p class="empty">Noch nicht begonnen.</p>`}</div></details>`}).join("")}</section>
+  <section class="card"><h2>Stand bis zum Test <span class="tag">Unit 1 · ${W.length} Wörter</span></h2>
+    <div class="stats"><div class="stat s-ok"><b>${W.filter(w=>box(w.en)>=2).length}</b><span>sicher</span></div><div class="stat s-mid"><b>${W.filter(w=>box(w.en)===1).length}</b><span>noch üben</span></div><div class="stat s-new"><b>${W.filter(w=>!box(w.en)).length}</b><span>noch nie geübt</span></div></div>
+    <p class="hint">Ein Wort gilt als <b>sicher</b>, sobald es in der Lernkiste mindestens in Fach 2 liegt.</p>
+    <div class="chips">${W.map(w=>`<span class="chip ${box(w.en)>=2?"ok":box(w.en)===1?"mid":"new"}">${esc(w.en)}</span>`).join("")}</div></section>
+  <section class="card"><h2>Lernkiste</h2>
+    <div class="boxes" style="grid-template-columns:repeat(6,1fr)">${counts.map((n,i)=>`<div><b>${n}</b><i style="height:${n/mx*70}%"></i><span>${i===0?"neu":"Fach "+i}</span></div>`).join("")}</div>
+    <p class="note">Beim ersten Versuch richtig: ein Fach weiter. Falsch: zurück in Fach 1. Ab Fach 2 gilt ein Wort als sicher. «Heute dran» nimmt die Wörter aus den vorderen Fächern.</p></section>
+  <section class="card"><h2>Problemwörter</h2>${probs.length?`<div class="tbl"><table><thead><tr><th>Richtig</th><th>Zuletzt falsch</th><th class="num">Fehler</th><th>Jetzt</th></tr></thead><tbody>${probs.map(p=>`<tr><td>${esc(p.w.en)}</td><td class="wrong">${esc(p.lw.typed)}</td><td class="num">${p.wr}</td><td>${p.last.result==="ok"?"✓ sitzt":"üben"}</td></tr>`).join("")}</tbody></table></div>`:`<p class="empty">Noch keine Fehler gespeichert.</p>`}</section>
+  <section class="card"><h2>Pro Tag</h2>${days.size?`<div class="tbl"><table><thead><tr><th>Tag</th><th class="num">Wörter</th><th class="num">Eingaben</th><th class="num">1. Versuch richtig</th></tr></thead><tbody>${[...days].sort((a,b)=>b[0].localeCompare(a[0])).map(([d,v])=>`<tr><td>${fmt(d)}</td><td class="num">${v.w.size}</td><td class="num">${v.n}</td><td class="num">${v.first?Math.round(v.ok/v.first*100):0}%</td></tr>`).join("")}</tbody></table></div>`:`<p class="empty">Noch nichts geübt.</p>`}</section>
+  <section class="card"><h2>Verlauf pro Wort</h2>
+    <p class="hint">Antippen zeigt alle Eingaben zu einem Wort, das Neueste zuoberst.</p>
+    ${S.att.length?W.map(w=>{const a=S.att.filter(x=>x.en===w.en), wr=a.filter(x=>x.result!=="ok").length;
+      const when=ts=>{const d=new Date(ts);return d.toLocaleDateString("de-CH",{weekday:"short",day:"numeric",month:"numeric"})+" "+d.toLocaleTimeString("de-CH",{hour:"2-digit",minute:"2-digit"});};
+      const MODE={listen:"Hören",speak:"Sprechen",understand:"Verstehen"}, mark={ok:"✓",near:"~",bad:"✗"};
+      return `<details class="word"><summary><b>${esc(w.en)}</b><span>${a.length?`${a.length}× geübt · ${wr} Fehler`:"noch nie"}</span></summary>${a.length?`<ul class="hist">${a.slice().reverse().map(x=>`<li><time>${when(x.ts)}</time><span class="r-${x.result}">${mark[x.result]||""} ${esc(x.typed)}</span>${MODE[x.mode]?` <span class="tag">${MODE[x.mode]}</span>`:""}</li>`).join("")}</ul>`:`<p class="hint" style="margin:6px 0 0 18px">Noch nicht geübt.</p>`}</details>`;}).join(""):`<p class="empty">Noch kein Verlauf.</p>`}</section>
+  <section class="card"><h2>Fortschritt zurücksetzen</h2>
+    <p class="hint">Löscht Missionen, Lernkiste und alle Übungen auf diesem Gerät.</p>
+    <div id="resetArea">${btn("Zurücksetzen …","reset1","","btn danger")}</div></section>`;
+}
+
+// ---------- events ----------
+const ACT={
+ open:b=>{ view.mission=b.dataset.m; ms(view.mission); save(); render(); scrollTo(0,0); },
+ back:()=>{ view.mission=null; render(); },
+ restart:()=>{ if(confirm("Mission neu starten? Deine Antworten in dieser Mission werden gelöscht.")){ S.m[view.mission]={phase:"gen",step:0}; save(); render(); } },
+ tog:b=>{ const st=ms(view.mission), i=+b.dataset.i; st.sel=st.sel.includes(i)?st.sel.filter(x=>x!==i):[...st.sel,i]; save(); render(); },
+ ttog:b=>{ const st=ms(view.mission), i=+b.dataset.i; st.tsel=st.tsel.includes(i)?st.tsel.filter(x=>x!==i):[...st.tsel,i]; save(); render(); },
+ chk:b=>{ const st=ms(view.mission); st.chk[b.dataset.i]=b.dataset.v; save(); render(); },
+ set:b=>{ ms(view.mission)[b.dataset.k]=b.dataset.v; save(); render(); },
+ setp:b=>{ setPath(ms(view.mission),b.dataset.k,b.dataset.v); save(); render(); },
+ step:b=>{ if(!need(b)) return; ms(view.mission).step=+b.dataset.to; save(); render(); scrollTo(0,0); },
+ cons:b=>{ if(b.dataset.need&&!need(b)) return; ms(view.mission).phase="cons"; save(); render(); scrollTo(0,0); },
+ trans:b=>{ if(!need(b)) return; ms(view.mission).phase="trans"; save(); render(); scrollTo(0,0); },
+ tcheck:b=>{ if(b.dataset.need&&!need(b)) return; const st=ms(view.mission); st.tdone=true;
+   const id=view.mission;
+   st.tscore = id==="cap" ? MD.cap.transfer.filter((x,i)=>!!x[2]===(st.tsel||[]).includes(i)).length+"/"+MD.cap.transfer.length
+     : (()=>{const col={wh:1,ing:2,day:3,fw:1,bh:2}[id]; const rows=MD[id].transfer.map(x=>x[col]); return rows.filter((a,i)=>okTyped((st.t||[])[i]||"",a)).length+"/"+rows.length;})();
+   save(); render(); },
+ tagain:()=>{ const st=ms(view.mission); st.tdone=false; st.tsel=[]; st.t=[]; save(); render(); },
+ finish:()=>{ ms(view.mission).phase="done"; save(); render(); scrollTo(0,0); },
+ gopractice:()=>{ view.tab="practice"; Q=null; render(); },
+ mode:b=>{ mode=b.dataset.v; try{localStorage.setItem(P+"-mode",mode);}catch(e){} render(); },
+ qstart:b=>qStart(b.dataset.g),
+ "q-go":()=>qCheck(),
+ "q-opt":b=>qChoose(b),
+ dir:b=>{ dir=b.dataset.v; try{localStorage.setItem(P+"-dir",dir);}catch(e){} render(); },
+ "q-tool":b=>qTool(b.dataset.k,b),
+ "q-cover":()=>qCover(),
+ "q-skip":()=>{ if(Q.phase==="try"&&Q.tries===0){ Q.total--; } nextItem(); },
+ "q-quit":()=>{ Q=null; render(); },
+ "q-mic":()=>qMic(),
+ "q-reveal":()=>qReveal(),
+ "q-rate":b=>{ record(b.dataset.v==="ok"?"ok":"bad", b.dataset.v==="ok"?"Gesprochen: konnte ich":"Gesprochen: nochmals üben"); doneSpeak(); },
+ "q-next":()=>nextItem(),
+ tstart:b=>{ Q=null; STY=null; STL=false; tStart(b.dataset.t); },
+ "t-go":()=>tCheck(),
+ "t-skip":()=>{ if(T.phase==="try"&&T.tries===0) T.total--; tNext(); },
+ "t-quit":()=>{ T=null; STY=null; STL=false; render(); },
+ stlist:()=>{ T=null; STY=null; STL=true; render(); },
+ stopen:b=>stOpen(b.dataset.s),
+ stshow:()=>{ STY.shown=true; render(); },
+ stpick:b=>stPick(+b.dataset.q,+b.dataset.o),
+ reset1:()=>{ $("resetArea").innerHTML=`<div class="confirm"><b>Wirklich alles löschen?</b><div class="row">${btn("Ja, alles löschen","reset2","","btn danger solid")}${btn("Abbrechen","reset0","","btn ghost")}</div></div>`; },
+ reset0:()=>render(),
+ reset2:()=>{ S={m:{},box:{},att:[],tk:{}}; T=null; STY=null; STL=false; try{localStorage.removeItem(P);}catch(e){} save(); Q=null; render(); },
+};
+function need(b){
+  const n=(b.dataset.need||"").split(",").filter(Boolean), st=ms(view.mission);
+  const miss=n.filter(f=>{ const v=String(getPath(st,f)||"").trim(); return /^(rule|obs|explain)/.test(f)?v.length<3:!v.length; });
+  const m=$("needmsg"); if(m) m.hidden=!miss.length;
+  if(miss.length){ const el=main.querySelector(`[data-bind="${miss[0]}"]`); if(el) el.focus(); }
+  return !miss.length;
+}
+main.addEventListener("click",e=>{
+  const s=e.target.closest("[data-say]"); if(s){ say(s.dataset.say, s.dataset.rate?+s.dataset.rate:.85); return; }
+  const b=e.target.closest("[data-act]"); if(b&&ACT[b.dataset.act]) ACT[b.dataset.act](b);
+});
+main.addEventListener("input",e=>{ const f=e.target.dataset&&e.target.dataset.bind; if(f&&view.mission){ setPath(ms(view.mission),f,e.target.value); save(); } });
+main.addEventListener("submit",e=>{ if(e.target.id==="qf"){ e.preventDefault(); qCheck(); } if(e.target.id==="tf"){ e.preventDefault(); tCheck(); } });
+document.querySelector(".tabs").addEventListener("click",e=>{ const b=e.target.closest("[data-tab]"); if(!b) return; view.tab=b.dataset.tab; if(view.tab!=="discover") view.mission=view.mission; render(); });
+
+load(); render();
+
+</script>
+</body></html>
