@@ -32,7 +32,7 @@ button{cursor:pointer;border:0;font-size:16px}
 .back:hover{color:#eee;text-decoration:underline}
 .note{width:min(390px,100%);margin:0 0 12px;padding:8px 12px;background:#2a2e36;border-radius:10px;font-size:13px;line-height:1.4;color:#c9ced6}
 </style>
-<a class="back" href="../">Zurück zum Sackmesser</a>
+<a class="back" href="../">&larr; Zurück zum Sackmesser</a>
 <p class="note"><b>Prototyp:</b> Diese Parkscheibe ist als Mobile-App in Arbeit. Hier siehst du erste Entwürfe in mehreren Varianten.</p>
 <div id="phone"></div>
 <div class="sim" id="sim"></div>
@@ -242,7 +242,7 @@ function render(){
    ${[5,15,30,60].map(m=>`<button onclick="act('sim',${m})">+${m} Min.</button>`).join('')}
    <button onclick="act('simreset')">Echtzeit</button><button onclick="act('force')">Alarm testen</button>`;
 }
-let VAR=(()=>{try{const v=new URLSearchParams(location.search).get('variant')||location.hash.replace('#','').toUpperCase();return VARS[v]?v:'D'}catch(e){return 'D'}})();
+let VAR=(()=>{try{const v=new URLSearchParams(location.search).get('variant')||location.hash.replace('#','').toUpperCase();return VARS[v]?v:'F'}catch(e){return 'F'}})();
 function currentVar(){return VAR}
 function cyc(d){const k=Object.keys(VARS);VAR=k[(k.indexOf(VAR)+d+k.length)%k.length];
   try{history.replaceState(null,'','?variant='+VAR)}catch(e){}render()}

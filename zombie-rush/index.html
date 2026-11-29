@@ -56,7 +56,7 @@ const clamp=(v,a,b)=>v<a?a:v>b?b:v;
 let best=0;try{best=+localStorage.getItem('sackmesser:zombie-rush:best')||0}catch(e){}
 
 function menuHTML(title,body){return `${title}${body}<p style="font-size:14px">${best?'Rekord: '+best+' Punkte':''}</p>
- <button id="b2">2D – von oben</button><button id="b3" class="alt">3D – Ego-Sicht</button><br><a class="back" href="../">Zurück zum Sackmesser</a>`}
+ <button id="b2">2D – von oben</button><button id="b3" class="alt">3D – Ego-Sicht</button><br><a class="back" href="../">&larr; Zurück zum Sackmesser</a>`}
 function showMenu(title,body){$('card').innerHTML=menuHTML(title,body);$('b2').onclick=()=>start('2d');$('b3').onclick=()=>start('3d');$('overlay').style.display='flex'}
 showMenu(`<h1>ZOMBIE RUSH</h1><p>Die Untoten kommen! Überlebe so viele Wellen wie möglich.</p>`,
  `<div class="ctrl"><div><b>2D-Modus</b><br>WASD bewegen<br>Maus zielen, Klick schiessen</div>
