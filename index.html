@@ -5,15 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sackmesser</title>
 <style>
-  :root { color-scheme: light dark; --bg: #fafaf9; --surface: #ffffff; --fg: #1c1917; --muted: #78716c; --line: #e7e5e4; --accent: #0f766e; }
+  :root { color-scheme: light dark; --bg: #fafaf9; --surface: #ffffff; --fg: #1c1917; --muted: #78716c; --line: #e7e5e4; --accent: #0f766e; --on-accent: #ffffff; }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #1c1917; --surface: #292524; --fg: #f5f5f4; --muted: #a8a29e; --line: #44403c; --accent: #5eead4; }
+    :root { --bg: #1c1917; --surface: #292524; --fg: #f5f5f4; --muted: #a8a29e; --line: #44403c; --accent: #5eead4; --on-accent: #042f2e; }
   }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, sans-serif; }
   main { max-width: 40rem; margin: 0 auto; padding: 2rem 1rem; }
   h1 { margin: 0 0 .25rem; }
   p.lead { margin: 0 0 1.5rem; color: var(--muted); }
+  .pills { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1rem; }
+  .pills button { font: inherit; font-size: .9rem; padding: .3rem .8rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--fg); cursor: pointer; }
+  .pills button:hover { border-color: var(--accent); }
+  .pills button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .pills button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .pills small { margin-left: .25rem; opacity: .7; }
   ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
   a.card { display: flex; gap: .9rem; align-items: center; min-height: 4.2rem; padding: .8rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; color: inherit; text-decoration: none; }
   a.card:hover { border-color: var(--accent); }
@@ -23,25 +30,70 @@
   .t { display: block; font-weight: 700; }
   .d { display: block; color: var(--muted); font-size: .92rem; }
   .empty { color: var(--muted); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 </style>
 </head>
 <body>
 <main>
   <h1>Sackmesser</h1>
   <p class="lead">Kleine Hilfs-Apps.</p>
+  <div class="pills" id="filter" role="group" aria-label="Kategorie" hidden></div>
   <ul id="apps">
-    <!-- Pro Hilfs-App eine Karte, neue hinten anhängen:
-    <li><a class="card" href="./slug/"><span class="e" aria-hidden="true">🧰</span><span><span class="t">Titel</span><span class="d">Einzeiler</span></span></a></li>
+    <!-- Pro Hilfs-App eine Karte, neue hinten anhängen. data-category: Kürzel aus CATS im Skript unten.
+    <li data-category="kuerzel"><a class="card" href="./slug/"><span class="e" aria-hidden="true">🧰</span><span><span class="t">Titel</span><span class="d">Einzeiler</span></span></a></li>
     -->
-    <li><a class="card" href="./adventskalender/"><span class="e" aria-hidden="true">🎄</span><span><span class="t">Adventskalender-Planer</span><span class="d">24 Türchen für mehrere Kinder fair mit Geschenken belegen.</span></span></a></li>
-    <li><a class="card" href="./english-unit-1-wort-detektiv/"><span class="e" aria-hidden="true">🔍</span><span><span class="t">English Unit 1: Wort-Detektiv</span><span class="d">Englisch-Vokabeln üben: schreiben, hören, verstehen, sprechen.</span></span></a></li>
-    <li><a class="card" href="./zombie-rush/"><span class="e" aria-hidden="true">🧟</span><span><span class="t">Zombie Rush</span><span class="d">Überlebe Zombie-Wellen, in 2D von oben oder in 3D aus Ego-Sicht.</span></span></a></li>
-    <li><a class="card" href="./parkscheibe/"><span class="e" aria-hidden="true">🅿️</span><span><span class="t">Parkscheibe (Prototyp)</span><span class="d">Entwürfe einer Parkscheibe mit Erinnerungen. Als Mobile-App in Arbeit.</span></span></a></li>
+    <li data-category="familie"><a class="card" href="./adventskalender/"><span class="e" aria-hidden="true">🎄</span><span><span class="t">Adventskalender-Planer</span><span class="d">24 Türchen für mehrere Kinder fair mit Geschenken belegen.</span></span></a></li>
+    <li data-category="lernen"><a class="card" href="./english-unit-1-wort-detektiv/"><span class="e" aria-hidden="true">🔍</span><span><span class="t">English Unit 1: Wort-Detektiv</span><span class="d">Englisch-Vokabeln üben: schreiben, hören, verstehen, sprechen.</span></span></a></li>
+    <li data-category="spiele"><a class="card" href="./zombie-rush/"><span class="e" aria-hidden="true">🧟</span><span><span class="t">Zombie Rush</span><span class="d">Überlebe Zombie-Wellen, in 2D von oben oder in 3D aus Ego-Sicht.</span></span></a></li>
+    <li data-category="alltag"><a class="card" href="./parkscheibe/"><span class="e" aria-hidden="true">🅿️</span><span><span class="t">Parkscheibe (Prototyp)</span><span class="d">Entwürfe einer Parkscheibe mit Erinnerungen. Als Mobile-App in Arbeit.</span></span></a></li>
   </ul>
   <p class="empty" id="empty" hidden>Noch keine Hilfs-Apps.</p>
+  <p class="sr" id="status" role="status"></p>
 </main>
 <script>
-  if (!document.querySelector('#apps li')) document.getElementById('empty').hidden = false;
+  // Einzige Stelle für Kategorien: Kürzel (klein, ohne Umlaute) und Anzeigename, alphabetisch.
+  const CATS = [["alltag", "Alltag"], ["familie", "Familie"], ["lernen", "Lernen"], ["spiele", "Spiele"]];
+
+  const items = [...document.querySelectorAll('#apps li')];
+  if (!items.length) document.getElementById('empty').hidden = false;
+
+  const count = k => k === 'alle' ? items.length : items.filter(li => li.dataset.category === k).length;
+  const used = CATS.filter(([k]) => count(k) > 0);
+  const filter = document.getElementById('filter');
+  let sel = 'alle';
+
+  function fromHash() {
+    const k = decodeURIComponent(location.hash.slice(1));
+    return used.some(([c]) => c === k) ? k : 'alle';
+  }
+  function apply() {
+    items.forEach(li => { li.hidden = sel !== 'alle' && li.dataset.category !== sel; });
+    filter.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === sel)));
+    const name = sel === 'alle' ? 'allen Kategorien' : used.find(([k]) => k === sel)[1];
+    document.getElementById('status').textContent = count(sel) + ' Apps in ' + name;
+  }
+
+  if (used.length > 1) {
+    [['alle', 'Alle'], ...used].forEach(([k, name]) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.dataset.k = k;
+      b.append(name);
+      const n = document.createElement('small');
+      n.textContent = count(k);
+      b.append(n);
+      b.addEventListener('click', () => {
+        sel = k;
+        history.replaceState(null, '', k === 'alle' ? location.pathname + location.search : '#' + k);
+        apply();
+      });
+      filter.append(b);
+    });
+    filter.hidden = false;
+    sel = fromHash();
+    apply();
+    addEventListener('hashchange', () => { sel = fromHash(); apply(); });
+  }
 </script>
 </body>
 </html>

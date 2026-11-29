@@ -27,3 +27,7 @@ _Avoid_: Portal, Übersichtsseite, Homepage
 **Karte**:
 Der Eintrag einer **Hilfs-App** auf der **Startseite**, mit Symbol, Titel und Einzeiler.
 _Avoid_: Kachel, Eintrag, Link
+
+**Kategorie**:
+Gruppe verwandter **Hilfs-Apps** auf der **Startseite**, nach der sich die **Karten** filtern lassen. Jede **Hilfs-App** gehört zu genau einer.
+_Avoid_: Tag, Schlagwort, Rubrik
