@@ -11,3 +11,12 @@ Standard-Vokabular: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-
 ### Domain docs
 
 Single-context: ein `GLOSSARY.md` plus `docs/adr/` im Repo-Root. Siehe `docs/agents/domain.md`.
+## Hilfs-Apps
+
+Begriffe siehe `GLOSSARY.md`. Veröffentlicht wird über GitHub Pages direkt von `main` aus dem Repo-Root, ohne Build.
+
+- Jede Hilfs-App liegt in einem eigenen Ordner `<slug>/index.html` (Slug kleingeschrieben, ohne Umlaute) und ist für sich lauffähig. Neue Apps werden in der Startseite `index.html` eingetragen.
+- Das Repo ist öffentlich: nur private Inhalte importieren, nichts von Arbeitgeber oder Kunden.
+- Importiert wird nur, was der Nutzer einzeln nennt (Artefakt-URL), nie automatisch. Vor dem Import prüfen, ob das Artefakt Laufzeit-Funktionen von claude.ai nutzt (`window.claude`, gemeinsamer Speicher, Fragen an Claude). Falls ja: nicht von sich aus ändern, sondern melden und entscheiden lassen.
+- Alle Apps teilen sich denselben `localStorage`-Ursprung: Schlüssel immer mit `sackmesser:<slug>:` präfixen.
+- Nicht committen oder pushen ohne ausdrückliches Okay.
