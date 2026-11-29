@@ -19,3 +19,11 @@ _Avoid_: Artifact, Seite
 **Import**:
 Die bewusst einzeln gewählte Übernahme eines **Artefakts** als **Hilfs-App** ins Repo.
 _Avoid_: Migration, Export, Sync
+
+**Startseite**:
+Die Übersicht des **Sackmessers** mit einer **Karte** pro **Hilfs-App**.
+_Avoid_: Portal, Übersichtsseite, Homepage
+
+**Karte**:
+Der Eintrag einer **Hilfs-App** auf der **Startseite**, mit Symbol, Titel und Einzeiler.
+_Avoid_: Kachel, Eintrag, Link

@@ -36,6 +36,8 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif}
 .wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+.back{display:inline-block;margin:0 0 10px;color:var(--muted);text-decoration:none;font-size:.95rem}
+.back:hover{color:var(--ink);text-decoration:underline}
 h1,h2,.num{font-family:"Bricolage Grotesque","Atkinson Hyperlegible",system-ui,sans-serif}
 h1{font-size:clamp(1.8rem,6vw,2.6rem);font-weight:800;line-height:1.05;margin:0 0 14px;letter-spacing:-.01em}
 h2{font-size:1.25rem;font-weight:800;margin:0 0 10px}
@@ -144,6 +146,7 @@ label.check{display:flex;gap:8px;align-items:center;margin-top:12px}
 </head>
 <body>
 <div class="wrap">
+  <a class="back" href="../">&larr; Sackmesser</a>
   <h1>Adventskalender <span id="yr"></span></h1>
   <div class="parcels" id="parcels" aria-hidden="true"></div>
   <p class="status" id="status"></p>
