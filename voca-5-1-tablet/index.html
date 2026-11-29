@@ -1,0 +1,714 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Voca 5.1 Tablet</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Andika:wght@400;700&display=swap">
+<style>
+/* Layout: one centred exercise card on squared exercise-book paper; red pen for corrections; a parent overview tab */
+:root{
+  --paper:#eef3f8; --grid:#dbe5ef; --card:#ffffff; --ink:#1d3557; --muted:#5b6b80;
+  --accent:#2a6fdb; --accent-ink:#ffffff; --red:#d62839; --green:#1f8a4c; --amber:#b7791f; --line:#c9d6e4;
+  --green-bg:#e3f4ea; --amber-bg:#fbf0dc; --red-bg:#fbe3e6; --new-bg:#edf1f6;
+  --display:"Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --body:"Andika", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#111a26; --grid:#1a2533; --card:#182333; --ink:#e6edf6; --muted:#9fb0c4;
+  --accent:#6aa3ff; --accent-ink:#0b1420; --red:#ff6b78; --green:#4cd38a; --amber:#f0b54a; --line:#2c3b50;
+  --green-bg:#173528; --amber-bg:#3a2e16; --red-bg:#3d1c22; --new-bg:#1f2b3b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#111a26; --grid:#1a2533; --card:#182333; --ink:#e6edf6; --muted:#9fb0c4;
+  --accent:#6aa3ff; --accent-ink:#0b1420; --red:#ff6b78; --green:#4cd38a; --amber:#f0b54a; --line:#2c3b50;
+  --green-bg:#173528; --amber-bg:#3a2e16; --red-bg:#3d1c22; --new-bg:#1f2b3b; color-scheme:dark}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:22px 22px}
+.wrap{max-width:560px;margin:0 auto;padding-block:20px 40px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));
+  display:flex;flex-direction:column;gap:16px}
+h1{font-family:var(--display);font-weight:800;font-size:1.9rem;line-height:1.1;margin:0;text-wrap:balance}
+h1 small{display:block;font-size:.95rem;font-weight:600;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+h2{font-family:var(--display);font-weight:800;font-size:1.3rem;margin:0}
+.sync{font-size:.85rem;color:var(--muted);display:flex;align-items:center;gap:8px}
+.sync i{width:9px;height:9px;border-radius:50%;background:var(--muted);flex:none}
+.sync.on i{background:var(--green)} .sync.off i{background:var(--amber)}
+.tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px}
+.tabs button{flex:1;font:inherit;font-weight:700;border:none;background:transparent;color:var(--muted);padding:9px;border-radius:9px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.label{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gbtn{font:inherit;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.gbtn b{font-family:var(--display);font-size:1.15rem}
+.gbtn span{font-size:.85rem;color:var(--muted)}
+.gbtn:hover,.gbtn:focus-visible{border-color:var(--accent);outline:none}
+.gbtn.all{grid-column:1 / -1;background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.gbtn.all span{color:var(--accent-ink);opacity:.85}
+.gbtn.prob{grid-column:1 / -1;border-color:var(--red);border-style:dashed}
+.gbtn.prob b{color:var(--red)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.9rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.progress{height:6px;background:var(--grid);border-radius:3px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
+.prompt{font-family:var(--display);font-weight:600;font-size:1.6rem;line-height:1.2;text-wrap:balance}
+.frame{color:var(--muted);font-size:1rem}
+.frame u{text-decoration:none;border-bottom:2px dashed var(--accent);color:var(--accent);padding:0 .3em}
+input#answer{font:inherit;font-size:1.35rem;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);width:100%;box-sizing:border-box}
+input#answer:focus{outline:none;border-color:var(--accent)}
+.keys{display:flex;flex-wrap:wrap;gap:6px}
+.keys button{font:inherit;font-size:1.15rem;min-width:44px;height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;cursor:pointer}
+.keys button:active{background:var(--grid)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:700;border:none;border-radius:10px;padding:12px 18px;cursor:pointer;background:var(--accent);color:var(--accent-ink);flex:1}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);flex:0 0 auto}
+.btn:focus-visible,.keys button:focus-visible,.tabs button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.fb{border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;border:2px solid}
+.fb.ok{border-color:var(--green)} .fb.ok .t{color:var(--green)}
+.fb.near{border-color:var(--amber)} .fb.near .t{color:var(--amber)}
+.fb.bad{border-color:var(--red)} .fb.bad .t{color:var(--red)}
+.fb .t{font-family:var(--display);font-weight:800;font-size:1.15rem}
+.fb .sol{font-size:1.3rem}
+.sol mark{background:transparent;color:var(--red);font-weight:700;text-decoration:underline wavy var(--red);text-underline-offset:4px}
+.hint{font-size:.95rem;color:var(--muted);margin:0}
+.hint b{color:var(--ink)}
+.icon{display:inline-flex;align-items:center;gap:6px}
+.icon svg{width:18px;height:18px}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.list li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:6px;flex-wrap:wrap}
+.list li span:first-child{color:var(--muted)}
+.big{font-family:var(--display);font-size:2.6rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+/* overview */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:2px}
+.stat b{font-family:var(--display);font-size:1.8rem;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{font-size:.8rem}
+.s-ok{background:var(--green-bg)} .s-ok b{color:var(--green)}
+.s-mid{background:var(--amber-bg)} .s-mid b{color:var(--amber)}
+.s-new{background:var(--new-bg)} .s-new b{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.9rem;border-radius:999px;padding:3px 10px;border:1px solid transparent}
+.chip.ok{background:var(--green-bg);color:var(--ink)} .chip.mid{background:var(--amber-bg);color:var(--ink)} .chip.new{background:var(--new-bg);color:var(--muted)}
+.chip.ok::before{content:"✓ ";color:var(--green);font-weight:700}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+td.num,th.num{text-align:right}
+.wrong{color:var(--red);text-decoration:line-through;text-decoration-color:var(--red)}
+.empty{color:var(--muted);font-style:italic}
+.btn.danger{background:transparent;color:var(--red);border:2px solid var(--red);flex:0 0 auto}
+.btn.danger.solid{background:var(--red);color:var(--card)}
+.switch{display:flex;align-items:center;gap:10px;font-size:.95rem;cursor:pointer;user-select:none}
+.switch input{appearance:none;-webkit-appearance:none;width:42px;height:24px;border-radius:12px;background:var(--line);position:relative;cursor:pointer;flex:none;margin:0;transition:background .2s}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--card);transition:transform .2s}
+.switch input:checked{background:var(--accent)}
+.switch input:checked::after{transform:translateX(18px)}
+.switch input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.switch small{display:block;color:var(--muted);font-size:.8rem}
+.skip{font-size:.85rem;color:var(--muted)}
+details.word{border-bottom:1px dashed var(--line);padding:6px 0}
+details.word summary{cursor:pointer;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;list-style:none}
+details.word summary::-webkit-details-marker{display:none}
+details.word summary::before{content:"▸";color:var(--muted);margin-right:4px}
+details.word[open] summary::before{content:"▾"}
+details.word summary b{flex:1;min-width:0}
+details.word summary span{color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
+.hist{list-style:none;margin:8px 0 4px 18px;padding:0;display:flex;flex-direction:column;gap:3px;font-size:.95rem}
+.hist li{display:flex;gap:10px;flex-wrap:wrap}
+.hist time{color:var(--muted);font-size:.85rem;min-width:92px;font-variant-numeric:tabular-nums}
+.hist .r-ok{color:var(--green)} .hist .r-near{color:var(--amber)} .hist .r-bad{color:var(--red)}
+.past{font-size:.9rem;color:var(--muted)}
+.past s{color:var(--red)}
+.seg{display:flex;gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:4px}
+.seg button{flex:1;font:inherit;font-weight:700;font-size:.95rem;border:none;background:transparent;color:var(--muted);padding:8px 6px;border-radius:9px;cursor:pointer}
+.seg button[aria-checked="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.seg button:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.seg.small button{font-size:.85rem;padding:6px}
+.play{font:inherit;font-weight:700;display:inline-flex;align-items:center;gap:10px;align-self:flex-start;border:2px solid var(--accent);color:var(--accent);background:transparent;border-radius:999px;padding:10px 18px;cursor:pointer}
+.play svg{width:22px;height:22px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts button{font:inherit;font-size:1.1rem;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px;cursor:pointer;min-width:0;overflow-wrap:anywhere}
+.opts button:hover:not(:disabled){border-color:var(--accent)}
+.opts button.right{border-color:var(--green);background:var(--green-bg)}
+.opts button.picked{border-color:var(--red);background:var(--red-bg)}
+.opts button:disabled{cursor:default}
+@media (max-width:380px){.opts{grid-template-columns:1fr}}
+.reveal{font-family:var(--display);font-size:1.5rem;font-weight:600;color:var(--accent)}
+.btn.good{background:var(--green);color:var(--card)}
+.tag{font-size:.75rem;border:1px solid var(--line);border-radius:6px;padding:0 6px;color:var(--muted)}
+.confirm{border:2px solid var(--red);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+@media (prefers-reduced-motion:reduce){.progress i{transition:none}}
+.back{display:inline-block;margin:0 0 10px;color:var(--muted);text-decoration:none;font-size:.95rem}
+.back:hover{color:var(--ink);text-decoration:underline}
+</style>
+
+<div class="wrap">
+  <a class="back" href="../">&larr; Zurück zum Sackmesser</a>
+  <h1><small>Mille feuilles 5 · Voca 5.1</small>Wörter schreiben üben</h1>
+  <div class="sync" id="sync"><i></i><span>Lade Fortschritt …</span></div>
+  <div class="seg" id="setSeg" role="radiogroup" aria-label="Wortschatz">
+    <button type="button" role="radio" data-set="s1">Seite 1</button>
+    <button type="button" role="radio" data-set="s2">Herbstferien</button>
+    <button type="button" role="radio" data-set="all">Alles</button>
+  </div>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tabPractice" aria-selected="true" type="button">Üben</button>
+    <button role="tab" id="tabOverview" aria-selected="false" type="button">Übersicht</button>
+  </div>
+
+  <div id="practice" style="display:flex;flex-direction:column;gap:16px">
+  <section class="card" id="start">
+    <div class="label">Wie willst du üben?</div>
+    <div class="seg" id="modeSeg" role="radiogroup" aria-label="Übungsart">
+      <button type="button" role="radio" data-mode="write">Schreiben</button>
+      <button type="button" role="radio" data-mode="listen">Hören</button>
+      <button type="button" role="radio" data-mode="speak">Sprechen</button>
+    </div>
+    <div class="seg small" id="dirSeg" role="radiogroup" aria-label="Was wählen" hidden>
+      <button type="button" role="radio" data-dir="fr">Französisches Wort wählen</button>
+      <button type="button" role="radio" data-dir="de">Deutsches Wort wählen</button>
+    </div>
+    <p class="hint" id="noVoice" hidden>Dieses Gerät hat keine französische Vorlese-Stimme. Hören funktioniert hier leider nicht.</p>
+    <div class="label">Was willst du üben?</div>
+    <div class="groups" id="groups"></div>
+    <label class="switch" id="equalStartWrap"><input type="checkbox" id="equalStart"><span>Alle Wörter gleich oft<small>Aus: Wörter, die zweimal richtig waren, kommen seltener.</small></span></label>
+    <p class="hint" id="modeHint"></p>
+  </section>
+
+  <section class="card" id="quiz" hidden>
+    <div class="bar"><span id="count">1 / 10</span><span id="gname"></span></div>
+    <div class="progress"><i id="prog"></i></div>
+    <div class="bar"><label class="switch" id="equalWrap"><input type="checkbox" id="equalQuiz"><span>Alle Wörter gleich oft</span></label><span class="skip" id="skipInfo"></span></div>
+    <div class="prompt" id="prompt"></div>
+    <div class="frame" id="frame" hidden></div>
+    <div id="listenBox" hidden style="display:flex;flex-direction:column;gap:12px">
+      <button class="play" id="playBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Nochmals anhören</button>
+      <div class="opts" id="opts"></div>
+    </div>
+    <div id="speakBox" hidden style="display:flex;flex-direction:column;gap:12px">
+      <p class="hint">Sag das Wort laut auf Französisch. Dann hör dir die Lösung an.</p>
+      <button class="btn" id="revealBtn" type="button">Lösung anhören</button>
+      <div id="revealed" hidden style="display:flex;flex-direction:column;gap:10px">
+        <div class="reveal" id="revealText"></div>
+        <button class="play" id="replayBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Nochmals anhören</button>
+        <div class="label">Wie ist es gegangen?</div>
+        <div class="row" id="rateRow">
+          <button class="btn good" id="rateOk" type="button">Konnte ich</button>
+          <button class="btn ghost" id="rateBad" type="button">Nochmals üben</button>
+        </div>
+      </div>
+    </div>
+    <form id="form" autocomplete="off">
+      <input id="answer" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Auf Französisch …" aria-label="Antwort auf Französisch">
+    </form>
+    <div class="keys" id="keys"></div>
+    <div id="feedback"></div>
+    <div class="row">
+      <button class="btn ghost icon" id="speak" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Anhören</button>
+      <button class="btn ghost" id="skip" type="button">Überspringen</button>
+      <button class="btn" id="go" type="button">Prüfen</button>
+    </div>
+    <button class="btn ghost" id="quit" type="button">Zurück zur Auswahl</button>
+  </section>
+
+  <section class="card" id="done" hidden>
+    <div class="label">Geschafft!</div>
+    <div><span class="big" id="score"></span> <span class="hint">beim ersten Versuch richtig</span></div>
+    <div id="errwrap">
+      <div class="label" style="margin-bottom:6px">Diese Wörter nochmals anschauen</div>
+      <ul class="list" id="errs"></ul>
+    </div>
+    <div id="skipwrap" hidden>
+      <div class="label" style="margin-bottom:6px">Übersprungen (zählt nicht als Fehler)</div>
+      <ul class="list" id="skipped"></ul>
+    </div>
+    <div class="row">
+      <button class="btn" id="retryErr" type="button">Nur Fehlerwörter üben</button>
+      <button class="btn ghost" id="home" type="button">Andere Gruppe</button>
+    </div>
+  </section>
+  </div>
+
+  <div id="overview" hidden style="flex-direction:column;gap:16px">
+    <section class="card">
+      <h2>Stand bis zum Test <span class="tag" id="setTag"></span></h2>
+      <div class="stats" id="stats"></div>
+      <p class="hint">Ein Wort gilt als <b>sicher</b>, wenn es die letzten zwei Male richtig geschrieben wurde.</p>
+      <div class="chips" id="chips"></div>
+    </section>
+    <section class="card">
+      <h2>Pro Tag</h2>
+      <div class="tbl" id="days"></div>
+    </section>
+    <section class="card">
+      <h2>Problemwörter</h2>
+      <p class="hint">Was zuletzt falsch geschrieben wurde.</p>
+      <div class="tbl" id="probs"></div>
+    </section>
+    <section class="card">
+      <h2>Verlauf pro Wort</h2>
+      <p class="hint">Antippen zeigt, wie das Wort bisher geschrieben wurde, das Neueste zuoberst.</p>
+      <div id="history"></div>
+    </section>
+    <section class="card">
+      <h2>Fortschritt zurücksetzen</h2>
+      <p class="hint">Löscht alle gespeicherten Übungen auf diesem Gerät. Praktisch, wenn du das Quiz selbst ausprobiert hast.</p>
+      <div><button class="btn danger" id="resetBtn" type="button">Zurücksetzen …</button></div>
+      <div class="confirm" id="resetConfirm" hidden>
+        <b>Wirklich alles löschen?</b>
+        <span class="hint" id="resetInfo"></span>
+        <div class="row">
+          <button class="btn danger solid" id="resetYes" type="button">Ja, alles löschen</button>
+          <button class="btn ghost" id="resetNo" type="button">Abbrechen</button>
+        </div>
+      </div>
+      <p class="hint" id="resetDone" hidden>Fortschritt gelöscht. Alles startet wieder bei null.</p>
+    </section>
+  </div>
+</div>
+
+<script>
+const W = [
+ {g:"w35", de:"Es handelt sich um …", fr:"Il s'agit d'", h:"<b>s'agit</b> mit Apostroph, am Schluss <b>d'</b>"},
+ {g:"w35", de:"… ein Wettbewerb", fr:"un concours", h:"„u“ hört man, <b>ou</b> schreibt man. Das <b>s</b> am Schluss ist stumm."},
+ {g:"w35", de:"… ein Fest", fr:"une fête", h:"<b>ê</b> mit Dächlein"},
+ {g:"w35", de:"… eine Ausstellung", fr:"une exposition", h:"„sio“ hört man, <b>-tion</b> schreibt man"},
+ {g:"w35", de:"… eine Veranstaltung", fr:"un événement", h:"Zweimal <b>é</b>: é-vé-ne-ment. Am Schluss <b>-ment</b> (das t ist stumm)"},
+ {g:"w35", de:"… eine Sehenswürdigkeit", fr:"une curiosité", h:"Am Schluss <b>-té</b> mit Akzent"},
+ {g:"w35", de:"… eine Vorstellung", fr:"un spectacle", h:"spec-ta-cle, am Schluss ein stummes <b>e</b>"},
+ {g:"w37", de:"St. Léonard befindet sich in der Nähe von Sion.", frame:["St. Léonard","Sion."], dm:"befindet sich in der Nähe von", fr:"se trouve près de", h:"<b>trouve</b> mit ou, <b>près</b> mit è und stummem s"},
+ {g:"w37", de:"in Lyon", fr:"à Lyon", h:"Bei Städten <b>à</b> mit Akzent nach links"},
+ {g:"w37", de:"in der Schweiz", fr:"en Suisse", h:"Su-<b>isse</b> mit Doppel-s"},
+ {g:"w37", de:"in Frankreich", fr:"en France", h:"France mit <b>c</b>"},
+ {g:"w37", de:"am Ufer des Sees", fr:"au bord du lac", h:"„o“ hört man, <b>au</b> schreibt man. bor<b>d</b>: d ist stumm"},
+ {g:"w37", de:"am Ufer des Flusses", fr:"au bord de la rivière", h:"ri-vi-<b>è</b>-re mit Akzent nach rechts"},
+ {g:"w38", de:"Die Veranstaltung findet im Winter statt.", frame:["L'événement","en hiver."], dm:"findet statt", fr:"a lieu", h:"<b>a</b> ohne Akzent, <b>lieu</b> mit ieu"},
+ {g:"w38", de:"im Frühling", fr:"au printemps", h:"Nur hier <b>au</b>! print-<b>emps</b>: p und s sind stumm"},
+ {g:"w38", de:"im Sommer", fr:"en été", h:"Zweimal <b>é</b>"},
+ {g:"w38", de:"im Herbst", fr:"en automne", h:"„o“ = <b>au</b>, am Schluss <b>-mne</b>"},
+ {g:"w38", de:"im Winter", fr:"en hiver", h:"Stummes <b>h</b> am Anfang"},
+ {g:"mon", de:"im Januar", fr:"en janvier", h:"jan-v<b>ier</b>"},
+ {g:"mon", de:"im Februar", fr:"en février", h:"f<b>é</b>vr<b>ier</b> mit é"},
+ {g:"mon", de:"im März", fr:"en mars", h:"Das <b>s</b> wird hier ausgesprochen"},
+ {g:"mon", de:"im April", fr:"en avril", h:"a-v-r-i-l"},
+ {g:"mon", de:"im Mai", fr:"en mai", h:"<b>ai</b> wie im Deutschen"},
+ {g:"mon", de:"im Juni", fr:"en juin", h:"j<b>uin</b>"},
+ {g:"mon", de:"im Juli", fr:"en juillet", h:"jui<b>ll</b>et mit Doppel-l"},
+ {g:"mon", de:"im August", fr:"en août", h:"<b>aoû</b>t mit û. Man hört nur „ut“"},
+ {g:"mon", de:"im September", fr:"en septembre", h:"Am Schluss <b>-bre</b> statt -ber"},
+ {g:"mon", de:"im Oktober", fr:"en octobre", h:"Mit <b>c</b>, am Schluss <b>-bre</b>"},
+ {g:"mon", de:"im November", fr:"en novembre", h:"Am Schluss <b>-bre</b>"},
+ {g:"mon", de:"im Dezember", fr:"en décembre", h:"<b>dé</b>cembre mit é und c"},
+ // Herbstferien · Woche 42
+ {g:"w42", de:"Es dauert …", fr:"Ça dure", h:"<b>Ç</b>a mit Häkchen (Cédille), d<b>u</b>re mit u"},
+ {g:"w42", de:"… einige Minuten", fr:"quelques minutes", h:"<b>qu</b>el<b>ques</b> mit qu und stummem s, minute<b>s</b> mit stummem s"},
+ {g:"w42", de:"… einige Sekunden", fr:"quelques secondes", h:"se<b>c</b>ondes mit c, nicht k"},
+ {g:"w42", de:"… 4 Nächte", fr:"4 nuits", alt:["quatre nuits"], h:"n<b>ui</b>t<b>s</b>: t und s sind stumm"},
+ {g:"w42", de:"Es hat viele Pferde.", fr:"Il y a beaucoup de chevaux", h:"b<b>eau</b>coup mit eau. Nach beaucoup immer <b>de</b>. Viele Pferde = che<b>vaux</b>"},
+ {g:"w42", de:"Es hat …", fr:"Il y a", h:"Drei kleine Wörter: il · <b>y</b> · a"},
+ {g:"w42", de:"… Jungen", fr:"des garçons", h:"gar<b>ç</b>ons mit ç. Mehrzahl: <b>des</b> … mit <b>s</b>"},
+ {g:"w42", de:"… Mädchen", fr:"des filles", h:"fi<b>ll</b>es mit Doppel-l und s"},
+ {g:"w42", de:"… Kinder", fr:"des enfants", h:"<b>en</b>f<b>an</b>ts: zuerst en, dann an. t und s sind stumm"},
+ {g:"w42", de:"… viele Leute", fr:"beaucoup de personnes", h:"pe<b>r</b>so<b>nn</b>es mit Doppel-n. Nach beaucoup <b>de</b>"},
+ // Herbstferien · Woche 43
+ {g:"w43", de:"Man kann eine Vorstellung sehen.", fr:"On peut voir un spectacle", h:"p<b>eu</b>t mit eu und stummem t, v<b>oi</b>r mit oi"},
+ {g:"w43", de:"Man kann …", fr:"On peut", h:"p<b>eut</b>: das t ist stumm"},
+ {g:"w43", de:"… kaufen", fr:"acheter", h:"a-<b>ch</b>e-ter: ch klingt wie sch"},
+ {g:"w43", de:"… besuchen", fr:"visiter", h:"visit<b>er</b>: -er klingt wie é"},
+ {g:"w43", de:"Ich finde das …", fr:"Je trouve ça", h:"tr<b>ou</b>ve mit ou, <b>ça</b> mit ç"},
+ {g:"w43", de:"… wunderbar, grossartig", fr:"magnifique", h:"ma<b>gn</b>ifi<b>que</b>: gn klingt wie nj, am Schluss -que"},
+ {g:"w43", de:"… aussergewöhnlich", fr:"extraordinaire", h:"extra · ordin · <b>aire</b>"},
+ {g:"w43", de:"… beeindruckend", fr:"impressionnant", h:"impre<b>ss</b>io<b>nn</b>ant: Doppel-s und Doppel-n, am Schluss -ant"},
+];
+const SETS = {
+  s1:{name:"Seite 1", groups:["mon","w38","w37","w35"]},
+  s2:{name:"Herbstferien", groups:["w42","w43"]},
+  all:{name:"Alles", groups:null},
+};
+let curSet="s2";
+try{ const v=localStorage.getItem("sackmesser:voca-5-1-tablet:set"); if(SETS[v]) curSet=v; }catch(e){}
+const wordsIn = set => set==="all" ? W : W.filter(w=>SETS[set].groups.includes(w.g));
+const GROUPS = [
+ {id:"mon", name:"Monate", sub:"12 Wörter · Start"},
+ {id:"w38", name:"Jahreszeiten", sub:"5 Wörter · Woche 38"},
+ {id:"w37", name:"Orte", sub:"6 Wörter · Landschulwoche"},
+ {id:"w35", name:"Veranstaltungen", sub:"7 Wörter · Woche 35"},
+ {id:"w42", name:"Wie lange & wie viele", sub:"10 Wörter · Woche 42"},
+ {id:"w43", name:"Ausflug & Meinung", sub:"8 Wörter · Woche 43"},
+ {id:"all", name:"Probetest", sub:"Gemischt wie im Test"},
+];
+const KEYS = ["é","è","ê","à","â","û","ç","'"];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const byFr = new Map(W.map(w=>[w.fr,w]));
+
+// ---------- matching ----------
+function norm(s, keepAccents=true){
+  s = s.toLowerCase().replace(/[’`´]/g,"'").replace(/…|\.\.\./g," ").replace(/[.!?]+$/,"")
+       .replace(/\s*'\s*/g,"'").replace(/\s+/g," ").trim();
+  if(!keepAccents) s = s.normalize("NFD").replace(/[̀-ͯ]/g,"");
+  return s;
+}
+function judge(input, item){
+  const ok=[item.fr, ...(item.alt||[])];
+  if(ok.some(x=>norm(input)===norm(x))) return "ok";
+  if(ok.some(x=>norm(input,false)===norm(x,false))) return "near";
+  return "bad";
+}
+function diffHTML(input, correct){
+  const a=[...norm(input)], c=[...correct], cl=[...correct.toLowerCase()];
+  const n=a.length, m=cl.length, L=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+  for(let i=n-1;i>=0;i--) for(let j=m-1;j>=0;j--) L[i][j] = a[i]===cl[j] ? L[i+1][j+1]+1 : Math.max(L[i+1][j],L[i][j+1]);
+  const keep=new Array(m).fill(false); let i=0,j=0;
+  while(i<n && j<m){ if(a[i]===cl[j]){keep[j]=true;i++;j++} else if(L[i+1][j]>=L[i][j+1]) i++; else j++; }
+  return c.map((ch,k)=> keep[k]||ch===" " ? esc(ch) : `<mark>${esc(ch)}</mark>`).join("");
+}
+
+// ---------- speech ----------
+let frVoice=null; const canSpeak="speechSynthesis" in window;
+function pickVoice(){ try{ frVoice=speechSynthesis.getVoices().find(v=>/^fr/i.test(v.lang))||null; }catch(e){} }
+if(canSpeak){ pickVoice(); try{ speechSynthesis.onvoiceschanged=pickVoice; }catch(e){} }
+function say(t){ try{ const u=new SpeechSynthesisUtterance(t); u.lang="fr-FR"; u.rate=.85; if(frVoice)u.voice=frVoice; speechSynthesis.cancel(); speechSynthesis.speak(u);}catch(e){} }
+
+// ---------- saved progress (this device only) ----------
+const KEY="sackmesser:voca-5-1-tablet:attempts-v1";
+let attempts=[], canSave=false;
+function setSync(state, text){ const el=$("sync"); el.className="sync "+state; el.querySelector("span").textContent=text; }
+function localDay(d=new Date()){ const p=n=>String(n).padStart(2,"0"); return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`; }
+function loadLocal(){
+  try{
+    const raw=localStorage.getItem(KEY);
+    const parsed=raw?JSON.parse(raw):[];
+    attempts=Array.isArray(parsed)?parsed.filter(a=>a&&byFr.has(a.fr)):[];
+    localStorage.setItem(KEY+"-probe","1"); localStorage.removeItem(KEY+"-probe");
+    canSave=true; setSync("on","Fortschritt wird auf diesem Gerät gespeichert");
+  }catch(e){ attempts=[]; canSave=false; setSync("off","Dieser Browser speichert nichts (z.B. privater Modus). Üben geht trotzdem."); }
+}
+function persist(){
+  if(!canSave) return;
+  try{ localStorage.setItem(KEY, JSON.stringify(attempts.slice(-2000))); }
+  catch(e){ canSave=false; setSync("off","Speichern auf diesem Gerät ist fehlgeschlagen."); }
+}
+function save(rec){ attempts.push(rec); persist(); }
+function resetAll(){
+  attempts=[];
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  renderGroups(); renderOverview();
+}
+const isWrite = x => !x.mode || x.mode==="write";
+function wordStatus(fr){
+  const a = attempts.filter(x=>x.fr===fr && isWrite(x));
+  if(!a.length) return "new";
+  const last2 = a.slice(-2);
+  return last2.length===2 && last2.every(x=>x.result==="ok") ? "ok" : "mid";
+}
+function problemWords(){ return wordsIn(curSet).filter(w=>{ const a=attempts.filter(x=>x.fr===w.fr && isWrite(x)); return a.length && a[a.length-1].result!=="ok"; }); }
+
+// ---------- quiz ----------
+const SURE_SHARE = 0.4; // share of sure words still asked when "Alle gleich oft" is off
+const EQKEY="sackmesser:voca-5-1-tablet:equal";
+let equalMode=false, mode="write", dir="fr";
+try{ mode = localStorage.getItem("sackmesser:voca-5-1-tablet:mode") || "write"; dir = localStorage.getItem("sackmesser:voca-5-1-tablet:dir") || "fr"; }catch(e){}
+if(!["write","listen","speak"].includes(mode)) mode="write";
+if(!["fr","de"].includes(dir)) dir="fr";
+try{ equalMode = localStorage.getItem(EQKEY)==="1"; }catch(e){}
+let queue=[], total=0, done=0, firstTry=new Map(), cur=null, checked=false, lastErrors=[], groupName="", groupId="";
+let skippedRound=new Set(), roundPool=[], filterable=false, sureAtStart=new Set(), sampled=new Set();
+function shuffle(x){ for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]} return x; }
+function include(w){ return equalMode || !filterable || !sureAtStart.has(w) || sampled.has(w); }
+function skippedCount(){ return roundPool.filter(w=>!firstTry.has(w) && w!==cur && !skippedRound.has(w) && !include(w)).length; }
+function setEqual(v){
+  equalMode=v; $("equalStart").checked=v; $("equalQuiz").checked=v;
+  try{ localStorage.setItem(EQKEY, v?"1":"0"); }catch(e){}
+  if(!$("quiz").hidden) rebuildQueue();
+}
+function rebuildQueue(){
+  const retry = queue.filter(w=>firstTry.has(w));
+  const fresh = roundPool.filter(w=>!firstTry.has(w) && w!==cur && !skippedRound.has(w) && include(w));
+  queue = shuffle(fresh).concat(retry);
+  total = firstTry.size + (cur && !firstTry.has(cur) ? 1 : 0) + fresh.length;
+  updateBar();
+}
+function updateBar(){
+  $("count").textContent=`${Math.min(done+1,total)} / ${total}`;
+  $("gname").textContent=groupName;
+  $("prog").style.width=(total?done/total*100:0)+"%";
+  $("equalWrap").hidden=!filterable;
+  const k=filterable?skippedCount():0;
+  $("skipInfo").textContent = k ? `${k} sichere ${k===1?"Wort":"Wörter"} ausgelassen` : "";
+  if(checked) $("go").textContent=queue.length?"Weiter":"Fertig";
+}
+function startWith(items, name, gid, canFilter=false){
+  canFilter = canFilter && mode==="write";
+  roundPool=items.slice(); filterable=canFilter; groupName=name; groupId=gid;
+  sureAtStart=new Set(canFilter ? items.filter(w=>wordStatus(w.fr)==="ok") : []);
+  sampled=new Set([...sureAtStart].filter(()=>Math.random()<SURE_SHARE));
+  if(!equalMode && canFilter && !items.some(include)) sampled=new Set(sureAtStart); // all sure: ask all anyway
+  done=0; firstTry=new Map(); skippedRound=new Set(); cur=null; checked=false; queue=[];
+  rebuildQueue();
+  $("start").hidden=true; $("done").hidden=true; $("quiz").hidden=false; next();
+}
+function start(gid){
+  if(gid==="prob") return startWith(problemWords(),"Problemwörter","prob");
+  const g=GROUPS.find(x=>x.id===gid);
+  if(gid==="all") return startWith(wordsIn(curSet), `Probetest ${SETS[curSet].name}`, gid);
+  startWith(W.filter(w=>w.g===gid), g.name, gid, true);
+}
+function showFor(m){
+  $("form").hidden = m!=="write"; $("keys").hidden = m!=="write";
+  $("listenBox").hidden = m!=="listen"; $("listenBox").style.display = m==="listen"?"flex":"none";
+  $("speakBox").hidden = m!=="speak"; $("speakBox").style.display = m==="speak"?"flex":"none";
+}
+const wordDe = w => (w.dm || w.de).replace(/^…\s*/,"").replace(/\.$/,"");
+function speakFr(w){ say((w.frame?`${w.frame[0]} ${w.fr} ${w.frame[1]}`:w.fr).replace(/…/g,"")); }
+function options(w){
+  const label = x => dir==="fr" ? x.fr : wordDe(x);
+  const same = shuffle(W.filter(x=>x!==w && x.g===w.g)), other = shuffle(W.filter(x=>x!==w && x.g!==w.g));
+  const out=[w], seen=new Set([label(w)]);
+  for(const x of same.concat(other)){ if(out.length>=4) break; if(!seen.has(label(x))){ seen.add(label(x)); out.push(x); } }
+  return shuffle(out).map(x=>({w:x, text:label(x)}));
+}
+function next(){
+  if(!queue.length) return finish();
+  cur=queue.shift(); checked=false;
+  updateBar();
+  showFor(mode);
+  $("feedback").innerHTML=""; $("speak").hidden=true; $("skip").hidden=false;
+  if(mode==="write"){
+    $("prompt").textContent=cur.de;
+    if(cur.frame){ $("frame").hidden=false; $("frame").innerHTML=`${esc(cur.frame[0])} <u>&nbsp;?&nbsp;</u> ${esc(cur.frame[1])}`; } else $("frame").hidden=true;
+    $("answer").value=""; $("answer").disabled=false;
+    $("go").hidden=false; $("go").textContent="Prüfen";
+    $("answer").focus({preventScroll:true});
+  } else if(mode==="listen"){
+    $("prompt").textContent = dir==="fr" ? "Hör zu: Welches Wort ist es?" : "Hör zu: Was heisst das auf Deutsch?";
+    $("frame").hidden=true;
+    $("opts").innerHTML = options(cur).map((o,i)=>`<button type="button" data-i="${i}" data-fr="${esc(o.w.fr)}">${esc(o.text)}</button>`).join("");
+    $("go").hidden=true;
+    speakFr(cur);
+  } else {
+    $("prompt").textContent=cur.de;
+    if(cur.frame){ $("frame").hidden=false; $("frame").innerHTML=`${esc(cur.frame[0])} <u>&nbsp;?&nbsp;</u> ${esc(cur.frame[1])}`; } else $("frame").hidden=true;
+    $("revealBtn").hidden=false; $("revealed").hidden=true; $("revealed").style.display="none";
+    $("go").hidden=true;
+  }
+}
+function record(r, typed){
+  checked=true;
+  const first=!firstTry.has(cur);
+  if(first) firstTry.set(cur, r==="ok");
+  save({fr:cur.fr, g:cur.g, typed:String(typed).slice(0,120), result:r, first, mode, set:groupId, day:localDay(), ts:new Date().toISOString()});
+  if(r==="ok") done++; else queue.push(cur);
+  $("skip").hidden=true; $("go").hidden=false;
+  updateBar();
+  $("go").focus({preventScroll:true});
+}
+function check(){
+  const val=$("answer").value;
+  if(!val.trim()){ $("answer").focus(); return; }
+  const r=judge(val,cur);
+  const pastWrong=[...new Set(attempts.filter(x=>x.fr===cur.fr && isWrite(x) && x.result!=="ok").map(x=>x.typed).reverse())].slice(0,3);
+  const full=cur.frame?`${cur.frame[0]} ${cur.fr} ${cur.frame[1]}`:cur.fr;
+  let html;
+  if(r==="ok") html=`<div class="fb ok"><div class="t">Richtig!</div><div class="sol">${esc(cur.fr)}</div></div>`;
+  else html=`<div class="fb ${r==="near"?"near":"bad"}"><div class="t">${r==="near"?"Fast! Schau die Akzente an.":"Noch nicht ganz."}</div>
+      <div class="hint">Du hast geschrieben: ${esc(val)}</div>
+      <div class="sol">${diffHTML(val,cur.fr)}</div>
+      <div class="hint">Tipp: ${cur.h}</div>
+      ${pastWrong.length?`<div class="past">Früher so geschrieben: ${pastWrong.map(t=>`<s>${esc(t)}</s>`).join(" · ")}</div>`:""}</div>`;
+  $("feedback").innerHTML=html; $("answer").disabled=true;
+  $("speak").hidden=!canSpeak;
+  if(canSpeak) $("speak").onclick=()=>say(full.replace(/…/g,""));
+  record(r, val);
+}
+function choose(btn){
+  if(checked || !btn) return;
+  const pickedFr=btn.dataset.fr, ok=pickedFr===cur.fr;
+  $("opts").querySelectorAll("button").forEach(b=>{ b.disabled=true; if(b.dataset.fr===cur.fr) b.classList.add("right"); });
+  if(!ok) btn.classList.add("picked");
+  $("feedback").innerHTML = ok
+    ? `<div class="fb ok"><div class="t">Richtig!</div><div class="sol">${esc(cur.fr)} = ${esc(wordDe(cur))}</div></div>`
+    : `<div class="fb bad"><div class="t">Nicht ganz.</div><div class="sol">${esc(cur.fr)} = ${esc(wordDe(cur))}</div><div class="hint">Hör es dir nochmals an.</div></div>`;
+  record(ok?"ok":"bad", "Gewählt: "+btn.textContent);
+}
+function reveal(){
+  $("revealBtn").hidden=true; $("revealed").hidden=false; $("revealed").style.display="flex";
+  $("revealText").textContent = cur.frame ? `${cur.frame[0]} ${cur.fr} ${cur.frame[1]}` : cur.fr;
+  $("rateRow").hidden=false;
+  speakFr(cur);
+}
+function rate(ok){
+  if(checked) return;
+  $("rateRow").hidden=true;
+  $("feedback").innerHTML = ok ? `<div class="fb ok"><div class="t">Super!</div></div>` : `<div class="fb near"><div class="t">Kommt später nochmals.</div></div>`;
+  record(ok?"ok":"bad", ok?"Gesprochen: konnte ich":"Gesprochen: nochmals üben");
+}
+function skipWord(){
+  if(!cur || checked) return;
+  skippedRound.add(cur);
+  if(!firstTry.has(cur)) total--;
+  cur=null;
+  next();
+}
+function finish(){
+  $("quiz").hidden=true; $("done").hidden=false;
+  const items=[...firstTry.keys()], right=items.filter(i=>firstTry.get(i)).length;
+  $("score").textContent=`${right} / ${items.length}`;
+  lastErrors=items.filter(i=>!firstTry.get(i));
+  $("errwrap").hidden=!lastErrors.length; $("retryErr").hidden=!lastErrors.length;
+  const sk=[...skippedRound].filter(w=>!firstTry.has(w));
+  $("skipwrap").hidden=!sk.length;
+  $("skipped").innerHTML=sk.map(i=>`<li><span>${esc(i.de)}</span><span>${esc(i.fr)}</span></li>`).join("");
+  $("errs").innerHTML=lastErrors.map(i=>`<li><span>${esc(i.de)}</span><span>${esc(i.fr)}</span></li>`).join("");
+}
+
+// ---------- rendering ----------
+function renderGroups(){
+  const probs=problemWords();
+  const vis=GROUPS.filter(g=>g.id==="all" || curSet==="all" || SETS[curSet].groups.includes(g.id));
+  let html=vis.map(g=>{
+    const items=g.id==="all"?wordsIn(curSet):W.filter(w=>w.g===g.id);
+    const sure=attempts.length?` · ${items.filter(w=>wordStatus(w.fr)==="ok").length} sicher`:"";
+    const name=g.id==="all"?`Probetest: alle ${items.length}`:g.name;
+    const sub=g.id==="all"?`${SETS[curSet].name} · gemischt wie im Test`:g.sub;
+    return `<button class="gbtn ${g.id==="all"?"all":""}" data-g="${g.id}" type="button"><b>${name}</b><span>${sub}${sure}</span></button>`;
+  }).join("");
+  if(probs.length) html=`<button class="gbtn prob" data-g="prob" type="button"><b>Meine Problemwörter</b><span>${probs.length} ${probs.length===1?"Wort":"Wörter"}, die zuletzt falsch waren</span></button>`+html;
+  $("groups").innerHTML=html;
+}
+function renderOverview(){
+  $("setTag").textContent=`${SETS[curSet].name} · ${wordsIn(curSet).length} Wörter`;
+  const SW=wordsIn(curSet), inSet=new Set(SW.map(w=>w.fr)), SA=attempts.filter(x=>inSet.has(x.fr));
+  const st={ok:0,mid:0,new:0}; SW.forEach(w=>st[wordStatus(w.fr)]++);
+  $("stats").innerHTML=`<div class="stat s-ok"><b>${st.ok}</b><span>sicher</span></div><div class="stat s-mid"><b>${st.mid}</b><span>noch üben</span></div><div class="stat s-new"><b>${st.new}</b><span>noch nie geübt</span></div>`;
+  $("chips").innerHTML=SW.map(w=>`<span class="chip ${wordStatus(w.fr)}">${esc(w.fr)}</span>`).join("");
+
+  if(!SA.length){
+    $("days").innerHTML=`<p class="empty">Noch nichts geübt. Sobald eine Runde gespielt wird, erscheint hier jeder Tag.</p>`;
+    $("probs").innerHTML=`<p class="empty">Noch keine Fehler gespeichert.</p>`;
+    $("history").innerHTML=`<p class="empty">Noch kein Verlauf.</p>`;
+    return;
+  }
+  const days=new Map();
+  SA.forEach(a=>{ const d=days.get(a.day)||{n:0,first:0,firstOk:0,words:new Set()}; d.n++; d.words.add(a.fr); if(a.first){d.first++; if(a.result==="ok")d.firstOk++;} days.set(a.day,d); });
+  const fmt=d=>{ const [y,m,dd]=d.split("-").map(Number); return new Date(y,m-1,dd).toLocaleDateString("de-CH",{weekday:"short",day:"numeric",month:"numeric"}); };
+  $("days").innerHTML=`<table><thead><tr><th>Tag</th><th class="num">Wörter</th><th class="num">Eingaben</th><th class="num">1. Versuch richtig</th></tr></thead><tbody>`+
+    [...days.entries()].sort((a,b)=>b[0].localeCompare(a[0])).map(([d,v])=>
+      `<tr><td>${fmt(d)}</td><td class="num">${v.words.size}</td><td class="num">${v.n}</td><td class="num">${v.first?Math.round(v.firstOk/v.first*100):0}%</td></tr>`).join("")+`</tbody></table>`;
+
+  const probs=SW.map(w=>{ const a=SA.filter(x=>x.fr===w.fr && isWrite(x)); const wrong=a.filter(x=>x.result!=="ok");
+      return {w, wrong:wrong.length, last:a[a.length-1], lastWrong:wrong[wrong.length-1]}; })
+    .filter(p=>p.wrong>0).sort((a,b)=>(b.last.result!=="ok")-(a.last.result!=="ok") || b.wrong-a.wrong);
+  $("probs").innerHTML = probs.length ? `<table><thead><tr><th>Richtig</th><th>Zuletzt falsch geschrieben</th><th class="num">Fehler</th><th>Jetzt</th></tr></thead><tbody>`+
+    probs.map(p=>`<tr><td>${esc(p.w.fr)}</td><td class="wrong">${esc(p.lastWrong.typed||"")}</td><td class="num">${p.wrong}</td><td>${p.last.result==="ok"?"✓ sitzt":"üben"}</td></tr>`).join("")+`</tbody></table>`
+    : `<p class="empty">Bisher kein Wort falsch geschrieben.</p>`;
+  renderHistory();
+}
+function renderHistory(){
+  const SW=wordsIn(curSet), inSet=new Set(SW.map(w=>w.fr)), SA=attempts.filter(x=>inSet.has(x.fr));
+  const open=new Set([...document.querySelectorAll("#history details[open]")].map(d=>d.dataset.fr));
+  const when=ts=>{ const d=new Date(ts); return d.toLocaleDateString("de-CH",{weekday:"short",day:"numeric",month:"numeric"})+" "+d.toLocaleTimeString("de-CH",{hour:"2-digit",minute:"2-digit"}); };
+  const mark={ok:"✓",near:"~",bad:"✗"};
+  $("history").innerHTML=SW.map(w=>{
+    const a=SA.filter(x=>x.fr===w.fr);
+    const wrong=a.filter(x=>x.result!=="ok").length;
+    const sum=a.length?`${a.length}× geübt · ${wrong} ${wrong===1?"Fehler":"Fehler"}`:"noch nie";
+    const MODE={listen:"Hören",speak:"Sprechen"};
+    const items=a.slice().reverse().map(x=>`<li><time>${when(x.ts)}</time><span class="r-${x.result}">${mark[x.result]||""} ${esc(x.typed)}</span>${MODE[x.mode]?` <span class="tag">${MODE[x.mode]}</span>`:""}</li>`).join("");
+    return `<details class="word" data-fr="${esc(w.fr)}" ${open.has(w.fr)?"open":""}><summary><b>${esc(w.fr)}</b><span>${sum}</span></summary>${a.length?`<ul class="hist">${items}</ul>`:`<p class="hint" style="margin:6px 0 0 18px">Noch nicht geübt.</p>`}</details>`;
+  }).join("");
+}
+
+// ---------- wiring ----------
+function showTab(t){
+  const ov=t==="overview";
+  $("tabPractice").setAttribute("aria-selected",String(!ov)); $("tabOverview").setAttribute("aria-selected",String(ov));
+  $("practice").style.display=ov?"none":"flex"; $("overview").hidden=!ov; $("overview").style.display=ov?"flex":"none";
+}
+$("tabPractice").addEventListener("click",()=>showTab("practice"));
+$("tabOverview").addEventListener("click",()=>{ renderOverview(); showTab("overview"); });
+$("groups").addEventListener("click",e=>{ const b=e.target.closest("[data-g]"); if(b) start(b.dataset.g); });
+$("keys").innerHTML=KEYS.map(k=>`<button type="button" data-k="${k}" aria-label="${k} einfügen">${k}</button>`).join("");
+$("keys").addEventListener("pointerdown",e=>{ if(e.target.closest("[data-k]")) e.preventDefault(); });
+$("keys").addEventListener("click",e=>{
+  const b=e.target.closest("[data-k]"), inp=$("answer"); if(!b||inp.disabled) return;
+  const s=inp.selectionStart??inp.value.length, en=inp.selectionEnd??s;
+  inp.value=inp.value.slice(0,s)+b.dataset.k+inp.value.slice(en); inp.focus(); inp.setSelectionRange(s+1,s+1);
+});
+$("form").addEventListener("submit",e=>{ e.preventDefault(); checked?next():check(); });
+$("go").addEventListener("click",()=> checked?next():check());
+$("skip").addEventListener("click",skipWord);
+$("opts").addEventListener("click",e=>choose(e.target.closest("button")));
+$("playBtn").addEventListener("click",()=>cur&&speakFr(cur));
+$("replayBtn").addEventListener("click",()=>cur&&speakFr(cur));
+$("revealBtn").addEventListener("click",reveal);
+$("rateOk").addEventListener("click",()=>rate(true));
+$("rateBad").addEventListener("click",()=>rate(false));
+const HINTS={
+  write:"Du siehst das deutsche Wort und schreibst es auf Französisch. Falsche Wörter kommen am Schluss nochmals, bis sie sitzen.",
+  listen:"Ein Wort wird auf Französisch vorgelesen. Wähle das richtige aus vier Möglichkeiten. Ton einschalten!",
+  speak:"Du siehst das deutsche Wort und sagst es laut auf Französisch. Dann hörst du die Lösung und sagst selbst, ob es geklappt hat."
+};
+function setMode(m, d){
+  if(m) mode=m; if(d) dir=d;
+  try{ localStorage.setItem("sackmesser:voca-5-1-tablet:mode",mode); localStorage.setItem("sackmesser:voca-5-1-tablet:dir",dir); }catch(e){}
+  $("modeSeg").querySelectorAll("button").forEach(b=>b.setAttribute("aria-checked",String(b.dataset.mode===mode)));
+  $("dirSeg").querySelectorAll("button").forEach(b=>b.setAttribute("aria-checked",String(b.dataset.dir===dir)));
+  $("dirSeg").hidden = mode!=="listen";
+  $("equalStartWrap").hidden = mode!=="write";
+  $("noVoice").hidden = mode==="write" || canSpeak;
+  $("modeHint").textContent = HINTS[mode];
+}
+function setSet(v){
+  if(SETS[v]) curSet=v;
+  try{ localStorage.setItem("sackmesser:voca-5-1-tablet:set",curSet); }catch(e){}
+  $("setSeg").querySelectorAll("button").forEach(b=>b.setAttribute("aria-checked",String(b.dataset.set===curSet)));
+  renderGroups(); renderOverview();
+}
+$("setSeg").addEventListener("click",e=>{ const b=e.target.closest("[data-set]"); if(!b) return;
+  if(!$("quiz").hidden){ $("quiz").hidden=true; $("start").hidden=false; }
+  if(!$("done").hidden){ $("done").hidden=true; $("start").hidden=false; }
+  setSet(b.dataset.set); });
+$("modeSeg").addEventListener("click",e=>{ const b=e.target.closest("[data-mode]"); if(b) setMode(b.dataset.mode); });
+$("dirSeg").addEventListener("click",e=>{ const b=e.target.closest("[data-dir]"); if(b) setMode(null,b.dataset.dir); });
+$("quit").addEventListener("click",()=>{ $("quiz").hidden=true; $("start").hidden=false; renderGroups(); });
+$("home").addEventListener("click",()=>{ $("done").hidden=true; $("start").hidden=false; renderGroups(); });
+$("retryErr").addEventListener("click",()=> startWith(lastErrors,"Fehlerwörter","retry"));
+$("resetBtn").addEventListener("click",()=>{
+  $("resetInfo").textContent=attempts.length?`${attempts.length} gespeicherte Eingaben werden gelöscht. Das kann nicht rückgängig gemacht werden.`:"Es ist noch nichts gespeichert.";
+  $("resetConfirm").hidden=false; $("resetBtn").hidden=true; $("resetDone").hidden=true; $("resetNo").focus();
+});
+$("resetNo").addEventListener("click",()=>{ $("resetConfirm").hidden=true; $("resetBtn").hidden=false; });
+$("resetYes").addEventListener("click",()=>{ resetAll(); $("resetConfirm").hidden=true; $("resetBtn").hidden=false; $("resetDone").hidden=false; });
+$("equalStart").addEventListener("change",e=>setEqual(e.target.checked));
+$("equalQuiz").addEventListener("change",e=>setEqual(e.target.checked));
+
+// keep a running round when the page is updated
+function snapshot(){
+  if($("quiz").hidden) return {tab: $("overview").hidden?"practice":"overview"};
+  const q=queue.slice(); if(cur && !checked) q.unshift(cur);
+  return {tab:"practice", round:{pool:roundPool.map(w=>w.fr), gid:groupId, name:groupName, filterable,
+    sure:[...sureAtStart].map(w=>w.fr), sampled:[...sampled].map(w=>w.fr), queue:q.map(w=>w.fr),
+    firstTry:[...firstTry].map(([w,v])=>[w.fr,v]), skipped:[...skippedRound].map(w=>w.fr), mode, dir, done}};
+}
+function boot(data){
+  loadLocal(); setEqual(equalMode);
+  if(data && data.round && data.round.mode){ mode=data.round.mode; dir=data.round.dir||dir; }
+  setMode(); setSet(curSet);
+  const r=data && data.round;
+  try{
+    if(r && Array.isArray(r.pool)){
+      const get=fr=>byFr.get(fr), ok=x=>!!x;
+      roundPool=r.pool.map(get).filter(ok); groupId=r.gid; groupName=r.name; filterable=!!r.filterable;
+      sureAtStart=new Set(r.sure.map(get).filter(ok)); sampled=new Set(r.sampled.map(get).filter(ok));
+      firstTry=new Map(r.firstTry.filter(([fr])=>get(fr)).map(([fr,v])=>[get(fr),v])); done=r.done||0;
+      skippedRound=new Set((r.skipped||[]).map(get).filter(ok));
+      queue=r.queue.map(get).filter(ok); cur=null; checked=false;
+      total=firstTry.size + queue.filter(w=>!firstTry.has(w)).length;
+      $("start").hidden=true; $("done").hidden=true; $("quiz").hidden=false; next();
+    } else if(data && data.tab==="overview") showTab("overview");
+  }catch(e){ $("quiz").hidden=true; $("start").hidden=false; }
+}
+try{ window.claude?.hot?.snapshot?.(snapshot); }catch(e){}
+if(window.claude?.hot?.ready) window.claude.hot.ready(boot); else boot(window.claude?.hot?.data ?? {});
+</script>
+
+</body></html>
