@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Adventskalender-Planer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3ead8; --surface:#fbf6ec; --ink:#22304a; --muted:#666c78; --line:#d8caae;
+  --weekend:#ebdcbc; --k1:#b3262e; --k2:#2e6a8a; --k3:#a8771a; --k4:#4f7a26; --k5:#7a4e9c; --k6:#c25a1f;
+  --warn:#9a4b00; --warn-bg:#f8e3c4; --ok:#2f6b3a; --ok-bg:#dcebd4;
+  --btn:#22304a; --btn-ink:#fbf6ec;
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141b29; --surface:#1d2638; --ink:#efe5d2; --muted:#a4aab7; --line:#344158;
+    --weekend:#27324b; --k1:#e46b67; --k2:#6cb0d3; --k3:#e3b551; --k4:#9cc46a; --k5:#b893dd; --k6:#ef8e57;
+    --warn:#f2b46b; --warn-bg:#3a2c1c; --ok:#9fd3a4; --ok-bg:#1f3325;
+    --btn:#efe5d2; --btn-ink:#141b29; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141b29; --surface:#1d2638; --ink:#efe5d2; --muted:#a4aab7; --line:#344158;
+  --weekend:#27324b; --k1:#e46b67; --k2:#6cb0d3; --k3:#e3b551; --k4:#9cc46a; --k5:#b893dd; --k6:#ef8e57;
+  --warn:#f2b46b; --warn-bg:#3a2c1c; --ok:#9fd3a4; --ok-bg:#1f3325;
+  --btn:#efe5d2; --btn-ink:#141b29; color-scheme: dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+h1,h2,.num{font-family:"Bricolage Grotesque","Atkinson Hyperlegible",system-ui,sans-serif}
+h1{font-size:clamp(1.8rem,6vw,2.6rem);font-weight:800;line-height:1.05;margin:0 0 14px;letter-spacing:-.01em}
+h2{font-size:1.25rem;font-weight:800;margin:0 0 10px}
+p{margin:0 0 10px}
+.muted{color:var(--muted)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--k2);outline-offset:2px}
+
+/* Fortschritt: 24 Päckli */
+.parcels{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;margin:4px 0 8px}
+.parcel{aspect-ratio:1;border-radius:3px;border:1.5px dashed var(--line)}
+.parcel.on{border:0;background:var(--ink)}
+.parcel.on.event{background:var(--k1)}
+.status{font-weight:700;margin:0 0 18px}
+
+nav.tabs{display:flex;gap:6px;margin:0 0 18px;border-bottom:2px solid var(--line)}
+nav.tabs button{background:none;border:0;padding:10px 12px;font-weight:700;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px}
+nav.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+
+.panel{display:none}
+.panel.active{display:block}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 16px}
+textarea,input[type=text],select{width:100%;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{min-height:96px;resize:vertical}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row > *{flex:1 1 auto}
+.btn{background:var(--btn);color:var(--btn-ink);border:0;border-radius:999px;padding:10px 18px;font-weight:700;flex:0 0 auto}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.small{padding:6px 12px;font-size:.9rem}
+.mic{flex:0 0 auto;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);font-size:1.3rem;display:none}
+.mic.show{display:inline-block}
+.mic.listening{background:var(--k1);color:#fff;border-color:var(--k1)}
+.partial{font-style:italic;color:var(--muted);min-height:1.5em;margin:6px 0 0}
+.hint{font-size:.9rem;color:var(--muted);margin:8px 0 0}
+
+.catblock{margin:0 0 14px}
+.cathead{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;margin:0 0 6px}
+.gift{display:flex;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.gift input[type=text]{flex:1;padding:6px 8px;background:transparent;border-color:transparent}
+.gift input[type=text]:hover,.gift input[type=text]:focus{border-color:var(--line)}
+.gift select{width:auto;flex:0 0 auto;padding:6px 8px}
+.gift .where{flex:0 0 auto;font-size:.85rem;color:var(--muted);min-width:52px;text-align:right}
+.iconbtn{background:none;border:0;font-size:1.1rem;padding:4px 6px;color:var(--muted);flex:0 0 auto}
+.empty{color:var(--muted);padding:6px 0}
+
+/* Kalender */
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 12px;font-weight:700}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media (min-width:560px){.doors{grid-template-columns:repeat(6,1fr)}}
+.door{position:relative;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:8px 8px 10px;min-height:104px;display:flex;flex-direction:column;gap:2px}
+.door.weekend{background:var(--weekend)}
+.door.vacant{border-style:dashed;border-left-style:solid}
+.door .num{font-size:1.7rem;font-weight:800;line-height:1}
+.door .wd{font-size:.78rem;color:var(--muted);font-weight:700}
+.door .who{font-size:.78rem;font-weight:700;color:var(--c);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.door .what{font-size:.85rem;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.door .pin{position:absolute;top:6px;right:7px;font-size:.85rem}
+.door .emo{position:absolute;bottom:6px;right:7px;font-size:1.15rem}
+
+.warns{list-style:none;padding:0;margin:0 0 16px}
+.warns li{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:9px 12px;margin:0 0 6px;font-weight:700}
+.warns li.ok{background:var(--ok-bg);color:var(--ok)}
+.warns li.info{background:var(--surface);color:var(--muted);border:1px solid var(--line);font-weight:400}
+
+.table{width:100%;border-collapse:collapse;font-size:.95rem}
+.tablewrap{overflow-x:auto}
+.table th,.table td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:center}
+.table th:first-child,.table td:first-child{text-align:left}
+.table td.bad{color:var(--warn);font-weight:700}
+
+dialog{border:0;border-radius:16px;padding:0;max-width:440px;width:calc(100% - 24px);background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:rgba(10,14,24,.55)}
+.dlg{padding:18px}
+.dlg h2{margin-bottom:2px}
+.dlg .row{margin-top:12px}
+label.check{display:flex;gap:8px;align-items:center;margin-top:12px}
+.optlist{max-height:46vh;overflow-y:auto;margin-top:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
+.optgroup{position:sticky;top:0;background:var(--surface);font-weight:700;font-size:.9rem;padding:6px 12px;border-bottom:1px solid var(--line)}
+.opt{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 12px}
+.opt:last-child{border-bottom:0}
+.opt.sel{background:var(--ink);color:var(--bg)}
+.opt.sel .muted{color:inherit;opacity:.75}
+.nohit{padding:12px;color:var(--muted)}
+.catrow.cat{flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.fixlbl{flex-basis:100%;display:flex;gap:8px;align-items:center;font-size:.9rem;color:var(--muted);padding-left:64px}
+.reqs summary{cursor:pointer;list-style:none}
+.reqs summary::-webkit-details-marker{display:none}
+.reqs summary h2{display:inline;margin:0}
+.reqs summary::after{content:" ▾";color:var(--muted)}
+.reqs[open] summary::after{content:" ▴"}
+.reqs h3{font-family:"Bricolage Grotesque","Atkinson Hyperlegible",system-ui,sans-serif;font-size:1.02rem;margin:16px 0 4px}
+.reqs ul{margin:0;padding-left:1.2em}
+.reqs li{margin:0 0 4px;max-width:70ch}
+
+.catrow{display:flex;gap:8px;align-items:center;margin:0 0 8px}
+.catrow input.emoji{width:56px;flex:0 0 56px;text-align:center}
+.kidrow{display:flex;gap:10px;align-items:center;margin:0 0 8px}
+.kidrow .dot{width:14px;height:14px;border-radius:50%;background:var(--c);flex:0 0 14px}
+.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--btn);color:var(--btn-ink);padding:10px 16px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+@media (prefers-reduced-motion: reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Adventskalender <span id="yr"></span></h1>
+  <div class="parcels" id="parcels" aria-hidden="true"></div>
+  <p class="status" id="status"></p>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="gifts" aria-selected="true">Geschenke</button>
+    <button role="tab" data-tab="cal" aria-selected="false">Kalender</button>
+    <button role="tab" data-tab="setup" aria-selected="false">Kinder &amp; Kategorien</button>
+  </nav>
+
+  <!-- Geschenke -->
+  <section class="panel active" id="p-gifts">
+    <div class="card">
+      <h2>Verpackte Geschenke erfassen</h2>
+      <div class="row">
+        <textarea id="newText" placeholder="z. B. Schoggi-Stern, Süßes&#10;Kino-Nachmittag, Überraschungsevent"></textarea>
+      </div>
+      <p class="partial" id="partial"></p>
+      <div class="row">
+        <select id="newCat" aria-label="Kategorie, falls keine genannt"></select>
+        <button class="mic" id="mic" type="button" aria-label="Diktieren">🎙️</button>
+        <button class="btn" id="addBtn" type="button">Hinzufügen</button>
+      </div>
+      <p class="hint" id="addHint">Eine Zeile (oder ein Satz) pro Geschenk. Wer die Kategorie dazusagt, z. B. „Bastelset, Spielzeug“, muss nichts auswählen. Ohne Kategorie gilt die Auswahl oben.</p>
+    </div>
+    <div class="card" id="giftList"></div>
+  </section>
+
+  <!-- Kalender -->
+  <section class="panel" id="p-cal">
+    <div class="row" style="margin-bottom:14px">
+      <button class="btn" id="planBtn" type="button">Vorschlag erstellen</button>
+      <button class="btn ghost" id="clearBtn" type="button">Nicht fixierte leeren</button>
+    </div>
+    <p class="hint" style="margin:-6px 0 14px">Der Vorschlag verteilt alles außer Kategorien mit 📌 fixem Datum. Türchen mit 🔒 bleiben stehen. Tippe auf ein Türchen, um es zu ändern.</p>
+    <ul class="warns" id="warns"></ul>
+    <div class="legend" id="legend"></div>
+    <div class="doors" id="doors"></div>
+    <div class="card" style="margin-top:18px">
+      <h2>Verteilung pro Kind</h2>
+      <div class="tablewrap"><table class="table" id="fairTable"></table></div>
+    </div>
+  </section>
+
+  <!-- Einstellungen -->
+  <section class="panel" id="p-setup">
+    <div class="card">
+      <h2>Kinder</h2>
+      <p class="muted">Reihenfolge beim Öffnen: Das erste Kind öffnet am 1. Dezember, das zweite am 2. und so weiter; nach dem letzten Kind geht es von vorn los.</p>
+      <div id="kids"></div>
+      <div class="row" style="margin-top:4px"><button class="btn small" id="addKidBtn" type="button">Kind hinzufügen</button></div>
+      <p class="hint" id="kidInfo"></p>
+    </div>
+    <div class="card">
+      <h2>Kategorien</h2>
+      <p class="muted">Geschenke aus Kategorien mit 📌 fixem Datum setzt du selbst auf ein Türchen. Der Vorschlag lässt sie aus und warnt, solange eines noch kein Datum hat. Mit 👧 warnt die App, solange ein Kind noch nichts aus dieser Kategorie hat. Für eine Kategorie, die wie das Überraschungsevent funktioniert, setzt du beide Häkchen.</p>
+      <div id="cats"></div>
+      <div class="catrow">
+        <input type="text" class="emoji" id="newCatEmoji" value="🎁" aria-label="Symbol">
+        <input type="text" id="newCatName" placeholder="Neue Kategorie, z. B. Spielzeug">
+        <button class="btn small" id="addCatBtn" type="button">Anlegen</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Neu beginnen</h2>
+      <p class="muted">Löscht Geschenke, Planung und Namen.</p>
+      <button class="btn ghost" id="resetBtn" type="button">Alles zurücksetzen</button>
+    </div>
+    <details class="card reqs">
+      <summary><h2>Anforderungen an diese App</h2></summary>
+      <h3>Ziel</h3>
+      <p>Übersicht über einen gemeinsamen Adventskalender mit 24 Türchen für mehrere Kinder (standardmäßig drei): wie viele Geschenke noch fehlen, faire Verteilung und ein Überraschungsevent für jedes Kind.</p>
+      <h3>Kinder</h3>
+      <ul>
+        <li>Standardmäßig drei Kinder, aus Datenschutzgründen ohne Namen voreingestellt; die Namen werden in der App selbst erfasst.</li>
+        <li>Kinder können hinzugefügt und entfernt werden (mindestens eines). Danach wird die Reihenfolge neu berechnet; ein neuer Vorschlag verteilt die Geschenke wieder fair.</li>
+        <li>Feste Reihenfolge: Am 1. Dezember öffnet das erste Kind, am 2. das zweite und so weiter; nach dem letzten Kind geht es von vorn los. Bei drei Kindern hat jedes genau 8 Türchen.</li>
+      </ul>
+      <h3>Kategorien</h3>
+      <ul>
+        <li>Voreingestellt: Überraschungsevent (📌 und 👧), Süßes und Geschenk (für alle anderen Geschenke, Standard bei der Erfassung). Süßes und Geschenk können nicht gelöscht werden; alle anderen Kategorien, auch das Überraschungsevent, nur, wenn keine Geschenke mehr darin sind.</li>
+        <li>Weitere Kategorien können frei angelegt werden. Ihre Anzahl muss kein Teiler von 24 sein.</li>
+        <li>Jede Kategorie kann als „fixes Datum“ (📌) markiert werden: Ihre Geschenke werden manuell auf ein Türchen gesetzt, automatisch fixiert und vom Vorschlag nicht verteilt. Das ist in der Kategorienverwaltung und in der Geschenkliste sichtbar.</li>
+        <li>Zusätzlich kann jede Kategorie verlangen, dass jedes Kind mindestens einmal etwas daraus erhält (👧). Beide Einstellungen zusammen ergeben eine Kategorie wie das Überraschungsevent, das standardmäßig so eingestellt ist. So lassen sich auch mehrere solche Kategorien anlegen.</li>
+      </ul>
+      <h3>Geschenkliste</h3>
+      <ul>
+        <li>Verpackte Geschenke werden im November als Liste erfasst, mit Beschreibung und Kategorie.</li>
+        <li>Anzeige, wie viele der 24 Geschenke bereit sind und wie viele noch fehlen, auch pro Kategorie.</li>
+        <li>Erfassung per Spracheingabe möglich, damit nicht alles abgetippt werden muss. Eine Zeile oder ein Satz pro Geschenk; eine angehängte Kategorie wie „Bastelset, Spielzeug“ wird erkannt.</li>
+      </ul>
+      <h3>Überraschungsevents und andere Kategorien mit fixem Datum</h3>
+      <ul>
+        <li>Fallen meist auf ein Wochenende und werden deshalb manuell auf fixe Daten gesetzt. Wochenenden sind im Kalender markiert; liegt ein solches Geschenk auf einem Werktag, gibt es einen Hinweis.</li>
+        <li>Das Datum bestimmt automatisch das Kind. Bei Kategorien mit 👧 soll jedes Kind mindestens einmal etwas daraus erhalten.</li>
+      </ul>
+      <h3>Verteilung</h3>
+      <ul>
+        <li>Per Knopfdruck entsteht ein erster Vorschlag, der die übrigen Geschenke um die fixierten Türchen herum verteilt.</li>
+        <li>Jedes Kind erhält pro Kategorie ungefähr gleich viel, insbesondere Süßigkeiten.</li>
+        <li>Die Kategorien sind gleichmäßig über den Dezember verteilt und kommen nicht oft hintereinander.</li>
+        <li>Danach lässt sich jedes Türchen einzeln ändern. Fixierte Türchen bleiben bei einem neuen Vorschlag stehen.</li>
+        <li>Hinweise warnen bei Geschenken ohne Datum, Kindern ohne Geschenk aus einer 👧-Kategorie, ungleicher Verteilung, Häufungen und leeren Türchen.</li>
+      </ul>
+      <h3>Bedienung im Kalender</h3>
+      <ul>
+        <li>Die Geschenke sind pro Kategorie alphabetisch sortiert.</li>
+        <li>Ein Suchfeld hilft beim Finden und ist beim Öffnen eines Türchens direkt fokussiert.</li>
+      </ul>
+      <h3>Speicherung</h3>
+      <ul>
+        <li>Die Planung bleibt gespeichert, damit über mehrere Tage weitergeplant werden kann.</li>
+      </ul>
+    </details>
+    <p class="hint" id="saveState"></p>
+  </section>
+</div>
+
+<dialog id="dlg">
+  <div class="dlg">
+    <h2 id="dlgTitle"></h2>
+    <p class="muted" id="dlgWho"></p>
+    <input type="text" id="dlgSearch" placeholder="Geschenk suchen" aria-label="Geschenk suchen" autocomplete="off" autofocus>
+    <div class="optlist" id="dlgList" role="listbox" aria-label="Geschenk"></div>
+    <label class="check"><input type="checkbox" id="dlgPin"> Fixieren (bleibt beim nächsten Vorschlag)</label>
+    <div class="row">
+      <button class="btn ghost" id="dlgClear" type="button">Türchen leeren</button>
+      <button class="btn ghost" id="dlgCancel" type="button">Abbrechen</button>
+      <button class="btn" id="dlgOk" type="button">Übernehmen</button>
+    </div>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+const DAYS = Array.from({length:24},(_,i)=>i+1);
+const KIDCOL = Array.from({length:60},(_,i)=>`var(--k${i%6+1})`);
+const MAX_KIDS = 12;
+const WD = ["So","Mo","Di","Mi","Do","Fr","Sa"];
+const WDL = ["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"];
+const LS_KEY = "sackmesser:adventskalender:v1";
+
+function fresh(){
+  return { v:1, year:new Date().getFullYear(), kids:["Kind 1","Kind 2","Kind 3"],
+    cats:[{id:"event",name:"Überraschungsevent",emoji:"🎉",fixedDate:true,minPerKid:true},{id:"sweet",name:"Süßes",emoji:"🍬"},{id:"gift",name:"Geschenk",emoji:"🎁"}],
+    gifts:[], plan:{}, pins:[] };
+}
+function normalize(s){
+  const f = fresh();
+  if(!s || typeof s!=="object") return f;
+  if(Array.isArray(s.cats) && s.cats.length && !s.cats.some(c=>c.id==="gift")) s.cats.push({id:"gift",name:"Geschenk",emoji:"🎁"});
+  if(Array.isArray(s.cats)) s.cats.forEach(c=>{ if(c && c.id==="event" && c.minPerKid===undefined){ c.fixedDate=true; c.minPerKid=true; } });
+  return { v:1, year:Number(s.year)||f.year,
+    kids:Array.isArray(s.kids)&&s.kids.length>=1 ? s.kids.slice(0,MAX_KIDS).map(String) : f.kids,
+    cats:Array.isArray(s.cats)&&s.cats.length ? s.cats : f.cats,
+    gifts:Array.isArray(s.gifts) ? s.gifts : [],
+    plan:s.plan&&typeof s.plan==="object" ? s.plan : {},
+    pins:Array.isArray(s.pins) ? s.pins.map(Number) : [] };
+}
+let state = fresh();
+try{ const raw = localStorage.getItem(LS_KEY); if(raw) state = normalize(JSON.parse(raw)); }catch(e){}
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid = () => Math.random().toString(36).slice(2,10);
+const NK = () => state.kids.length;
+const zeros = () => Array(NK()).fill(0);
+const kidOf = d => (d-1)%NK();
+const dow = d => new Date(state.year,11,d).getDay();
+const isWeekend = d => { const w=dow(d); return w===0||w===6; };
+const catById = id => state.cats.find(c=>c.id===id) || {id, name:"Ohne Kategorie", emoji:"🎁"};
+const giftById = id => state.gifts.find(g=>g.id===id);
+const isFixedCat = id => !!(state.cats.find(c=>c.id===id)||{}).fixedDate;
+const kidName = i => state.kids[i] || ("Kind "+(i+1));
+function dayOfGift(id){ for(const d of DAYS) if(state.plan[d]===id) return d; return null; }
+function cleanPlan(){
+  for(const d of Object.keys(state.plan)) if(!giftById(state.plan[d])) delete state.plan[d];
+  state.pins = [...new Set(state.pins)].filter(d=>state.plan[d]);
+}
+
+/* ---------- Speichern ---------- */
+let store = null, saveTimer = null, writing = false, dirty = false, editedBeforeLoad = false, loaded = false;
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),2200); }
+function changed(){
+  cleanPlan();
+  try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){}
+  if(!loaded) editedBeforeLoad = true;
+  dirty = true; clearTimeout(saveTimer); saveTimer = setTimeout(flush, 600);
+  render();
+}
+async function flush(){
+  if(!store || writing || !dirty) return;
+  writing = true; dirty = false;
+  try{ await store.set({state:JSON.stringify(state), updated:Date.now()}); $("saveState").textContent="Gespeichert in deinem Konto."; }
+  catch(e){ $("saveState").textContent="Speichern im Konto fehlgeschlagen, die Daten bleiben in diesem Browser."; }
+  writing = false;
+  if(dirty) flush();
+}
+async function initStore(){
+  if(!(window.claude && window.claude.use)){ loaded=true; $("saveState").textContent="Gespeichert in diesem Browser."; return; }
+  const timer = setTimeout(()=>{ if(!loaded){ loaded=true; $("saveState").textContent="Gespeichert in diesem Browser."; } },10000);
+  try{
+    const [db,user] = await Promise.all([claude.use("db"), claude.use("user")]);
+    if(!db || !user){ clearTimeout(timer); loaded=true; $("saveState").textContent="Gespeichert in diesem Browser."; return; }
+    const id = await user.id();
+    store = db.collection("data/users/"+id).doc("adventskalender");
+    const snap = await store.get();
+    clearTimeout(timer);
+    if(snap.exists && !editedBeforeLoad){
+      try{ state = normalize(JSON.parse(snap.data().state)); render(); }catch(e){}
+    } else if(editedBeforeLoad || !snap.exists){ dirty = true; }
+    loaded = true;
+    $("saveState").textContent="Gespeichert in deinem Konto, auf allen Geräten verfügbar.";
+    flush();
+  }catch(e){ clearTimeout(timer); loaded=true; $("saveState").textContent="Gespeichert in diesem Browser."; }
+}
+
+/* ---------- Erfassen ---------- */
+const SWEET_WORDS = ["süß","süss","schoggi","schokolade","bonbon","guetzli","lebkuchen","praline","gummi"];
+const EVENT_WORDS = ["überraschung","event","ausflug","kino"];
+function parseLine(line, fallback){
+  let text = line.trim().replace(/^[-•*]\s*/,"");
+  if(!text) return null;
+  const low = s => s.toLowerCase();
+  // „Text, Kategorie“ oder „Text Kategorie Spielzeug“
+  const m = text.match(/^(.*?)(?:\s*[,:–-]\s*|\s+kategorie\s+)(?:kategorie\s+)?([^,:–-]+)$/i);
+  if(m){
+    const tail = low(m[2].trim());
+    const hit = state.cats.find(c=>low(c.name)===tail || low(c.name).startsWith(tail) || tail.startsWith(low(c.name)))
+             || (SWEET_WORDS.some(w=>tail.startsWith(w)) ? catById("sweet") : null)
+             || (EVENT_WORDS.some(w=>tail.startsWith(w)) ? state.cats.find(c=>c.id==="event") : null);
+    if(hit && m[1].trim()) return {text:m[1].trim(), cat:hit.id};
+  }
+  const l = low(text);
+  const named = state.cats.find(c=>l.includes(low(c.name)));
+  if(named) return {text, cat:named.id};
+  if(SWEET_WORDS.some(w=>l.includes(w))) return {text, cat:"sweet"};
+  return {text, cat:fallback};
+}
+function addFromInput(){
+  const raw = $("newText").value;
+  const lines = raw.split(/[\n;]+|\.\s+|\.$/);
+  let n = 0;
+  for(const line of lines){
+    const p = parseLine(line, $("newCat").value);
+    if(p){ state.gifts.push({id:uid(), text:p.text.charAt(0).toUpperCase()+p.text.slice(1), cat:p.cat}); n++; }
+  }
+  if(!n){ toast("Zuerst ein Geschenk eintippen oder diktieren."); return; }
+  $("newText").value = "";
+  changed();
+  toast(n===1 ? "1 Geschenk hinzugefügt" : n+" Geschenke hinzugefügt");
+}
+
+/* ---------- Vorschlag ---------- */
+function catsArray(planObj){
+  const a = [null];
+  for(const d of DAYS){ const g = giftById(planObj[d]); a.push(g ? g.cat : null); }
+  return a;
+}
+function score(a){
+  let s = 0;
+  const counts = {};
+  for(const d of DAYS){ const k = a[d] || "_leer"; (counts[k] ||= zeros())[kidOf(d)]++; }
+  for(const k in counts){ const c=counts[k]; const diff=Math.max(...c)-Math.min(...c); s += diff<=1 ? diff : diff*diff*40; }
+  const half = {};
+  for(const d of DAYS){
+    const c = a[d]; if(!c) continue;
+    if(d<24 && a[d+1]===c) s += 6;
+    if(d<23 && a[d+2]===c) s += 2;
+    const n = NK(); if(n>1 && d+n<=24 && a[d+n]===c) s += 3;
+    (half[c] ||= [0,0])[d<=12?0:1]++;
+  }
+  for(const c in half){ const diff=Math.abs(half[c][0]-half[c][1]); if(diff>1) s += diff*3; }
+  return s;
+}
+function shuffle(arr){ for(let i=arr.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]]; } return arr; }
+function autoPlan(){
+  cleanPlan();
+  const pinned = new Set(state.pins);
+  const pinnedGifts = new Set(state.pins.map(d=>state.plan[d]));
+  const free = DAYS.filter(d=>!pinned.has(d));
+  let pool = state.gifts.filter(g=>!isFixedCat(g.cat) && !pinnedGifts.has(g.id)).map(g=>g.id);
+  const overflow = Math.max(0, pool.length - free.length);
+  pool = shuffle(pool).slice(0, free.length);
+  const base = {}; for(const d of state.pins) base[d] = state.plan[d];
+  let best = null, bestScore = Infinity;
+  for(let r=0;r<16;r++){
+    const slots = shuffle(pool.concat(Array(free.length-pool.length).fill(null)));
+    const plan = Object.assign({}, base);
+    free.forEach((d,i)=>{ if(slots[i]) plan[d]=slots[i]; });
+    let a = catsArray(plan), cur = score(a);
+    for(let it=0; it<1500 && free.length>1; it++){
+      const i = free[Math.floor(Math.random()*free.length)], j = free[Math.floor(Math.random()*free.length)];
+      if(i===j || a[i]===a[j]) continue;
+      [plan[i],plan[j]] = [plan[j],plan[i]]; [a[i],a[j]] = [a[j],a[i]];
+      const ns = score(a);
+      if(ns <= cur) cur = ns;
+      else { [plan[i],plan[j]] = [plan[j],plan[i]]; [a[i],a[j]] = [a[j],a[i]]; }
+    }
+    if(cur < bestScore){ bestScore = cur; best = plan; }
+  }
+  state.plan = {};
+  for(const d in best) if(best[d]) state.plan[d] = best[d];
+  changed();
+  toast(overflow ? overflow+" Geschenke haben keinen Platz mehr" : "Vorschlag erstellt");
+}
+
+/* ---------- Hinweise ---------- */
+function analyze(){
+  const out = [];
+  const total = state.gifts.length;
+  if(total<24) out.push({t:"warn", m:`Es fehlen noch ${24-total} Geschenke bis 24.`});
+  if(total>24) out.push({t:"warn", m:`${total-24} Geschenke zu viel, nicht alle passen in den Kalender.`});
+  const minCats = state.cats.filter(c=>c.minPerKid);
+  const unplacedEvents = state.gifts.filter(g=>isFixedCat(g.cat) && !dayOfGift(g.id));
+  for(const c of minCats) if(!state.gifts.some(g=>g.cat===c.id)) out.push({t:"warn", m:`Noch nichts in „${c.name}“ erfasst.`});
+  for(const g of unplacedEvents) out.push({t:"warn", m:`„${g.text}“ hat noch kein Datum. Tippe auf ein Türchen, um es festzulegen.`});
+  for(const c of minCats) for(let k=0;k<NK();k++){
+    const has = DAYS.some(d=>kidOf(d)===k && giftById(state.plan[d])?.cat===c.id);
+    if(!has) out.push({t:"warn", m:`${kidName(k)} hat noch nichts aus „${c.name}“.`});
+  }
+  for(const d of DAYS){ const g=giftById(state.plan[d]); if(g && isFixedCat(g.cat) && !isWeekend(d)) out.push({t:"info", m:`„${g.text}“ liegt am ${d}. Dezember auf einem ${WDL[dow(d)]}.`}); }
+  for(const c of state.cats){
+    const cnt=zeros(); for(const d of DAYS) if(giftById(state.plan[d])?.cat===c.id) cnt[kidOf(d)]++;
+    if(Math.max(...cnt)-Math.min(...cnt)>1) out.push({t:"warn", m:`${c.name} ist ungleich verteilt: ${cnt.map((n,i)=>kidName(i)+" "+n).join(", ")}.`});
+  }
+  let runStart=1;
+  for(let d=2; d<=25; d++){
+    const prev = giftById(state.plan[d-1])?.cat, cur = d<=24 ? giftById(state.plan[d])?.cat : undefined;
+    if(cur && cur===prev) continue;
+    const len = d-runStart;
+    if(prev && len>=3) out.push({t:"warn", m:`${catById(prev).name} kommt ${len}-mal hintereinander (${runStart}. bis ${d-1}. Dezember).`});
+    runStart = d;
+  }
+  const placed = Object.keys(state.plan).length;
+  const unplaced = state.gifts.filter(g=>!isFixedCat(g.cat) && !dayOfGift(g.id)).length;
+  if(placed && unplaced && placed<24) out.push({t:"info", m:`${unplaced} Geschenke sind noch keinem Türchen zugeordnet.`});
+  if(placed && placed<24) out.push({t:"info", m:`${24-placed} Türchen sind noch leer.`});
+  if(!out.some(o=>o.t==="warn") && placed===24) out.unshift({t:"ok", m:"Alle 24 Türchen sind belegt und fair verteilt."});
+  return out;
+}
+
+/* ---------- Darstellung ---------- */
+function catOptions(sel){ return state.cats.map(c=>`<option value="${esc(c.id)}"${c.id===sel?" selected":""}>${esc(c.emoji)} ${esc(c.name)}</option>`).join(""); }
+function render(){
+  $("yr").textContent = state.year;
+  const total = state.gifts.length;
+  $("parcels").innerHTML = DAYS.map(i=>{ const g=state.gifts[i-1]; return `<div class="parcel${g?" on":""}${g&&isFixedCat(g.cat)?" event":""}"></div>`; }).join("");
+  $("status").textContent = total>=24 ? (total===24 ? "Alle 24 Geschenke sind bereit." : `${total} Geschenke bereit, ${total-24} mehr als nötig.`) : `${total} von 24 Geschenken bereit, ${24-total} fehlen noch.`;
+
+  const keepCat = $("newCat").value;
+  $("newCat").innerHTML = catOptions(keepCat || (state.cats.find(c=>c.id==="gift")||state.cats[0]).id);
+
+  // Geschenkliste
+  const gl = $("giftList");
+  if(!total){ gl.innerHTML = `<h2>Noch nichts erfasst</h2><p class="muted">Trag oben ein, was schon verpackt ist. Der Zähler zeigt dann, wie viele bis 24 noch fehlen.</p>`; }
+  else {
+    gl.innerHTML = `<h2>Vorhanden</h2>` + state.cats.map(c=>{
+      const gs = state.gifts.filter(g=>g.cat===c.id);
+      return `<div class="catblock"><div class="cathead"><span>${esc(c.emoji)} ${esc(c.name)}${isFixedCat(c.id)?' <span class="muted">📌 fixes Datum</span>':""}${c.minPerKid?' <span class="muted">👧 jedes Kind 1×</span>':""}</span><span class="muted">${gs.length}</span></div>` +
+        (gs.length ? gs.map(g=>{ const d=dayOfGift(g.id); return `<div class="gift" data-id="${esc(g.id)}">
+          <input type="text" value="${esc(g.text)}" data-act="text" aria-label="Beschreibung">
+          <select data-act="cat" aria-label="Kategorie">${catOptions(g.cat)}</select>
+          <span class="where">${d?d+". Dez":"offen"}</span>
+          <button class="iconbtn" data-act="del" aria-label="Löschen">✕</button></div>`; }).join("") : `<div class="empty">Keine</div>`) + `</div>`;
+    }).join("");
+  }
+
+  // Kalender
+  $("legend").innerHTML = state.kids.map((k,i)=>`<span style="--c:${KIDCOL[i]}">${esc(kidName(i))}</span>`).join("");
+  $("doors").innerHTML = DAYS.map(d=>{
+    const g = giftById(state.plan[d]); const c = g ? catById(g.cat) : null;
+    return `<button class="door${isWeekend(d)?" weekend":""}${g?"":" vacant"}" data-day="${d}" style="--c:${KIDCOL[kidOf(d)]}" aria-label="${d}. Dezember, ${esc(kidName(kidOf(d)))}${g?", "+esc(g.text):", leer"}">
+      ${state.pins.includes(d)?'<span class="pin" aria-hidden="true">🔒</span>':""}
+      <span class="num">${d}</span><span class="wd">${WD[dow(d)]}</span>
+      <span class="who">${esc(kidName(kidOf(d)))}</span>
+      <span class="what">${g?esc(g.text):'<span class="muted">leer</span>'}</span>
+      ${c?`<span class="emo" aria-hidden="true">${esc(c.emoji)}</span>`:""}</button>`;
+  }).join("");
+  $("warns").innerHTML = analyze().map(w=>`<li class="${w.t}">${esc(w.m)}</li>`).join("");
+
+  // Fairness-Tabelle
+  const rows = state.cats.map(c=>{ const cnt=zeros(); for(const d of DAYS) if(giftById(state.plan[d])?.cat===c.id) cnt[kidOf(d)]++; const bad=Math.max(...cnt)-Math.min(...cnt)>1; return `<tr><td>${esc(c.emoji)} ${esc(c.name)}</td>${cnt.map(n=>`<td class="${bad?"bad":""}">${n}</td>`).join("")}</tr>`; });
+  const emptyCnt=zeros(); for(const d of DAYS) if(!state.plan[d]) emptyCnt[kidOf(d)]++;
+  rows.push(`<tr><td class="muted">Leer</td>${emptyCnt.map(n=>`<td class="muted">${n}</td>`).join("")}</tr>`);
+  $("fairTable").innerHTML = `<thead><tr><th>Kategorie</th>${state.kids.map((k,i)=>`<th style="color:${KIDCOL[i]}">${esc(kidName(i))}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody>`;
+
+  // Einstellungen
+  if(!$("kids").contains(document.activeElement))
+    $("kids").innerHTML = state.kids.map((k,i)=>`<div class="kidrow"><span class="dot" style="--c:${KIDCOL[i]}"></span><input type="text" data-kid="${i}" value="${esc(k)}" aria-label="Name von Kind ${i+1}">${NK()>1?`<button class="iconbtn" data-delkid="${i}" aria-label="${esc(kidName(i))} entfernen">✕</button>`:""}</div>`).join("");
+  const per = DAYS.length / NK();
+  $("kidInfo").textContent = Number.isInteger(per) ? `Jedes Kind hat ${per} Türchen.` : `Die Kinder haben ${Math.floor(per)} oder ${Math.ceil(per)} Türchen.`;
+  $("addKidBtn").disabled = NK()>=MAX_KIDS;
+  if(!$("cats").contains(document.activeElement))
+    $("cats").innerHTML = state.cats.map(c=>{ const fixed = c.id==="sweet"||c.id==="gift"; return `<div class="catrow cat" data-cat="${esc(c.id)}">
+      <input type="text" class="emoji" data-act="emoji" value="${esc(c.emoji)}" aria-label="Symbol">
+      <input type="text" data-act="name" value="${esc(c.name)}" aria-label="Name">
+      ${fixed?'<span class="iconbtn" aria-hidden="true" style="visibility:hidden">✕</span>':'<button class="iconbtn" data-act="delcat" aria-label="Kategorie löschen">✕</button>'}
+      <label class="fixlbl"><input type="checkbox" data-act="fixed"${isFixedCat(c.id)?" checked":""}> 📌 Fixes Datum</label><label class="fixlbl"><input type="checkbox" data-act="min"${c.minPerKid?" checked":""}> 👧 Jedes Kind mindestens 1×</label></div>`; }).join("");
+}
+
+/* ---------- Ereignisse ---------- */
+document.querySelectorAll("nav.tabs button").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("nav.tabs button").forEach(x=>x.setAttribute("aria-selected", x===b?"true":"false"));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active", p.id==="p-"+b.dataset.tab));
+}));
+$("addBtn").addEventListener("click", addFromInput);
+$("newText").addEventListener("keydown", e=>{ if(e.key==="Enter" && (e.metaKey||e.ctrlKey)){ e.preventDefault(); addFromInput(); } });
+
+$("giftList").addEventListener("change", e=>{
+  const row = e.target.closest(".gift"); if(!row) return;
+  const g = giftById(row.dataset.id); if(!g) return;
+  if(e.target.dataset.act==="text"){ const v=e.target.value.trim(); if(v) g.text=v; }
+  if(e.target.dataset.act==="cat"){
+    g.cat = e.target.value;
+    const d = dayOfGift(g.id);
+    if(isFixedCat(g.cat) && d && !state.pins.includes(d)) state.pins.push(d);
+  }
+  changed();
+});
+$("giftList").addEventListener("click", e=>{
+  if(e.target.dataset.act!=="del") return;
+  const id = e.target.closest(".gift").dataset.id;
+  state.gifts = state.gifts.filter(g=>g.id!==id);
+  changed();
+});
+
+$("planBtn").addEventListener("click", ()=>{
+  if(!state.gifts.length){ toast("Zuerst Geschenke erfassen."); return; }
+  autoPlan();
+});
+$("clearBtn").addEventListener("click", ()=>{
+  const keep = {}; for(const d of state.pins) keep[d]=state.plan[d];
+  state.plan = keep; changed(); toast("Nicht fixierte Türchen geleert");
+});
+
+let dlgDay = null, dlgSel = "";
+function optRow(id, label, note){
+  return `<button type="button" class="opt${id===dlgSel?" sel":""}" data-id="${esc(id)}" role="option" aria-selected="${id===dlgSel}">${esc(label)}${note?` <span class="muted">${esc(note)}</span>`:""}</button>`;
+}
+function renderDlgList(){
+  const q = $("dlgSearch").value.trim().toLowerCase();
+  const html = [];
+  if(!q) html.push(optRow("", "Leer lassen", ""));
+  for(const c of state.cats){
+    const gs = state.gifts.filter(g=>g.cat===c.id && (!q || g.text.toLowerCase().includes(q)))
+      .sort((a,b)=>a.text.localeCompare(b.text,"de",{sensitivity:"base"}));
+    if(!gs.length) continue;
+    html.push(`<div class="optgroup">${esc(c.emoji+" "+c.name)}</div>`);
+    for(const g of gs){ const d=dayOfGift(g.id); html.push(optRow(g.id, g.text, d&&d!==dlgDay ? `(jetzt am ${d}.)` : "")); }
+  }
+  if(q && html.length===0) html.push(`<div class="nohit">Nichts gefunden für „${esc(q)}“.</div>`);
+  $("dlgList").innerHTML = html.join("");
+}
+$("dlgSearch").addEventListener("input", renderDlgList);
+$("dlgList").addEventListener("click", e=>{
+  const b = e.target.closest(".opt"); if(!b) return;
+  dlgSel = b.dataset.id; renderDlgList();
+});
+$("dlgList").addEventListener("dblclick", e=>{ if(e.target.closest(".opt")) $("dlgOk").click(); });
+$("doors").addEventListener("click", e=>{
+  const door = e.target.closest(".door"); if(!door) return;
+  dlgDay = Number(door.dataset.day);
+  const cur = state.plan[dlgDay];
+  $("dlgTitle").textContent = `${dlgDay}. Dezember, ${WDL[dow(dlgDay)]}`;
+  $("dlgWho").textContent = `${kidName(kidOf(dlgDay))} öffnet dieses Türchen.`;
+  dlgSel = cur || "";
+  $("dlgSearch").value = "";
+  renderDlgList();
+  $("dlgPin").checked = state.pins.includes(dlgDay) || !cur;
+  $("dlg").showModal();
+  $("dlgSearch").focus();
+});
+$("dlgCancel").addEventListener("click", ()=>$("dlg").close());
+$("dlgClear").addEventListener("click", ()=>{ delete state.plan[dlgDay]; state.pins = state.pins.filter(d=>d!==dlgDay); $("dlg").close(); changed(); });
+$("dlgOk").addEventListener("click", ()=>{
+  const id = dlgSel;
+  const old = state.plan[dlgDay];
+  if(!id){ delete state.plan[dlgDay]; }
+  else {
+    const other = dayOfGift(id);
+    if(other && other!==dlgDay){ if(old) state.plan[other]=old; else { delete state.plan[other]; state.pins=state.pins.filter(d=>d!==other); } }
+    state.plan[dlgDay] = id;
+  }
+  state.pins = state.pins.filter(d=>d!==dlgDay);
+  const isEvent = !!giftById(id) && isFixedCat(giftById(id).cat);
+  if(id && ($("dlgPin").checked || isEvent)) state.pins.push(dlgDay);
+  $("dlg").close(); changed();
+});
+
+$("kids").addEventListener("input", e=>{ const i=e.target.dataset.kid; if(i==null) return; state.kids[i]=e.target.value; changed(); });
+$("kids").addEventListener("click", e=>{
+  const i = e.target.dataset.delkid; if(i==null || NK()<=1) return;
+  const name = kidName(Number(i));
+  if(!confirm(`${name} entfernen? Die Türchen bleiben belegt, werden aber neu auf die Kinder verteilt.`)) return;
+  state.kids.splice(Number(i),1);
+  document.activeElement && document.activeElement.blur();
+  changed(); toast(`${name} entfernt. Am besten den Vorschlag neu erstellen.`);
+});
+$("addKidBtn").addEventListener("click", ()=>{
+  if(NK()>=MAX_KIDS) return;
+  state.kids.push("Kind "+(NK()+1));
+  changed(); toast("Kind hinzugefügt. Am besten den Vorschlag neu erstellen.");
+});
+$("cats").addEventListener("input", e=>{
+  const row=e.target.closest(".catrow"); const c=state.cats.find(x=>x.id===row.dataset.cat); if(!c) return;
+  if(e.target.dataset.act==="emoji") c.emoji=e.target.value||"🎁";
+  if(e.target.dataset.act==="name") c.name=e.target.value||"Kategorie";
+  if(e.target.dataset.act==="min") c.minPerKid = e.target.checked;
+  if(e.target.dataset.act==="fixed"){
+    c.fixedDate = e.target.checked;
+    if(c.fixedDate) for(const d of DAYS){ if(giftById(state.plan[d])?.cat===c.id && !state.pins.includes(d)) state.pins.push(d); }
+  }
+  changed();
+});
+$("cats").addEventListener("click", e=>{
+  if(e.target.dataset.act!=="delcat") return;
+  const id=e.target.closest(".catrow").dataset.cat;
+  const n=state.gifts.filter(g=>g.cat===id).length;
+  if(n){ toast(`Zuerst die ${n} Geschenke dieser Kategorie umhängen.`); return; }
+  state.cats=state.cats.filter(c=>c.id!==id); changed();
+});
+$("addCatBtn").addEventListener("click", ()=>{
+  const name=$("newCatName").value.trim(); if(!name){ toast("Bitte einen Namen eingeben."); return; }
+  state.cats.push({id:uid(), name, emoji:$("newCatEmoji").value.trim()||"🎁"});
+  $("newCatName").value=""; changed(); toast(`Kategorie „${name}“ angelegt`);
+});
+$("resetBtn").addEventListener("click", ()=>{
+  if(!confirm("Wirklich alles löschen?")) return;
+  state = fresh(); changed(); toast("Zurückgesetzt");
+});
+
+/* ---------- Diktieren ---------- */
+let dict = null;
+if(window.claude && window.claude.use){
+  claude.use("dictation").then(d=>{
+    if(!d){ $("addHint").textContent += " Tipp: Auf dem Handy geht Diktieren über das Mikrofon der Tastatur."; return; }
+    dict = d;
+    const mic = $("mic"); mic.classList.add("show");
+    d.onPartial(({text})=>{ $("partial").textContent = text; });
+    d.onFinal(({text})=>{ const ta=$("newText"); ta.value = ta.value ? ta.value + text : text.trimStart(); $("partial").textContent=""; });
+    d.onState(({state:s, reason})=>{
+      const on = s!=="idle";
+      mic.classList.toggle("listening", on);
+      mic.setAttribute("aria-label", on ? "Diktieren beenden" : "Diktieren");
+      if(s==="idle" && (reason==="not_granted"||reason==="unavailable")) mic.classList.remove("show");
+    });
+    mic.addEventListener("click", ()=>{
+      if(dict.active()){ dict.stop().catch(()=>{}); return; }
+      dict.start().catch(err=>{
+        if(err && err.code==="not_granted") toast("Mikrofon nicht erlaubt. Tippen geht weiterhin.");
+        else if(err && err.code==="rate_limited") toast("Kurz warten und nochmals versuchen.");
+        else if(err && err.code!=="stopped" && err.code!=="dismissed") toast("Diktieren klappt gerade nicht.");
+      });
+    });
+  }).catch(()=>{});
+} else {
+  $("addHint").textContent += " Tipp: Auf dem Handy geht Diktieren über das Mikrofon der Tastatur.";
+}
+
+render();
+initStore();
+})();
+</script>
+</body>
+</html>
