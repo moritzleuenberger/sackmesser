@@ -381,8 +381,10 @@ function norm(s, keepAccents=true){
 }
 function judge(input, item){
   const ok=[item.fr, ...(item.alt||[])];
-  if(ok.some(x=>norm(input)===norm(x))) return "ok";
-  if(ok.some(x=>norm(input,false)===norm(x,false))) return "near";
+  // Zahlen: fehlende Bindestriche (auch mit Leerschlag oder zusammengeschrieben) gelten als richtig
+  const nz = (s,acc) => item.g==="num" ? norm(s,acc).replace(/[-\s]+/g,"") : norm(s,acc);
+  if(ok.some(x=>nz(input,true)===nz(x,true))) return "ok";
+  if(ok.some(x=>nz(input,false)===nz(x,false))) return "near";
   return "bad";
 }
 const altHTML = w => (w.alt&&w.alt.length) ? `<div class="hint">Auch richtig: ${w.alt.map(esc).join(" · ")}</div>` : "";
