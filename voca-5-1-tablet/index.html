@@ -343,9 +343,9 @@ const W = [
  {g:"num", de:"40 (vierzig)", fr:"quarante", h:"<b>qu</b>ar<b>ante</b>"},
  {g:"num", de:"50 (fünfzig)", fr:"cinquante", h:"<b>c</b>in<b>qu</b>ante: c am Anfang, dann qu"},
  {g:"num", de:"60 (sechzig)", fr:"soixante", h:"so<b>ix</b>ante: „oa“ = <b>oi</b>, dazu x"},
- {g:"num", de:"70 (siebzig)", fr:"soixante-dix", h:"Mit Bindestrich: 60 + 10"},
- {g:"num", de:"80 (achtzig)", fr:"quatre-vingts", h:"Mit Bindestrich, <b>vingts</b> mit s am Schluss"},
- {g:"num", de:"90 (neunzig)", fr:"quatre-vingt-dix", h:"Mit zwei Bindestrichen, <b>vingt</b> hier ohne s"},
+ {g:"num", de:"70 (siebzig)", fr:"soixante-dix", alt:["septante"], h:"Mit Bindestrich: 60 + 10 (Schweiz: <b>septante</b>)"},
+ {g:"num", de:"80 (achtzig)", fr:"quatre-vingts", alt:["huitante","quatre-vingt"], h:"Mit Bindestrich, <b>vingts</b> mit s am Schluss (Schweiz: <b>huitante</b>)"},
+ {g:"num", de:"90 (neunzig)", fr:"quatre-vingt-dix", alt:["nonante"], h:"Mit zwei Bindestrichen, <b>vingt</b> hier ohne s (Schweiz: <b>nonante</b>)"},
  {g:"num", de:"100 (hundert)", fr:"cent", h:"Ohne s am Schluss"},
 ];
 const SETS = {
@@ -385,6 +385,7 @@ function judge(input, item){
   if(ok.some(x=>norm(input,false)===norm(x,false))) return "near";
   return "bad";
 }
+const altHTML = w => (w.alt&&w.alt.length) ? `<div class="hint">Auch richtig: ${w.alt.map(esc).join(" · ")}</div>` : "";
 function diffHTML(input, correct){
   const a=[...norm(input)], c=[...correct], cl=[...correct.toLowerCase()];
   const n=a.length, m=cl.length, L=Array.from({length:n+1},()=>new Array(m+1).fill(0));
@@ -540,10 +541,11 @@ function check(){
   const pastWrong=[...new Set(attempts.filter(x=>x.fr===cur.fr && isWrite(x) && x.result!=="ok").map(x=>x.typed).reverse())].slice(0,3);
   const full=cur.frame?`${cur.frame[0]} ${cur.fr} ${cur.frame[1]}`:cur.fr;
   let html;
-  if(r==="ok") html=`<div class="fb ok"><div class="t">Richtig!</div><div class="sol">${esc(cur.fr)}</div></div>`;
+  if(r==="ok") html=`<div class="fb ok"><div class="t">Richtig!</div><div class="sol">${esc(cur.fr)}</div>${altHTML(cur)}</div>`;
   else html=`<div class="fb ${r==="near"?"near":"bad"}"><div class="t">${r==="near"?"Fast! Schau die Akzente an.":"Noch nicht ganz."}</div>
       <div class="hint">Du hast geschrieben: ${esc(val)}</div>
       <div class="sol">${diffHTML(val,cur.fr)}</div>
+      ${altHTML(cur)}
       <div class="hint">Tipp: ${cur.h}</div>
       ${pastWrong.length?`<div class="past">Früher so geschrieben: ${pastWrong.map(t=>`<s>${esc(t)}</s>`).join(" · ")}</div>`:""}</div>`;
   $("feedback").innerHTML=html; $("answer").disabled=true;
@@ -557,13 +559,13 @@ function choose(btn){
   $("opts").querySelectorAll("button").forEach(b=>{ b.disabled=true; if(b.dataset.fr===cur.fr) b.classList.add("right"); });
   if(!ok) btn.classList.add("picked");
   $("feedback").innerHTML = ok
-    ? `<div class="fb ok"><div class="t">Richtig!</div><div class="sol">${esc(cur.fr)} = ${esc(wordDe(cur))}</div></div>`
-    : `<div class="fb bad"><div class="t">Nicht ganz.</div><div class="sol">${esc(cur.fr)} = ${esc(wordDe(cur))}</div><div class="hint">Hör es dir nochmals an.</div></div>`;
+    ? `<div class="fb ok"><div class="t">Richtig!</div><div class="sol">${esc(cur.fr)} = ${esc(wordDe(cur))}</div>${altHTML(cur)}</div>`
+    : `<div class="fb bad"><div class="t">Nicht ganz.</div><div class="sol">${esc(cur.fr)} = ${esc(wordDe(cur))}</div>${altHTML(cur)}<div class="hint">Hör es dir nochmals an.</div></div>`;
   record(ok?"ok":"bad", "Gewählt: "+btn.textContent);
 }
 function reveal(){
   $("revealBtn").hidden=true; $("revealed").hidden=false; $("revealed").style.display="flex";
-  $("revealText").textContent = cur.frame ? `${cur.frame[0]} ${cur.fr} ${cur.frame[1]}` : cur.fr;
+  $("revealText").textContent = (cur.frame ? `${cur.frame[0]} ${cur.fr} ${cur.frame[1]}` : cur.fr) + (cur.alt&&cur.alt.length ? " (auch: "+cur.alt.join(", ")+")" : "");
   $("rateRow").hidden=false;
   speakFr(cur);
 }
