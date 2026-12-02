@@ -147,6 +147,7 @@ details.word summary span{color:var(--muted);font-size:.85rem;font-variant-numer
   <div class="seg" id="setSeg" role="radiogroup" aria-label="Wortschatz">
     <button type="button" role="radio" data-set="s1">Seite 1</button>
     <button type="button" role="radio" data-set="s2">Herbstferien</button>
+    <button type="button" role="radio" data-set="s3">Zahlen</button>
     <button type="button" role="radio" data-set="all">Alles</button>
   </div>
   <div class="tabs" role="tablist">
@@ -317,10 +318,40 @@ const W = [
  {g:"w43", de:"… wunderbar, grossartig", fr:"magnifique", h:"ma<b>gn</b>ifi<b>que</b>: gn klingt wie nj, am Schluss -que"},
  {g:"w43", de:"… aussergewöhnlich", fr:"extraordinaire", h:"extra · ordin · <b>aire</b>"},
  {g:"w43", de:"… beeindruckend", fr:"impressionnant", h:"impre<b>ss</b>io<b>nn</b>ant: Doppel-s und Doppel-n, am Schluss -ant"},
+ // Zahlen
+ {g:"num", de:"1 (eins)", fr:"un", h:"Nur zwei Buchstaben: u-n"},
+ {g:"num", de:"2 (zwei)", fr:"deux", h:"d<b>eux</b>: das x ist stumm"},
+ {g:"num", de:"3 (drei)", fr:"trois", h:"tr<b>ois</b>: „oa“ hört man, <b>oi</b> schreibt man"},
+ {g:"num", de:"4 (vier)", fr:"quatre", h:"<b>qu</b>atre mit qu, am Schluss <b>-tre</b>"},
+ {g:"num", de:"5 (fünf)", fr:"cinq", h:"<b>c</b>in<b>q</b>: beginnt mit c, endet mit q"},
+ {g:"num", de:"6 (sechs)", fr:"six", h:"Mit <b>x</b> am Schluss"},
+ {g:"num", de:"7 (sieben)", fr:"sept", h:"Das <b>p</b> ist stumm"},
+ {g:"num", de:"8 (acht)", fr:"huit", h:"Stummes <b>h</b> am Anfang, dann <b>ui</b>"},
+ {g:"num", de:"9 (neun)", fr:"neuf", h:"n<b>eu</b>f mit eu"},
+ {g:"num", de:"10 (zehn)", fr:"dix", h:"Mit <b>x</b> am Schluss"},
+ {g:"num", de:"11 (elf)", fr:"onze", h:"<b>o</b>nze, am Schluss <b>-ze</b>"},
+ {g:"num", de:"12 (zwölf)", fr:"douze", h:"d<b>ou</b>ze mit ou"},
+ {g:"num", de:"13 (dreizehn)", fr:"treize", h:"tr<b>ei</b>ze mit ei"},
+ {g:"num", de:"14 (vierzehn)", fr:"quatorze", h:"<b>qu</b>atorze: nur ein <b>r</b> (anders als bei quatre)"},
+ {g:"num", de:"15 (fünfzehn)", fr:"quinze", h:"<b>qu</b>inze mit qu"},
+ {g:"num", de:"16 (sechzehn)", fr:"seize", h:"s<b>ei</b>ze mit ei"},
+ {g:"num", de:"17 (siebzehn)", fr:"dix-sept", h:"Mit Bindestrich: dix · sept"},
+ {g:"num", de:"18 (achtzehn)", fr:"dix-huit", h:"Mit Bindestrich: dix · huit"},
+ {g:"num", de:"19 (neunzehn)", fr:"dix-neuf", h:"Mit Bindestrich: dix · neuf"},
+ {g:"num", de:"20 (zwanzig)", fr:"vingt", h:"v<b>in</b>g<b>t</b>: g und t sind stumm"},
+ {g:"num", de:"30 (dreissig)", fr:"trente", h:"tr<b>en</b>te mit en"},
+ {g:"num", de:"40 (vierzig)", fr:"quarante", h:"<b>qu</b>ar<b>ante</b>"},
+ {g:"num", de:"50 (fünfzig)", fr:"cinquante", h:"<b>c</b>in<b>qu</b>ante: c am Anfang, dann qu"},
+ {g:"num", de:"60 (sechzig)", fr:"soixante", h:"so<b>ix</b>ante: „oa“ = <b>oi</b>, dazu x"},
+ {g:"num", de:"70 (siebzig)", fr:"soixante-dix", h:"Mit Bindestrich: 60 + 10"},
+ {g:"num", de:"80 (achtzig)", fr:"quatre-vingts", h:"Mit Bindestrich, <b>vingts</b> mit s am Schluss"},
+ {g:"num", de:"90 (neunzig)", fr:"quatre-vingt-dix", h:"Mit zwei Bindestrichen, <b>vingt</b> hier ohne s"},
+ {g:"num", de:"100 (hundert)", fr:"cent", h:"Ohne s am Schluss"},
 ];
 const SETS = {
   s1:{name:"Seite 1", groups:["mon","w38","w37","w35"]},
   s2:{name:"Herbstferien", groups:["w42","w43"]},
+  s3:{name:"Zahlen", groups:["num"]},
   all:{name:"Alles", groups:null},
 };
 let curSet="s2";
@@ -333,6 +364,7 @@ const GROUPS = [
  {id:"w35", name:"Veranstaltungen", sub:"7 Wörter · Woche 35"},
  {id:"w42", name:"Wie lange & wie viele", sub:"10 Wörter · Woche 42"},
  {id:"w43", name:"Ausflug & Meinung", sub:"8 Wörter · Woche 43"},
+ {id:"num", name:"Zahlen", sub:"28 Wörter · 1 bis 100"},
  {id:"all", name:"Probetest", sub:"Gemischt wie im Test"},
 ];
 const KEYS = ["é","è","ê","à","â","û","ç","'"];
